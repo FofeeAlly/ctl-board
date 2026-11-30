@@ -2434,11 +2434,11 @@ const EMAILS = {
   blocks:[['h','Have these ready'],['ticks',['Your home deposit amount','Your monthly income','The areas you\'d like to live in']],['p','The call takes about 20 minutes. Need to move it? Use the link below.']],
   cta:['Add to my calendar','call'], cta2:['Change the time','call'], push:['Call booked','{{event.call_day}} at {{event.call_time}}']},
  hbw1:{subject:'You\'re in: Your Guide to Homebuying, {{event.date}}', preview:'Add it to your calendar and send us your question.',
-  kicker:'Webinar', h:'You\'re in. Bring questions.', sub:'{{event.date}} at 19:00, 45 minutes, live.',
+  kicker:'Webinar', h:'You\'re in. Bring questions.', sub:'{{event.date}} at {{event.time}}, 45 minutes, live.',
   blocks:[['ticks',['How co owning works, in plain words','Your city\'s numbers','A live Bayuti Score walk through','Your questions, answered live']],['p','Everyone who joins gets the first edition of "Bayuti: Your Guide to Homebuying" and priority with the sales team.']],
   cta:['Add to my calendar','web'], cta2:['Send us your question','web'], push:['You\'re in','Add it to your calendar']},
- hbw2:{subject:'Starting in 1 hour', preview:'Your homebuying session starts at 19:00. Here\'s your link.',
-  kicker:'Live soon', h:'One hour to go.', sub:'Grab a drink of water and your questions.', blocks:[['p','We start at 19:00 sharp and finish by 19:45.']],
+ hbw2:{subject:'Starting in 1 hour', preview:'Your homebuying session starts at {{event.time}}. Here\'s your link.',
+  kicker:'Live soon', h:'One hour to go.', sub:'Grab a drink of water and your questions.', blocks:[['p','We start at {{event.time}} sharp and run for 45 minutes.']],
   cta:['Join the session','web'], push:['Starting in 1 hour','Tap to join'], sms:'Bayuti: your homebuying session starts in 1 hour. Join: [short link] Reply STOP to opt out'},
  hbw3:{subject:'Your guide, the replay, and a priority call', preview:'Thanks for coming. Your priority slot is held for 7 days.',
   kicker:'Thank you', h:'That was fun. Here\'s your stuff.', sub:'The guide, the replay, and a call slot with your name on it.',
@@ -2495,7 +2495,7 @@ const EMAILS = {
   kicker:'Thank you', h:'Thanks for coming.', sub:'Here\'s the replay, and the app when you\'re ready.', blocks:[['p','Want to talk it through? Book a call with the investor team. We explain; we don\'t advise.']],
   cta:['Get the app','ios'], cta2:['Book a call','call'], push:['Replay ready','Plus your next step']}
 };
-const SAMPLE = {'customer.first_name':'Amira','customer.city':'Birmingham','customer.quick_score':'68','customer.quick_score_band':'Nearly ready','customer.bayuti_score':'78','customer.top_lever':'Growing your home deposit by £3,000','city.ten_year_rent':'£132,720','city.ftb_price':'£213,000','city.home_deposit_10':'£21,300','city.rent':'£1,106','city.months_to_deposit':'[x]','event.call_day':'Thursday','event.call_time':'18:00','event.owner_name':'Alex','event.date':'Tue 8 Dec','event.next_date':'Tue 12 Jan','event.amount':'£4.12','event.product':'Wakala Flex','customer.kyc_rejection_reason':'The photo was blurry','customer.mandate_amount':'£100','customer.mandate_day':'1st'};
+const SAMPLE = {'customer.first_name':'Amira','customer.city':'Birmingham','customer.quick_score':'68','customer.quick_score_band':'Nearly ready','customer.bayuti_score':'78','customer.top_lever':'Growing your home deposit by £3,000','city.ten_year_rent':'£132,720','city.ftb_price':'£213,000','city.home_deposit_10':'£21,300','city.rent':'£1,106','city.months_to_deposit':'[x]','event.call_day':'Thursday','event.call_time':'18:00','event.owner_name':'Alex','event.date':'Wed 9 Dec','event.time':'18:00','event.next_date':'Tue 12 Jan','event.amount':'£4.12','event.product':'Wakala Flex','customer.kyc_rejection_reason':'The photo was blurry','customer.mandate_amount':'£100','customer.mandate_day':'1st'};
 const FLOWS = [HB, INV];
 
 /* ---------------- VIDEOS: what to make and how ---------------- */
@@ -2975,7 +2975,7 @@ HB.sections.mcr = [
   pixel:['QR carries the UTM','Staff tablet Quick Score with utm_source = event'], segment:SEG('MCR · Event','city_slug = manchester AND first_utm_source = event'), campaign:'C1 Flow 1, plus a sales call within 2 days',
   exp:[['People who come',40,'','From the email invite, flyers and partners.'],['Quick Scores on the night',25,'','Most people do it with us.'],['Calls booked',8,'','Face to face trust converts.']],
   track:['quick_score_completed with utm_source = event','Tablet and QR','Fofee','Test the QR on 3 phones']}),
- MB('MCR-WEB','webinar','Webinar · Manchester edition',{owner:'Fofee', also:'Anouar (hosts), Alex (sales follow up), SJ', when:'First Tuesday after launch, 19:00', platform:'webinar', msg:'mcr2',
+ MB('MCR-WEB','webinar','Webinar · Manchester edition',{owner:'Fofee', also:'Anouar (hosts), Alex (sales follow up), SJ', when:'Wednesday 9 December 2026, 18:00 to 18:45', platform:'webinar', msg:'mcr2',
   what:'"Manchester: Your Guide to Homebuying, live." Manchester numbers, a live Quick Score, and questions. Invited from the email, LinkedIn and retargeting.',
   link:'https://crowdtolive.bayuti.com/manchester/webinar?utm_source=customerio&utm_medium=email&utm_campaign=hb_mcr_webinar&utm_content=MCR-WEB',
   pixel:['webinar_registered with city = manchester'], segment:SEG('MCR · Webinar','city_slug = manchester AND event webinar_registered'), campaign:'C9 Webinar, then C1',
@@ -3027,13 +3027,13 @@ Object.assign(EMAILS, {
    ['story','That\'s a home. Just not yours. Every month it goes out of your account and into someone else\'s mortgage, and when you leave, you hand back the keys.'],
    ['p','Today we\'re opening CrowdtoLive in Manchester. You buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and buy more over time. No mortgage. No interest. Certified Shariah compliant.'],
    ['stats',[['£241,000','a typical first home'],['£24,100','a 10% home deposit'],['60 sec','to see how close you are']]],
-   ['moment','Live: Manchester, Your Guide to Homebuying','Tuesday at 19:00 · free · bring every question']],
+   ['moment','Live: Manchester, Your Guide to Homebuying','Wednesday 9 December at 18:00 · free · bring every question']],
   cta:['Grab your seat','web'], cta2:['Get my Bayuti Score','score'], cta2btn:1, ps:'P.S. Know a Mancunian who\'s done renting? Forward this. They\'ll thank you.',
   push:['Manchester, about your rent 🐝','£165,600 in ten years. There\'s a third way.']},
- mcr2:{from:'Anouar at Bayuti', subject:'Manchester: your homebuying questions, answered live', preview:'Tuesday at 19:00. Free. Your city\'s numbers, a live Quick Score, and your questions.',
-  kicker:'Live in Manchester', art:'🎟️', h:'Your questions. *Manchester\'s numbers.* Live.', sub:'Tuesday at 19:00 · 45 minutes · free',
+ mcr2:{from:'Anouar at Bayuti', subject:'Manchester: your homebuying questions, answered live', preview:'Wednesday 9 December at 18:00. Free. Your city\'s numbers, a live Quick Score, and your questions.',
+  kicker:'Live in Manchester', art:'🎟️', h:'Your questions. *Manchester\'s numbers.* Live.', sub:'Wednesday 9 December at 18:00 · 45 minutes · free',
   blocks:[['ticks',['How co owning works, in plain words','Manchester\'s real numbers: £1,380 rent, £241,000 homes','A live Quick Score walk through','Your questions, answered by the people who\'ll help you buy']],['p','Everyone who joins gets the first edition of "Bayuti: Your Guide to Homebuying" and priority with our Manchester home buying team.']],
-  cta:['Grab my seat','web'], push:['Live in Manchester 🎟️','Tuesday 19:00. Your questions answered.']}
+  cta:['Grab my seat','web'], push:['Live in Manchester 🎟️','Wednesday 9 Dec, 18:00. Your questions answered.']}
 });
 
 /* ================= MANCHESTER v2: more emotion, TikTok on its own, LinkedIn series, trade press, Reddit ================= */
@@ -3092,7 +3092,7 @@ EMAILS.mcr1 = Object.assign({}, EMAILS.mcr1, {subject:'Manchester, how many more
   ['big','£165,600','ten years of rent in Manchester, at £1,380 a month'],
   ['p','Today we\'re opening CrowdtoLive in Manchester. You buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and buy more over time. No mortgage. No interest. Certified Shariah compliant.'],
   ['stats',[['£241,000','a typical first home'],['£24,100','a 10% home deposit'],['60 sec','to see how close you are']]],
-  ['moment','Live: Manchester, Your Guide to Homebuying','Tuesday at 19:00 · free · bring every question']]});
+  ['moment','Live: Manchester, Your Guide to Homebuying','Wednesday 9 December at 18:00 · free · bring every question']]});
 
 /* ---------- LinkedIn: the 12 post series ---------- */
 const LI = (n, who, hook, body, theme) => ({n, who, hook, body, theme, link:UTM('linkedin','organic_social','li_'+String(n).padStart(2,'0'), 'hb_mcr_linkedin')});
@@ -3106,8 +3106,8 @@ const LIPOSTS = [
  LI(7,'Bayuti','Generation Rent isn\'t lazy. The maths is broken.','Rents up, prices up, wages slower. Telling people to skip coffee won\'t fix a £24,100 gap.\n\nA different route might.','Opinion'),
  LI(8,'Bayuti','From Levenshulme to Ancoats: what owning a share actually looks like.','Same front door. Same keys. Your name on part of it from day one. Rent only on the rest, and it falls every time you buy more.','Explainer'),
  LI(9,'Anouar','Own together. Owe no one.','Those four words are the whole company. Here\'s what they mean for a family in Manchester.','Values'),
- LI(10,'Bayuti','If you could ask one question about buying in Manchester, what would it be?','Drop it below. We\'ll answer the best ones live next Tuesday.','Community'),
- LI(11,'Bayuti','Live next Tuesday: Manchester\'s homebuying questions, answered.','45 minutes, free. Manchester\'s real numbers, a live Quick Score, and the questions you sent us.','Webinar'),
+ LI(10,'Bayuti','If you could ask one question about buying in Manchester, what would it be?','Drop it below. We\'ll answer the best ones live on Wednesday 9 December at 18:00.','Community'),
+ LI(11,'Bayuti','Live on Wednesday 9 December, 18:00: Manchester\'s homebuying questions, answered.','45 minutes, free. Manchester\'s real numbers, a live Quick Score, and the questions you sent us.','Webinar'),
  LI(12,'Anouar','One month of CrowdtoLive in Manchester.','[Real numbers from the board after four weeks only, nothing invented.] What we learned, what surprised us, and what\'s next.','Recap')
 ];
 const liIdx = HB.sections.mcr.findIndex(x=>x.id==='MCR-LI');
@@ -3484,8 +3484,8 @@ JOURNEY.forEach(L=>{ if(L.lane==='app') L.stages.forEach((S,i)=>{ const b = APPQ
     primary:'Your landlord checked your payslips, your references and your credit. Fair\'s fair: check us. ✅\n\nBayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Certified Shariah compliant, certificate 2578875-01. A real office at 77 Marsh Wall, London.',
     headline:'Check us like a landlord checks you.', desc:'Regulated firm · Shariah certified', cta:'Learn more', bigline:'✓ ✓ ✓', smallline:'regulated · certified · real people', link:U_('meta','paid_social','rt_checkus')},
    {name:'Day 14 · Ask us to our faces', visual:'A packed room at the Manchester community evening, a hand raised in the front row.',
-    primary:'Still a bit unsure? Good. That means you\'re taking it seriously. 🙋\n\nCome and ask us anything, live: Tuesday at 19:00, free. Bring the awkward questions. Especially the awkward questions.',
-    headline:'Ask us anything. To our faces.', desc:'Live · Tuesday 19:00 · free', cta:'Sign up', bigline:'Ask us live', smallline:'Tuesday 19:00 · Manchester', link:U_('meta','paid_social','rt_asklive')},
+    primary:'Still a bit unsure? Good. That means you\'re taking it seriously. 🙋\n\nCome and ask us anything, live: Wednesday 9 December at 18:00, free. Bring the awkward questions. Especially the awkward questions.',
+    headline:'Ask us anything. To our faces.', desc:'Live · Wed 9 Dec, 18:00 · free', cta:'Sign up', bigline:'Ask us live', smallline:'Wed 9 Dec, 18:00 · Manchester', link:U_('meta','paid_social','rt_asklive')},
    {name:'Day 21 · Since you last visited', visual:'A meter ticking up in neon green: £950 and counting.',
     primary:'Since you last visited us, Manchester rent has quietly taken about £950 from you. 💸\n\nNot to rush you. Just saying. Your Quick Score takes 60 seconds and might change what next month looks like.',
     headline:'Since your last visit: about £950 of rent.', desc:'60 second Quick Score', cta:'Learn more', bigline:'£950', smallline:'of rent since your last visit', link:U_('meta','paid_social','rt_rentmeter')}
@@ -3610,7 +3610,7 @@ Object.assign(EMAILS, {
   kicker:'Your guide', art:'📘', h:'Your *Manchester* guide is here.', sub:'Twenty minutes of reading. Possibly years of rent you won\'t pay.',
   blocks:[['p','Inside: what a first home really costs in Manchester, how co owning works in plain words, and the five questions people ask before they start.'],
    ['stats',[['£241,000','a typical first home'],['£24,100','a 10% home deposit'],['£1,380','average rent a month']]],
-   ['moment','Prefer to ask a human?','Manchester, live, Tuesday at 19:00']],
+   ['moment','Prefer to ask a human?','Manchester, live, Wednesday 9 December at 18:00']],
   cta:['Open my guide','guide'], cta2:['Join the Manchester webinar','web'], push:['Your Manchester guide is here 📘','Real numbers, plain words.']},
  gd2:{from:'Anouar at Bayuti', sign:SIGN, subject:'Page 4 is the one people screenshot', preview:'The Manchester numbers, side by side. Then 60 seconds to see where you stand.',
   kicker:'Your next page', art:'📸', h:'You\'ve read the guide. *Now see where you stand.*', sub:'Five answers. No credit check. Sixty seconds.',
@@ -3731,7 +3731,7 @@ const LPDEF = {
  'LP-R':{path:'/manchester/ready', kicker:'Ready now · '+CITYN, head:CITYN+', let\'s get you the keys.', sub:'Home deposit ready? Check what you can buy in two minutes. No credit check to start, an answer within 24 hours.', cta:'Download the app and apply', flow:'CTA-1',
    chips:['No mortgage','No interest','Answer in 24 hours'], headG:'Let\'s get you the keys.'},
  'LP-A':{path:'/manchester/almost-there', kicker:'Almost there · '+CITYN, head:'So close you can smell the fresh paint.', sub:'One last push. Join our live '+CITYN+' session, ask us anything, and leave with your exact next step.', cta:'Book my seat at the live session', flow:'CTA-2',
-   chips:['Live · Tuesday 19:00','Free','Ask anything'], headG:'So close you can smell the fresh paint.'},
+   chips:['Live · Wed 9 Dec, 18:00','Free','Ask anything'], headG:'So close you can smell the fresh paint.'},
  'LP-P':{path:'/manchester/plan', kicker:'Needs a plan · '+CITYN, head:'No home deposit yet? Here\'s the plan.', sub:'Our free '+CITYN+' guide: the real numbers and every step from renting to owning, in plain words.', cta:'Send me the free guide', flow:'CTA-3',
    chips:['Free guide','Real '+CITYN+' numbers','Five minute read'], headG:'No home deposit yet? Here\'s the plan.'},
  'LP-C':{path:'/manchester', kicker:'Your numbers · '+CITYN, head:CITYN+', you\'ve already bought a house. It just isn\'t yours.', sub:'£1,380 a month is £45 a day. Put in your numbers and see what owning a share would look like instead.', cta:'Get the calculator', flow:'CTA-4',
@@ -3780,7 +3780,7 @@ const PLP = {'Ready now':'LP-R','Almost there':'LP-A','Needs a plan':'LP-P','Wan
   const b = fbk('LP-A'); if(!b) return;
   b.checks = ['Draft ready','Anouar approved','SJ approved','Built','Tracking live','Tested on phones','Live'];
   b.build = {file:'lp/manchester-almost-there.html', owner:'Omar', host:'crowdtolive.bayuti.com (WordPress). Blank template page, paste the HTML, slug /manchester/almost-there. Generic copy at /almost-there.',
-   config:[['city','manchester','Change per city'],['persona','almost_there',''],['page','LP-A','The board ID'],['cta','webinar',''],['session','2026-12-01T19:00:00Z','The next session date and time; the countdown and calendar read it'],['sessionLabel','Tuesday 1 December at 19:00','Shown after booking'],['minutes','45','Calendar length']],
+   config:[['city','manchester','Change per city'],['persona','almost_there',''],['page','LP-A','The board ID'],['cta','webinar',''],['session','2026-12-09T18:00:00Z','The next session date and time; the countdown and calendar read it'],['sessionLabel','Tuesday 1 December at 19:00','Shown after booking'],['minutes','45','Calendar length']],
    events:[['page_viewed','On load','city, persona, page, utm_*, first_utm_source'],['lp_cta_clicked','Any "Book my seat" button','cta, placement (nav, hero, sticky)'],['webinar_registered','Form sent','session, has_phone; Customer.io identify first (email, first_name, phone, city_slug, persona, first_utm_*)'],['calendar_added','"Add it to my calendar"','·'],['scroll_depth','25, 50, 75, 100%','depth'],['faq_opened','A question opens','question']],
    todo:[['DEV 2','Paste the Customer.io JS snippet with the real Site ID'],['DEV 5','Set the next session date in CONFIG.session'],['DEV 6','The join link goes in the "You\'re in" email (HB-WB3), not on the page'],['DEV 7','Check webinar_registered starts the "Webinar · You\'re in" campaign in Customer.io'],['DEV 8','Optional: also post the booking to the HubSpot form (portal 7221343) so sales see it'],['Copy','Add the host\'s name and photo']],
    accept:['Every "Book my seat" button scrolls to the form and puts the cursor in First name','The form checks name and email before sending','After booking: "You\'re in", the session date, and the calendar file opens in Google, Apple and Outlook','The person appears in Customer.io with email, city and first UTM','webinar_registered starts the You\'re in email within 5 minutes','Countdown matches the session date','Opens in under 2.5 seconds on 4G','No dashes in visible copy; footer line exactly as approved','Anouar approved, then SJ approved, before Live']};
@@ -5146,7 +5146,7 @@ function heroSlim(k, t, stats, pct){
 
 function lpMock(b){
   const extra = b.calc ? `<span class="lpm-calc"><span><i>Your rent a month</i><b>£1,380</b></span><span><i>10 years of rent</i><b>£165,600</b></span><span><i>Your home deposit</i><b>£24,100</b></span></span>`
-   : b.id==='LP-A' ? `<span class="lpm-card">📅 <b>Live · Tuesday 19:00</b> 45 minutes, free, Manchester questions only</span>`
+   : b.id==='LP-A' ? `<span class="lpm-card">📅 <b>Live · Wednesday 9 December, 18:00</b> 45 minutes, free, Manchester questions only</span>`
    : b.id==='LP-P' ? `<span class="lpm-card">📘 <b>The ${esc(b.city||'')} guide</b> real numbers, every step, plain words</span>`
    : `<span class="lpm-card">⚡ <b>Answer within 24 hours</b> two minutes in the app to apply</span>`;
   return `<span class="lpm"><span class="lpm-bar"><i></i><i></i><i></i><em>${esc(b.url||'')}</em></span>
