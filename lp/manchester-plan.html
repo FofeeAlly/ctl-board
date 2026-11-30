@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No home deposit yet? Here's the plan | CrowdtoLive by Bayuti</title>
+<title>No home deposit yet? Here's the plan | CrowdtoLive® by Bayuti</title>
 <meta name="description" content="Free Manchester guide: the real numbers and every step from renting to owning, in plain words.">
 <link rel="canonical" href="https://crowdtolive.bayuti.com/manchester/plan">
 <meta property="og:title" content="No home deposit yet? Here's the plan.">
@@ -218,7 +218,7 @@ h1{font-size:clamp(44px,6.4vw,92px)}
 
 <header class="nav"><div class="bar">
   <img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti">
-  <span class="ctl">CrowdtoLive by Bayuti</span>
+  <span class="ctl">CrowdtoLive® by Bayuti</span>
   <a class="go" href="#" data-cta="nav">Get the free guide</a>
 </div></header>
 
@@ -235,7 +235,7 @@ h1{font-size:clamp(44px,6.4vw,92px)}
     </div>
     <div class="book" aria-hidden="true">
       <div class="pages"></div>
-      <div class="cover"><small>Free guide · Manchester</small><h3>From renting<br>to <span>owning.</span></h3><div class="ed">First<br>edition</div><p>CrowdtoLive by Bayuti<br>Own together. Owe no one.</p></div>
+      <div class="cover"><small>Free guide · Manchester</small><h3>From renting<br>to <span>owning.</span></h3><div class="ed">First<br>edition</div><p>CrowdtoLive® by Bayuti<br>Own together. Owe no one.</p></div>
     </div>
   </div>
 </section>
@@ -306,7 +306,7 @@ h1{font-size:clamp(44px,6.4vw,92px)}
     <details><summary>Is the guide really free?</summary><p>Yes. No cost and no obligation. Just tell us where to send it.</p></details>
     <details><summary>I have no home deposit at all. Is it still for me?</summary><p>Yes. Chapter four is all about building a plan from where you are today, with a target and a date.</p></details>
     <details><summary>Will you check my credit?</summary><p>No. Reading the guide and doing your Bayuti Score involve no credit check.</p></details>
-    <details><summary>Is CrowdtoLive a mortgage?</summary><p>No. You buy a share of your home with your home deposit, pay rent only on the part you don't own yet, and buy more over time. No loan and no interest.</p></details>
+    <details><summary>Is CrowdtoLive® a mortgage?</summary><p>No. You buy a share of your home with your home deposit, pay rent only on the part you don't own yet, and buy more over time. No loan and no interest.</p></details>
   </div>
 </section>
 </main>
@@ -314,7 +314,7 @@ h1{font-size:clamp(44px,6.4vw,92px)}
 <div class="stick" id="stick"><a class="cta" href="#" data-cta="sticky">Send me the free guide <span class="arr" aria-hidden="true">→</span></a></div>
 
 <footer><div class="wrap">
-  <p>CrowdtoLive by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
+  <p>CrowdtoLive® by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
   <p><a href="https://www.bayuti.com/faq">FAQs</a> · <a href="https://www.bayuti.com/privacy-policy">Privacy</a> · <a href="https://www.bayuti.com/terms">Terms</a> · <a href="mailto:growth@bayuti.com">growth@bayuti.com</a></p>
 </div></footer>
 
@@ -340,6 +340,7 @@ function track(event, props){
   var data = Object.assign({event: event, city: CONFIG.city, persona: CONFIG.persona, page: CONFIG.page}, (window.CTL_UTM||{}).last, props||{});
   (window.dataLayer = window.dataLayer || []).push(data);
   if(window._cio && _cio.track) _cio.track(event, data);
+  try{ if(typeof window.clarity === 'function'){ window.clarity('event', event); } }catch(e){}
   if(location.hostname === 'localhost') console.log('[track]', data);
 }
 track('page_viewed', {first_utm_source: (CTL_UTM.first||{}).utm_source || 'direct'});
@@ -385,6 +386,28 @@ document.getElementById('form').addEventListener('submit', function(e){
     el.querySelectorAll('[data-count]').forEach(function(n){ if(reduce) return; var to = +n.dataset.count, p = n.dataset.prefix||'', t0 = performance.now(), d = 1400;
       (function tick(t){ var k = Math.min(1,(t-t0)/d), v = Math.round(to*(1-Math.pow(1-k,3))); n.textContent = p+v.toLocaleString('en-GB'); if(k<1) requestAnimationFrame(tick); })(t0); }); }); }, {threshold:.2});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script>
+/* ===== Microsoft Clarity: every button and link gets its own name =====
+   DEV · paste the Clarity project ID below (Clarity > Settings > Overview).
+   Leave it empty if Clarity is already loaded through Google Tag Manager: the button names still work. */
+window.CTL_CLARITY_ID = window.CTL_CLARITY_ID || '';
+(function(){
+  var ID = window.CTL_CLARITY_ID;
+  if(ID && typeof window.clarity !== 'function'){ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ID); }
+  function C(){ try{ if(typeof window.clarity === 'function') window.clarity.apply(null, arguments); }catch(e){} }
+  var cfg = (typeof CONFIG !== 'undefined' && CONFIG) || {};
+  C('set','city', String(cfg.city||'')); C('set','persona', String(cfg.persona||'')); C('set','page', String(cfg.page||location.pathname));
+  var u = ((window.CTL_UTM||{}).last)||{}; ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(u[k]) C('set', k, String(u[k])); });
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40); }
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('a,button,[role="button"],summary,input[type="submit"],input[type="radio"],input[type="checkbox"]') : null; if(!el) return;
+    var name = el.getAttribute('data-clarity') || el.getAttribute('data-cta') || el.getAttribute('aria-label') || el.textContent || el.value || el.name;
+    var ev = 'btn_' + slug(name); if(ev === 'btn_') return;
+    C('event', ev); C('set', 'last_button', ev);
+    (window.dataLayer = window.dataLayer || []).push({event:'button_clicked', button:ev, page: String(cfg.page||location.pathname)});
+  }, true);
 })();
 </script>
 </body>

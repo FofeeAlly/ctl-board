@@ -167,7 +167,7 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
     card(740, 'CO OWNING', gbp(r.owned), 'of the home is mine ('+gbp(r.ctlRent)+' rent paid)', true);
     card(960, 'EACH MONTH', gbp(r.first.rent+r.first.more)+' → '+gbp(r.last.rent+r.last.more), 'rent + towards my home, start to end', false);
     x.fillStyle = '#C9CEFF'; x.font = f(600,22); x.fillText('Illustration only, not a quote. Rent '+gbp(S.rent)+', home '+gbp(S.price)+',', 80, 1205); x.fillText('home deposit '+gbp(S.dep)+', '+gbp(S.more)+' a month towards more of the home.', 80, 1236);
-    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive by Bayuti · crowdtolive.bayuti.com', 80, 1280);
+    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive® by Bayuti · crowdtolive.bayuti.com', 80, 1280);
     var a = document.createElement('a'); a.download = 'my-'+C.city.toLowerCase()+'-numbers.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
     msg('Downloaded. Check your downloads folder.'); tk('calculator_downloaded');
   });

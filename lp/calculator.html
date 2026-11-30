@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The CrowdtoLive calculator: rent, or own a share? | Bayuti</title>
+<title>The CrowdtoLive® calculator: rent, or own a share? | Bayuti</title>
 <meta name="description" content="Rent, or own a share? Put in your numbers and see. Keep them by email, image or PDF.">
 <link rel="canonical" href="https://crowdtolive.bayuti.com/manchester/calculator">
 <meta property="og:title" content="Manchester, let's get you the keys">
@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://crowdtolive.bayuti.com/manchester/calculator">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#000F96">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22CrowdtoLive%20calculator%22%2C%22short_name%22%3A%22Calculator%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23030733%22%2C%22theme_color%22%3A%22%23000F96%22%2C%22start_url%22%3A%22.%22%7D">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22CrowdtoLive®%20calculator%22%2C%22short_name%22%3A%22Calculator%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23030733%22%2C%22theme_color%22%3A%22%23000F96%22%2C%22start_url%22%3A%22.%22%7D">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calculator">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -205,13 +205,14 @@ function track(event, props){
   var data = Object.assign({event: event, city: CONFIG.city, persona: CONFIG.persona, page: CONFIG.page}, (window.CTL_UTM||{}).last, props||{});
   (window.dataLayer = window.dataLayer || []).push(data);
   if(window._cio && _cio.track) _cio.track(event, data);
+  try{ if(typeof window.clarity === 'function'){ window.clarity('event', event); } }catch(e){}
 }
 track('page_viewed', {first_utm_source: (CTL_UTM.first||{}).utm_source || 'direct'});
 /* DEV 4 · city numbers for the calculator. Change per city. */
 window.CALC_DEFAULTS = {city:'Manchester', rent:1380, price:241000, dep:24100, more:200, yrs:10, shareUrl:'https://crowdtolive.bayuti.com/manchester/calculator'};
 </script>
 <div class="st">
-  <header><img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti"><span>CrowdtoLive calculator</span></header>
+  <header><img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti"><span>CrowdtoLive® calculator</span></header>
   <h1>Rent, or own a share? <span>See it with your numbers.</span></h1>
   <p class="lead">Move the sliders. Keep your numbers by email, as an image or as a PDF.</p>
   <!-- ===== CALCULATOR COMPONENT (same block in the landing page and the standalone calculator) ===== -->
@@ -383,7 +384,7 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
     card(740, 'CO OWNING', gbp(r.owned), 'of the home is mine ('+gbp(r.ctlRent)+' rent paid)', true);
     card(960, 'EACH MONTH', gbp(r.first.rent+r.first.more)+' → '+gbp(r.last.rent+r.last.more), 'rent + towards my home, start to end', false);
     x.fillStyle = '#C9CEFF'; x.font = f(600,22); x.fillText('Illustration only, not a quote. Rent '+gbp(S.rent)+', home '+gbp(S.price)+',', 80, 1205); x.fillText('home deposit '+gbp(S.dep)+', '+gbp(S.more)+' a month towards more of the home.', 80, 1236);
-    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive by Bayuti · crowdtolive.bayuti.com', 80, 1280);
+    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive® by Bayuti · crowdtolive.bayuti.com', 80, 1280);
     var a = document.createElement('a'); a.download = 'my-'+C.city.toLowerCase()+'-numbers.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
     msg('Downloaded. Check your downloads folder.'); tk('calculator_downloaded');
   });
@@ -403,10 +404,32 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
 
   <p class="add">On your phone? Tap Share, then "Add to Home Screen" to keep the calculator one tap away.</p>
   <footer><div>
-  <p>CrowdtoLive by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
+  <p>CrowdtoLive® by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
   <p><a href="https://www.bayuti.com/faq">FAQs</a> · <a href="https://www.bayuti.com/privacy-policy">Privacy</a> · <a href="https://www.bayuti.com/terms">Terms</a> · <a href="mailto:growth@bayuti.com">growth@bayuti.com</a></p>
 </div></footer>
 </div>
 <script>if(new URLSearchParams(location.search).get('embed')==='1') document.body.classList.add('embed');</script>
+<script>
+/* ===== Microsoft Clarity: every button and link gets its own name =====
+   DEV · paste the Clarity project ID below (Clarity > Settings > Overview).
+   Leave it empty if Clarity is already loaded through Google Tag Manager: the button names still work. */
+window.CTL_CLARITY_ID = window.CTL_CLARITY_ID || '';
+(function(){
+  var ID = window.CTL_CLARITY_ID;
+  if(ID && typeof window.clarity !== 'function'){ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ID); }
+  function C(){ try{ if(typeof window.clarity === 'function') window.clarity.apply(null, arguments); }catch(e){} }
+  var cfg = (typeof CONFIG !== 'undefined' && CONFIG) || {};
+  C('set','city', String(cfg.city||'')); C('set','persona', String(cfg.persona||'')); C('set','page', String(cfg.page||location.pathname));
+  var u = ((window.CTL_UTM||{}).last)||{}; ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(u[k]) C('set', k, String(u[k])); });
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40); }
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('a,button,[role="button"],summary,input[type="submit"],input[type="radio"],input[type="checkbox"]') : null; if(!el) return;
+    var name = el.getAttribute('data-clarity') || el.getAttribute('data-cta') || el.getAttribute('aria-label') || el.textContent || el.value || el.name;
+    var ev = 'btn_' + slug(name); if(ev === 'btn_') return;
+    C('event', ev); C('set', 'last_button', ev);
+    (window.dataLayer = window.dataLayer || []).push({event:'button_clicked', button:ev, page: String(cfg.page||location.pathname)});
+  }, true);
+})();
+</script>
 </body>
 </html>

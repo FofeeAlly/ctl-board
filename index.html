@@ -984,7 +984,7 @@ window.__bootUA=navigator.userAgent;})();</script>
 </main>
 <script src="d3.min.js"></script>
 <script>
-/* CrowdtoLive by Bayuti funnel decision tree.
+/* CrowdtoLive® by Bayuti funnel decision tree.
    Kinds: root source page action flow group msg push task jump exit goal info ad review q yes no
    c: children (a def, or {use:'id'} to open another node lazily). d: details shown in the panel. reg: regulated. */
 const RISK = "Don't invest unless you're prepared to lose all the money you invest. This is a high-risk investment and you are unlikely to be protected if something goes wrong. Take 2 mins to learn more.";
@@ -1006,7 +1006,7 @@ const DEFS = [
 
 {id:'src-meta', k:'source', t:'Meta and TikTok ads', s:'City creative · ?city= links',
  d:{'Who':'Renters aged 25 to 45 in Tier 1 areas: Birmingham, Manchester, Bradford, Leicester, Tower Hamlets and Newham. Tier 2 on small geo tests.',
-    'Creative':['"You\'ve already bought a house. It just isn\'t yours."','Ten years of rent in {city}, from ONS figures','V1, how CrowdtoLive works in 90 seconds','V4, a buyer\'s story (once sourced, with consent)'],
+    'Creative':['"You\'ve already bought a house. It just isn\'t yours."','Ten years of rent in {city}, from ONS figures','V1, how CrowdtoLive® works in 90 seconds','V4, a buyer\'s story (once sourced, with consent)'],
     'Link':'crowdtolive.bayuti.com/birmingham, one link per city so the page opens on that city\'s story',
     'Tracks':'Meta Pixel ViewContent and Lead, TikTok Pixel through GTM, UTMs on every link',
     'Compliance':'Home buying only: no rates, no investment products, no risk banner needed. Ads go to SJ before launch.'},
@@ -1084,7 +1084,7 @@ Q('Did they start the score at least?', Y('quick_score_started, not finished', [
   Q('Did they unsubscribe or hard bounce?', Y('Leaves every flow', [{k:'exit', t:'Suppressed', s:'Customer.io and HubSpot', d:{'Note':'Web push stays only if they keep their browser opt in'}}]), N('Stay in Flow 1'))
  ]},
 {id:'f1d0', k:'msg', t:'Here is what your home deposit could do', s:'Day 0 · Email + Push',
- d:{'When':'Within 5 minutes of the trigger','Subject':'Here is what your home deposit could do','Preview':'Your first look at buying a home with CrowdtoLive by Bayuti, without a mortgage.',
+ d:{'When':'Within 5 minutes of the trigger','Subject':'Here is what your home deposit could do','Preview':'Your first look at buying a home with CrowdtoLive® by Bayuti, without a mortgage.',
     'What it says':'Their Quick Score band and number, the homes it could open in {city}, the one lever that moves it most',
     'Kit version':'Subject "Your Readiness Kit is here", PDF attached, the 12 items with their ticks carried over',
     'Push':'Your score is in. See what moves it.','CTA':'See your full breakdown','Goal':'breakdown_viewed'},
@@ -1094,7 +1094,7 @@ Q('Did they start the score at least?', Y('quick_score_started, not finished', [
  c:[Q('Did they open the resend?', Y('+2 points, back on schedule', [U('f1d3')]), N('Carries on at Day 3; the quiet clock keeps running', [U('f1d3')]))]},
 {id:'f1d1', k:'msg', media:1, t:'Yes, you can buy without a mortgage', s:'Day 1 · Email + Push + V1',
  d:{'Subject':'Yes, you can buy without a mortgage','Preview':'Three steps. No loan, no interest. Here is how it works.',
-    'What it says':'Buy a share with your home deposit, co own the rest, pay rent only on the part you don\'t own, buy more over time','Video':'V1, how CrowdtoLive works in 90 seconds',
+    'What it says':'Buy a share with your home deposit, co own the rest, pay rent only on the part you don\'t own, buy more over time','Video':'V1, how CrowdtoLive® works in 90 seconds',
     'Push':'90 seconds. No mortgage. Watch how.','CTA':'Watch how it works','Goal':'explainer_watched at 75%'},
  c:[Q('Did they watch 75% of V1?', Y('explainer_watched · +5 points', [U('f1d3')]), N('Day 3 goes out anyway; V1 is added to their retargeting', [U('f1d3')]))]},
 {id:'f1d3', k:'msg', t:'The 5 questions everyone asks us', s:'Day 3 · Email + Push',
@@ -1491,8 +1491,8 @@ const BACK = (t, s, target, d) => ({k:'back', t, s, d, c:[U(target)]});
 DEFS.push(
 
 /* ---------------- ROOT ---------------- */
-{id:'root', k:'root', t:'CrowdtoLive by Bayuti', s:'Start here · Goal 0 to Goal 9',
- d:{'How the map works':'CrowdtoLive by Bayuti moves people up a ladder of goals, from first visit (Goal 0) to telling a friend (Goal 9). At every goal the diamond asks: did they reach the next goal? Yes climbs. No opens the do nothing path: every nudge, in order, until they move or we park them.',
+{id:'root', k:'root', t:'CrowdtoLive® by Bayuti', s:'Start here · Goal 0 to Goal 9',
+ d:{'How the map works':'CrowdtoLive® by Bayuti moves people up a ladder of goals, from first visit (Goal 0) to telling a friend (Goal 9). At every goal the diamond asks: did they reach the next goal? Yes climbs. No opens the do nothing path: every nudge, in order, until they move or we park them.',
     'Colours':'Purple bell cards are nudges that fire when someone does nothing. Brown cards are back and forth moves, where someone drops down a goal and climbs again.',
     'Every person also has':'A city flow (their numbers, their homes, their events) and a situation flow (renting, turned down, self employed, buying together and more). These change what each message says, not which goal they are on.',
     'Highest goal wins':'People can skip goals, for example booking a call before taking any score. HubSpot stores highest_goal and the ladder carries on from there.',
@@ -1503,7 +1503,7 @@ DEFS.push(
  c:['g0','g1','g2','g3','g4','g5','g6','g7','g8','g9'].map(U)},
 
 /* ---------------- GOAL 0 ---------------- */
-{id:'g0', k:'goal', t:'Goal 0 · Arrive', s:'Lands on any CrowdtoLive by Bayuti page',
+{id:'g0', k:'goal', t:'Goal 0 · Arrive', s:'Lands on any CrowdtoLive® by Bayuti page',
  d:{'Reached when':'page_viewed on bayuti.com, the story page, a guide, a city page, Finder or the webinar page','Ways in':'Ads, Google, AI answers and PR, bayuti.com direct, webinar invites, referrals and partners, retargeting',
     'Tagged on arrival':'city (from ?city=, page or IP region), source, utm, device, consent, returning or new','Next goal':'Goal 1: give an email'},
  c:[U('sources'), Q('Did they give an email on the first visit?', Y('Goal 1 on visit one', [U('g1')]), N('Does nothing: stays anonymous', [U('n-g0')]))]},
@@ -1722,9 +1722,9 @@ CITIES.forEach(([slug, name, price, rent, renters, tier, angle]) => {
     {k:'msg', t:'Monthly ' + name + ' digest', s:'Email + Push · for quiet leads', d:{'What it says':'This month\'s rent and price figures, new homes, next event','Push':'This month in ' + name}}
    ]});
 });
-DEFS.push({id:'city-other', k:'flow', t:'Everywhere else', s:'Not a CrowdtoLive city yet',
+DEFS.push({id:'city-other', k:'flow', t:'Everywhere else', s:'Not a CrowdtoLive® city yet',
  d:{'Rule':'National version of every message; no city numbers we can\'t stand behind','Waitlist':'"We\'re not in [town] yet." They\'re told first when we launch nearby'},
- c:[Q('Would they consider a nearby CrowdtoLive city?', Y('Switch to that city\'s flow', [U('cities')]), N('City waitlist; national digest monthly', [{k:'exit', t:'Waitlist', s:'Re enters when their area launches'}]))]});
+ c:[Q('Would they consider a nearby CrowdtoLive® city?', Y('Switch to that city\'s flow', [U('cities')]), N('City waitlist; national digest monthly', [{k:'exit', t:'Waitlist', s:'Re enters when their area launches'}]))]});
 
 /* ---------------- SITUATION FLOWS ---------------- */
 const SIT = (id, t, s, d, c) => ({id, k:'flow', t, s, d, c});
@@ -1738,7 +1738,7 @@ SIT('sit-rent','Renting, wants to stop paying rent','The default story',
 SIT('sit-refused','Turned down for a mortgage','"The bank said no. That isn\'t the end."',
  {'Swaps':'Day 1 becomes "Turned down? Here\'s how co owning works"; FAQ focus on eligibility','Compliance':'Never imply approval is guaranteed; criteria still apply'},
  [Q('Do we know why they were turned down?',
-   Y('Mapped to a lever: home deposit, income, credit or debts', [Q('Can CrowdtoLive work with it?', Y('Fast track to a call', [U('g4')]), N('Plan and rescore', [U('f5x')]))]),
+   Y('Mapped to a lever: home deposit, income, credit or debts', [Q('Can CrowdtoLive® work with it?', Y('Fast track to a call', [U('g4')]), N('Plan and rescore', [U('f5x')]))]),
    N('Day 1 asks: "What did the lender say?"'))]),
 SIT('sit-faith','Avoids interest for faith reasons','Shariah certified, no riba',
  {'Swaps':'V3 earlier (Day 3), certificate 2578875-01 up front, scholar Q&A at the webinar','FAQ focus':'Is it halal? Who certifies? What is a co ownership model?'},
@@ -1775,7 +1775,7 @@ SIT('sit-investor','Already a Bayuti investor','Cross over from the app',
 /* ---------------- TRIGGERS TAB ---------------- */
 const TRIGGERS = [
  // [event, fires when, source, properties, starts or changes, points]
- ['page_viewed','Any CrowdtoLive page loads','Website (GTM)','url, city, source, utm','Goal 0; Flow 4 after 1 hour with no email; returning visitor banner',''],
+ ['page_viewed','Any CrowdtoLive® page loads','Website (GTM)','url, city, source, utm','Goal 0; Flow 4 after 1 hour with no email; returning visitor banner',''],
  ['cookie_consent','Cookie banner choice','Website','choice','Full tracking or essential only',''],
  ['intent_selected','"Buy a home" or "Grow my money" on bayuti.com','Website','intent','Home buying or investor journey',''],
  ['city_selected','City picker or one click city button','Website, email','city','City flow',''],
@@ -2218,7 +2218,7 @@ const HB = {
     exp:[['SMS click rate',10,'%','SMS click rates run around 10% across industries.'],['No show rate',25,'%','Reminders cut no shows.',true]],
     track:['sms_clicked','Customer.io SMS (Twilio)','Fofee','STOP works on a test number']}),
   B('HB-V1','video','Videos used by the emails (V1 to V4)',{n:4, owner:'Darcy', also:'Fofee (scripts), SJ',
-    what:'V1 How CrowdtoLive works in 90 seconds · V2 Ten years of rent in your city (one cut per city) · V3 Is it really halal? · V4 A buyer\'s story (consent needed). Made from a Claude written script plus screen recordings and screenshots. Also live in the website library.',
+    what:'V1 How CrowdtoLive® works in 90 seconds · V2 Ten years of rent in your city (one cut per city) · V3 Is it really halal? · V4 A buyer\'s story (consent needed). Made from a Claude written script plus screen recordings and screenshots. Also live in the website library.',
     exp:[['Watch to 75%',50,'%','Short, captioned, first 3 seconds carry the hook.']],
     track:['video_started, explainer_watched (percent)','Video player to Customer.io and GA4','Omar','Percent milestones fire']})
  ],
@@ -2268,7 +2268,7 @@ const HB = {
  people:[
   B('HB-T1','training','Customer.io and events for the build team',{owner:'Fofee', also:'Ridhima, Omar', what:'One hour: how a trigger, an attribute and a segment work, the event naming rule, and how to check an event arrived.', exp:[['People trained',3,'','Fofee, Ridhima, Omar']]}),
   B('HB-T2','training','The Bayuti Score call, for sales',{owner:'Alex', also:'SJ', what:'What each band means, what not to say (no credit decision, no promises of approval), how to book the next step in HubSpot.', exp:[['Sales team trained',100,'%','']]}),
-  B('HB-T3','training','Do and don\'t say',{owner:'SJ', what:'Home deposit not deposit; no savings words; CrowdtoLive is not called FCA regulated; no investment content in home buyer messages.', exp:[['Team members trained',100,'%','']]}),
+  B('HB-T3','training','Do and don\'t say',{owner:'SJ', what:'Home deposit not deposit; no savings words; CrowdtoLive® is not called FCA regulated; no investment content in home buyer messages.', exp:[['Team members trained',100,'%','']]}),
   B('HB-T4','training','How to use this board',{owner:'Fofee', what:'A 10 minute screen recording: find your name, tick your boxes, comment, read Expected vs Actual.', exp:[['Owners who have ticked at least once',100,'%','']]}),
   B('HB-T5','training','Making videos with Claude',{owner:'Darcy', also:'Fofee', what:'Claude writes the script, we record the screens and add screenshots, Darcy edits. One video a week until V1 to V4 and the city cuts are done.', exp:[['Videos done',4,'','V1 to V4']]}),
   B('HB-T6','page','The customer library on the website',{owner:'Omar', also:'Darcy, Fofee', what:'Every video, guide, FAQ and webinar replay lives on bayuti.com/learn, not only in emails. Each item has the Quick Score under it.', exp:[['Library visitors who start the Quick Score',8,'%','Educated visitors convert better.']], track:['library_item_viewed','GTM','Omar','']})
@@ -2383,7 +2383,7 @@ const EMAILS = {
   push:['Your score is in','See what moves it in 30 seconds']},
  hb2:{subject:'Plot twist: no mortgage required', preview:'90 seconds on how people in '+CITY+' are buying without a loan.',
   kicker:'How it works', h:'Owning a home, minus the mortgage.', sub:'Three steps. No loan. No interest. No small print hiding behind a sofa.',
-  blocks:[['video','How CrowdtoLive works','90 seconds'],
+  blocks:[['video','How CrowdtoLive® works','90 seconds'],
    ['steps',[['Buy a share','Use your home deposit to own part of your home from day one.'],['Pay rent on the rest','Only on the part you don\'t own yet. The more you own, the less you pay.'],['Buy more over time','Each extra share you buy cuts your rent again, all the way to 100%.']]],
    ['p','Same home, same keys, same front door. Just a different way to get there.']],
   cta:['Watch the 90 seconds','lp'], ps:'P.S. Your co owners are people, not a bank. More on that on Day 7.',
@@ -2526,17 +2526,17 @@ HB.sections.emails = HB.sections.emails.filter(b=>b.id!=='HB-V1');
 HB.sections.people = HB.sections.people.filter(b=>b.id!=='HB-T5');
 HB.sections.video = [
  PLAYBOOK('HB'),
- V('HB-V1','V1 · How CrowdtoLive works in 90 seconds',{length:'90 seconds', used:'HB-E2, story page, retargeting Day 3, library', formats:'16:9 and 9:16, plus 30 and 15 second cuts for ads',
+ V('HB-V1','V1 · How CrowdtoLive® works in 90 seconds',{length:'90 seconds', used:'HB-E2, story page, retargeting Day 3, library', formats:'16:9 and 9:16, plus 30 and 15 second cuts for ads',
    script:[['0 to 3s','"You\'ve already bought a house. It just isn\'t yours."','Rent payments stacking up on screen'],['3 to 20s','"Every month your rent pays off someone else\'s home. There\'s another way."','Rent counter ticking'],['20 to 45s','"Use your home deposit to buy a share. You own part of your home from day one."','Animation: a home, a slice turns green'],['45 to 65s','"You pay rent only on the part you don\'t own. Buy more, and your rent drops."','Slices fill, rent number falls'],['65 to 80s','"No mortgage. No interest. Certified Shariah compliant."','Three ticks, certificate number'],['80 to 90s','"Find out how close you are. Quick Score, 60 seconds."','End card: Quick Score button']],
    shots:['Story page hero on a phone','The Quick Score screen','Simple animation of a home filling up in green (template)'], exp:VEXP(50)}),
  V('HB-V2','V2 · Ten years of rent in your city',{length:'60 seconds, one cut per city', used:'HB-E5, city ads, city pages', formats:'16:9 and 9:16; 11 city versions from one template',
-   script:[['0 to 3s','"Ten years of rent in {city}: {ten year total}."','The number, huge'],['3 to 25s','"A typical first home here is {price}. A 10% home deposit is {home deposit}."','City skyline, two numbers'],['25 to 50s','"With CrowdtoLive you buy a share and pay rent only on the rest."','Same animation as V1'],['50 to 60s','"See your own numbers."','End card: simulator']],
+   script:[['0 to 3s','"Ten years of rent in {city}: {ten year total}."','The number, huge'],['3 to 25s','"A typical first home here is {price}. A 10% home deposit is {home deposit}."','City skyline, two numbers'],['25 to 50s','"With CrowdtoLive® you buy a share and pay rent only on the rest."','Same animation as V1'],['50 to 60s','"See your own numbers."','End card: simulator']],
    shots:['City skyline stock clip (licensed)','The simulator with that city\'s numbers'], how:'Make one master edit, then swap the numbers and skyline for each city from the city numbers sheet (ONS, refreshed monthly).', exp:VEXP(45)}),
  V('HB-V3','V3 · Is it really halal?',{length:'2 minutes', used:'HB-E6, faith situation flow, FAQ page', formats:'16:9 and 9:16',
    script:[['0 to 5s','"Is it really halal? Good question. Here\'s exactly who checks us."','Presenter to camera or voice over certificate'],['5 to 60s','"No loan, no interest. You co own the home and pay rent on the share you don\'t own."','Simple diagram'],['60 to 100s','"Certified Shariah compliant by Islamic Finance Advisory, certificate 2578875-01. You can check it on their register."','Screen recording: the register search'],['100 to 120s','"Questions? Ask us live at the webinar."','End card']],
    shots:['Islamic Finance Advisory register search','Certificate'], exp:VEXP(45)}),
  V('HB-V4','V4 · A buyer\'s story',{length:'2 minutes', used:'HB-E7, retargeting Day 21, webinar', formats:'16:9 and 9:16, 30 second social cut', also:'Alex (finds the buyer), SJ',
-   script:[['0 to 5s','Buyer: "I stopped paying someone else\'s mortgage."','Buyer at their front door'],['5 to 60s','Where they were, why the bank route didn\'t work','Interview'],['60 to 100s','How CrowdtoLive worked for them, in their words','Interview plus home shots'],['100 to 120s','"Find out how close you are."','End card']],
+   script:[['0 to 5s','Buyer: "I stopped paying someone else\'s mortgage."','Buyer at their front door'],['5 to 60s','Where they were, why the bank route didn\'t work','Interview'],['60 to 100s','How CrowdtoLive® worked for them, in their words','Interview plus home shots'],['100 to 120s','"Find out how close you are."','End card']],
    shots:['Front door and keys','Interview at home (natural light)'], how:'Written consent from the buyer before filming; they approve the final cut too.', exp:VEXP(55,'Real stories hold attention longest.')}),
  V('HB-V5','How the Bayuti Score works',{length:'60 seconds', used:'HB-E8, HB-E9, score page', formats:'16:9 screen recording',
    script:[['0 to 3s','"Two minutes. One honest answer."','Score page'],['3 to 45s','Walk through each question with a test account','Screen recording'],['45 to 60s','"Ready, Nearly ready or Not yet, with a plan either way. Not a credit check."','The three bands']],
@@ -2687,7 +2687,7 @@ Object.assign(SAMPLE, {'event.address':'14 Rose Street','event.reason':'The aski
 /* node: [blockId, yes label, yes to, no label, no to] */
 const JOURNEY = [
  {lane:'main', name:'Home buying', sub:'No investment content', stages:[
-  {t:'Hook', q:'Did they land on a CrowdtoLive page?', n:[['HB-W1','Clicked','HB-W5','No click','HB-W8'],['HB-W2','Clicked through','HB-W6','Left','HB-W8'],['HB-W3','Visited','HB-W5','',''],['HB-W4','Picked Buy a home','HB-W5','Picked Grow my money','']]},
+  {t:'Hook', q:'Did they land on a CrowdtoLive® page?', n:[['HB-W1','Clicked','HB-W5','No click','HB-W8'],['HB-W2','Clicked through','HB-W6','Left','HB-W8'],['HB-W3','Visited','HB-W5','',''],['HB-W4','Picked Buy a home','HB-W5','Picked Grow my money','']]},
   {t:'Capture', q:'Did they give an email?', n:[['HB-W5','Started the score','HB-W6','Leaving','HB-W7'],['HB-W6','Email given','HB-E1','Didn\'t finish','HB-W8'],['HB-W7','Email given','HB-E1','Left anonymous','HB-W8'],['HB-W8','Came back','HB-W5','30 days, nothing','']]},
   {t:'Nurture · days 0 to 3', q:'Are they opening and clicking?', n:[['HB-E1','Opened the breakdown','HB-E2','Not opened in 48h','HB-E3'],['HB-E3','Opened','HB-E2','Still nothing','HB-E2'],['HB-E2','Watched V1','HB-E4','Didn\'t','HB-E4'],['HB-E4','Read the FAQs','HB-E5','Didn\'t','HB-E5']]},
   {t:'Nurture · days 5 to 10', q:'Did they reach 40 points?', n:[['HB-E5','Ran the simulator','HB-E6','No opens since Day 0','HB-P1'],['HB-E6','Viewed trust page','HB-E7','Didn\'t','HB-E7'],['HB-E7','FAQs, call or webinar','HB-WB1','Didn\'t','HB-E8'],['HB-WB1','Attended','HB-C1','No show','HB-E8']]},
@@ -2737,7 +2737,7 @@ const OWNER_HS = {Alex:99274601, Omar:100553815, Ridhima:100974359, Darcy:101697
 /* ================= EMAILS v2: flashier and emotionally loaded ================= */
 const ALEX = ['Alex Sadiku','Head of Sales, Homebuyers · Bayuti'];
 const TEAM = ['The Bayuti team','Own together. Owe no one.'];
-const RVO = () => ['compare','Renting',['Rent that never comes back','A landlord decides if you can paint','Moving when someone else says so','Nothing to show after ten years'],'Owning with CrowdtoLive',['A share with your name on it from day one','Your walls, your colours, your rules','Rent only on the part you don\'t own yet','Buy more and watch your rent fall']];
+const RVO = () => ['compare','Renting',['Rent that never comes back','A landlord decides if you can paint','Moving when someone else says so','Nothing to show after ten years'],'Owning with CrowdtoLive®',['A share with your name on it from day one','Your walls, your colours, your rules','Rent only on the part you don\'t own yet','Buy more and watch your rent fall']];
 
 Object.assign(EMAILS, {
  hb1:{from:'Alex at Bayuti', subject:'You\'ve been paying for a home for years. Just not yours.', preview:'Your Quick Score is in, and it comes with a way out of renting.',
@@ -2752,7 +2752,7 @@ Object.assign(EMAILS, {
  hb2:{from:'Alex at Bayuti', subject:'Imagine Sunday morning in a kitchen that\'s yours', preview:'No mortgage. No interest. 90 seconds to see how.',
   kicker:'How it works', art:'🏡', h:'Sunday morning. *Your kitchen.* Your rules.', sub:'No mortgage. No interest. No landlord saying no to the paint.',
   blocks:[['story','Picture it. The kettle\'s on. Nobody\'s inspection is due. The wall you\'ve always wanted to paint is finally the colour you chose. That\'s not a fantasy. That\'s just owning your home.'],
-   ['video','How CrowdtoLive works','90 seconds'],
+   ['video','How CrowdtoLive® works','90 seconds'],
    ['steps',[['Buy a share','Your home deposit buys part of your home on day one.'],['Pay rent on the rest','Only on the part you don\'t own yet. Never on what\'s already yours.'],['Buy more, pay less','Each share you add cuts your rent again, all the way to 100%.']]],
    ['moment','No loan. No interest. Certified Shariah compliant.','Own together. Owe no one.']],
   cta:['Watch the 90 seconds','lp'], sign:ALEX, ps:'P.S. Your co owners are people, not a bank. More on that on Day 7.',
@@ -2914,7 +2914,7 @@ HB.sections.mcr = [
   ad:{page:'Bayuti', variants:[
     {name:'A · The receipt', visual:'A long white till receipt on Bayuti navy. Lines: RENT, MANCHESTER · £1,380 × 120 MONTHS · TOTAL £165,600 · ITEMS OWNED: 0. A neon green stamp: "THERE\'S A THIRD WAY".', primary:'Manchester, here\'s your receipt. 🧾\n\n£165,600 over ten years of rent, and not one brick with your name on it.\n\nThere\'s a third way: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, and buy more over time. No mortgage. No interest.\n\nFind out how close you are. 60 seconds, no credit check.', headline:'£165,600. Items owned: 0.', desc:'Quick Score in 60 seconds', cta:'Learn more', bigline:'£165,600', smallline:'ITEMS OWNED: 0'},
     {name:'B · The thank you note', visual:'A handwritten thank you card on a doormat: "Thanks for paying off my mortgage. Love, your landlord x".', primary:'Your landlord says thanks, Manchester. 💌\n\nEvery month, £1,380 of your money makes someone else a homeowner. Generous of you.\n\nHow about owning a share of your own home instead? Rent only on the part you don\'t own. Certified Shariah compliant. No mortgage.', headline:'Make the next thank you note yours', desc:'60 second Quick Score', cta:'Learn more', bigline:'Thanks x', smallline:'love, your landlord'},
-    {name:'C · Postcode carousel', visual:'Four cards: Ancoats, Chorlton, Levenshulme, Rusholme. Each a red brick terrace with a green "yours?" sticker on the door.', primary:'Renting in Manchester? Pick your postcode. 🐝\n\nWith CrowdtoLive you buy a share of your home with your home deposit and pay rent only on the rest. Buy more over time, and your rent falls.', headline:'Renting in Chorlton? Own a share instead.', desc:'Check how close you are', cta:'Learn more', bigline:'Yours?', smallline:'Ancoats · Chorlton · Levenshulme · Rusholme'}
+    {name:'C · Postcode carousel', visual:'Four cards: Ancoats, Chorlton, Levenshulme, Rusholme. Each a red brick terrace with a green "yours?" sticker on the door.', primary:'Renting in Manchester? Pick your postcode. 🐝\n\nWith CrowdtoLive® you buy a share of your home with your home deposit and pay rent only on the rest. Buy more over time, and your rent falls.', headline:'Renting in Chorlton? Own a share instead.', desc:'Check how close you are', cta:'Learn more', bigline:'Yours?', smallline:'Ancoats · Chorlton · Levenshulme · Rusholme'}
   ], audience:'Manchester and surrounding area. Renters, people browsing property portals, people interested in first homes. Exclude existing Bayuti leads (Customer.io audience sync).', note:'Check in Ads Manager whether a special ad category (housing or financial products) applies in the UK. If it does, age and postcode targeting are limited and the radius is wider.'},
   link:U_('meta','paid_social','mcr_meta_a'),
   pixel:['Meta Pixel PageView and ViewContent {city: manchester}','Lead on quick_score_completed (with event_id, so the Conversions API can dedupe)','GTM fires both; Customer.io JS stores first_utm_* on identify'],
@@ -2927,7 +2927,7 @@ HB.sections.mcr = [
     ['0 to 2s','On screen: "POV: you\'ve paid for a house in Manchester"','Creator dangles a set of keys, then hands them to someone off screen'],
     ['2 to 8s','"Ten years of rent here is about £165,600. That\'s a house. Just not yours."','Big number drops in: £165,600'],
     ['8 to 15s','"The cheat code nobody tells you: buy a share of your home with your home deposit. Pay rent only on the bit you don\'t own. Buy more over time. No mortgage. No interest."','Three quick cuts: share, rent, keys'],
-    ['15 to 20s','"Find out how close you are in 60 seconds."','End card: Quick Score · No credit check · CrowdtoLive by Bayuti']],
+    ['15 to 20s','"Find out how close you are in 60 seconds."','End card: Quick Score · No credit check · CrowdtoLive® by Bayuti']],
    caption:'Manchester renters, this one\'s for you 🏠 #Manchester #FirstTimeBuyer #RentTrap #NoMortgage', cta:'Learn more', bigline:'£165,600', smallline:'POV: you paid for the house'},
   link:U_('tiktok','paid_social','mcr_tiktok_pov'),
   pixel:['TikTok Pixel ViewContent on page load','SubmitForm on quick_score_completed','ttclid kept on the visit; Customer.io stores first_utm_source = tiktok'],
@@ -2956,8 +2956,8 @@ HB.sections.mcr = [
   what:'Pitch the Manchester rent story to local and property press, with a quote from Anouar and a link with UTMs for each outlet.',
   ad:{outlets:['Manchester Evening News, money and property desk','BBC Radio Manchester','I Love Manchester','Place North West','The Mill (Manchester newsletter)','Asian Image'],
    headline:'Manchester renters hand over £165,600 a decade, and own nothing at the end of it',
-   release:['Manchester renters pay an average of £1,380 a month, or about £165,600 over ten years, according to the latest ONS figures. Nearly a third of Manchester households (32.3%) rent privately.','A typical first home in the city costs around £241,000, meaning a 10% home deposit of £24,100 sits out of reach for many renters while rent keeps climbing.','CrowdtoLive by Bayuti offers a third way: buyers use their home deposit to buy a share of a home, pay rent only on the share they don\'t own yet, and buy more over time. There is no mortgage and no interest, and the model is certified Shariah compliant by Islamic Finance Advisory.','Bayuti is now opening CrowdtoLive in Manchester, with a free Quick Score and a live homebuying evening for local renters.'],
-   quote:'"[Draft for Anouar to approve] Manchester renters are already paying for a home. They just don\'t get to keep it. We built CrowdtoLive so that rent starts turning into ownership from the first day." Anouar Adham, CFA, CEO and Co-Founder, Bayuti',
+   release:['Manchester renters pay an average of £1,380 a month, or about £165,600 over ten years, according to the latest ONS figures. Nearly a third of Manchester households (32.3%) rent privately.','A typical first home in the city costs around £241,000, meaning a 10% home deposit of £24,100 sits out of reach for many renters while rent keeps climbing.','CrowdtoLive® by Bayuti offers a third way: buyers use their home deposit to buy a share of a home, pay rent only on the share they don\'t own yet, and buy more over time. There is no mortgage and no interest, and the model is certified Shariah compliant by Islamic Finance Advisory.','Bayuti is now opening CrowdtoLive® in Manchester, with a free Quick Score and a live homebuying evening for local renters.'],
+   quote:'"[Draft for Anouar to approve] Manchester renters are already paying for a home. They just don\'t get to keep it. We built CrowdtoLive® so that rent starts turning into ownership from the first day." Anouar Adham, CFA, CEO and Co-Founder, Bayuti',
    notes:'Notes to editors: Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Figures: ONS first time buyer average price (Aug 2026, provisional) and average private rent (Sep 2026). Case studies available on request [only with consent].'},
   link:'https://crowdtolive.bayuti.com/manchester?utm_source=pr&utm_medium=earned&utm_campaign=hb_mcr_launch&utm_content=men',
   pixel:['Referral source and UTM per outlet (utm_content = men, bbc, ilm, pnw, mill, asianimage)'],
@@ -2965,7 +2965,7 @@ HB.sections.mcr = [
   exp:[['Outlets that run it',2,'','Local data stories with a clear number travel well.'],['Visits from coverage',300,'','One MEN piece can bring a few hundred.'],['Leads from coverage',24,'','8% of visits.']],
   track:['page_viewed with utm_source = pr','GA4 and Customer.io','Fofee','Each outlet gets its own link']}),
  MB('MCR-LI','ad','LinkedIn · Anouar\'s post',{owner:'Darcy', also:'Anouar, SJ', when:'Launch day, 08:00', platform:'linkedin',
-  ad:{author:'Anouar Adham, CFA', post:'Manchester has a rent problem dressed up as a housing market.\n\n£1,380 a month.\nTen years.\n£165,600.\nAnd at the end of it, you hand back the keys.\n\nWe\'re opening CrowdtoLive in Manchester today: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, buy more over time. No mortgage. No interest.\n\nIf you know a Mancunian who\'s done renting, send them this. 🐝', cta:'Link in the first comment', bigline:'£165,600', smallline:'Manchester, ten years of rent'},
+  ad:{author:'Anouar Adham, CFA', post:'Manchester has a rent problem dressed up as a housing market.\n\n£1,380 a month.\nTen years.\n£165,600.\nAnd at the end of it, you hand back the keys.\n\nWe\'re opening CrowdtoLive® in Manchester today: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, buy more over time. No mortgage. No interest.\n\nIf you know a Mancunian who\'s done renting, send them this. 🐝', cta:'Link in the first comment', bigline:'£165,600', smallline:'Manchester, ten years of rent'},
   link:U_('linkedin','organic','mcr_anouar_post'), pixel:['UTM link in the first comment'], segment:SEG('MCR · LinkedIn','city_slug = manchester AND first_utm_source = linkedin'), campaign:'C1 Flow 1 Nurture',
   exp:[['Impressions',8000,'','Founder posts travel further than company pages.'],['Link clicks',120,'','1.5% of impressions.'],['Leads',10,'','8% of clicks.']],
   track:['page_viewed with utm_source = linkedin','GA4 and Customer.io','Darcy','Link in the first comment carries the UTM']}),
@@ -3025,7 +3025,7 @@ Object.assign(EMAILS, {
   kicker:'Manchester', art:'🐝', h:'Manchester, can we talk about *your rent?*', sub:'£1,380 a month. Ten years. You do the maths. Actually, we did.',
   blocks:[['big','£165,600','ten years of rent in Manchester, at £1,380 a month'],
    ['story','That\'s a home. Just not yours. Every month it goes out of your account and into someone else\'s mortgage, and when you leave, you hand back the keys.'],
-   ['p','Today we\'re opening CrowdtoLive in Manchester. You buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and buy more over time. No mortgage. No interest. Certified Shariah compliant.'],
+   ['p','Today we\'re opening CrowdtoLive® in Manchester. You buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and buy more over time. No mortgage. No interest. Certified Shariah compliant.'],
    ['stats',[['£241,000','a typical first home'],['£24,100','a 10% home deposit'],['60 sec','to see how close you are']]],
    ['moment','Live: Manchester, Your Guide to Homebuying','Wednesday 9 December at 18:00 · free · bring every question']],
   cta:['Grab your seat','web'], cta2:['Get my Bayuti Score','score'], cta2btn:1, ps:'P.S. Know a Mancunian who\'s done renting? Forward this. They\'ll thank you.',
@@ -3047,7 +3047,7 @@ mcrSet('MCR-META', {t:'Meta ads · four stories', platform:'meta',
    primary:'Every family has a door frame with pencil marks on it. 📏\n\nRenters paint over theirs when they leave.\n\nManchester, it doesn\'t have to be that way. Buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and keep the door frame.\n\nNo mortgage. No interest. See how close you are in 60 seconds.',
    headline:'Keep the pencil marks.', desc:'Quick Score · no credit check', cta:'Learn more', bigline:'Age 9', smallline:'please don\'t paint over this', link:UTM('meta','paid_social','meta_pencilmarks')},
   {name:'B · The receipt', visual:'A long till receipt on Bayuti navy: RENT, MANCHESTER · 120 MONTHS · £165,600 · BIRTHDAYS HOSTED: 10 · WALLS PAINTED: 0 · ITEMS OWNED: 0. A neon green stamp: "YOU DESERVE TO KEEP SOMETHING".',
-   primary:'Manchester, here\'s your receipt. 🧾\n\nTen years of rent: £165,600.\nTen birthdays in a flat you weren\'t allowed to paint.\nItems owned: 0.\n\nYou deserve to keep something. With CrowdtoLive you buy a share of your home with your home deposit, pay rent only on the part you don\'t own, and buy more over time.',
+   primary:'Manchester, here\'s your receipt. 🧾\n\nTen years of rent: £165,600.\nTen birthdays in a flat you weren\'t allowed to paint.\nItems owned: 0.\n\nYou deserve to keep something. With CrowdtoLive® you buy a share of your home with your home deposit, pay rent only on the part you don\'t own, and buy more over time.',
    headline:'£165,600. Items owned: 0.', desc:'60 second Quick Score', cta:'Learn more', bigline:'£165,600', smallline:'items owned: 0', link:UTM('meta','paid_social','meta_receipt')},
   {name:'C · Mum\'s question', visual:'A phone on a kitchen table, a message from "Mum 💛": "So when are you buying your own place?" Three dots, no reply yet.',
    primary:'She asks at every family dinner. You change the subject. 💛\n\nIn Manchester, ten years of rent is £165,600, and a first home feels further away every year.\n\nThere\'s a third way: own a share of your home from day one and buy the rest over time. No mortgage. No interest. Certified Shariah compliant.\n\nNext time she asks, you might have an answer.',
@@ -3090,15 +3090,15 @@ EMAILS.mcr1 = Object.assign({}, EMAILS.mcr1, {subject:'Manchester, how many more
  h:'How many more birthdays in a *rented flat?*', sub:'Manchester, you deserve to keep something.',
  blocks:[['story','Think about the last ten years. The birthdays. The Eid mornings and the Christmas dinners. The kids\' height marks on a door frame you\'ll have to paint over. All in a home that was never yours.'],
   ['big','£165,600','ten years of rent in Manchester, at £1,380 a month'],
-  ['p','Today we\'re opening CrowdtoLive in Manchester. You buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and buy more over time. No mortgage. No interest. Certified Shariah compliant.'],
+  ['p','Today we\'re opening CrowdtoLive® in Manchester. You buy a share of your home with your home deposit, pay rent only on the part you don\'t own yet, and buy more over time. No mortgage. No interest. Certified Shariah compliant.'],
   ['stats',[['£241,000','a typical first home'],['£24,100','a 10% home deposit'],['60 sec','to see how close you are']]],
   ['moment','Live: Manchester, Your Guide to Homebuying','Wednesday 9 December at 18:00 · free · bring every question']]});
 
 /* ---------- LinkedIn: the 12 post series ---------- */
 const LI = (n, who, hook, body, theme) => ({n, who, hook, body, theme, link:UTM('linkedin','organic_social','li_'+String(n).padStart(2,'0'), 'hb_mcr_linkedin')});
 const LIPOSTS = [
- LI(1,'Anouar','Manchester has a rent problem dressed up as a housing market.','£1,380 a month. Ten years. £165,600. And at the end of it, you hand back the keys.\n\nToday we\'re opening CrowdtoLive in Manchester: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, buy more over time.','Launch'),
- LI(2,'Bayuti','Every family has a door frame with pencil marks on it.','Renters paint over theirs when they leave. Nobody talks about that part.\n\nWe built CrowdtoLive so families can keep the door frame.','Story'),
+ LI(1,'Anouar','Manchester has a rent problem dressed up as a housing market.','£1,380 a month. Ten years. £165,600. And at the end of it, you hand back the keys.\n\nToday we\'re opening CrowdtoLive® in Manchester: buy a share of your home with your home deposit, pay rent only on the part you don\'t own, buy more over time.','Launch'),
+ LI(2,'Bayuti','Every family has a door frame with pencil marks on it.','Renters paint over theirs when they leave. Nobody talks about that part.\n\nWe built CrowdtoLive® so families can keep the door frame.','Story'),
  LI(3,'Bayuti','£45 a day.','That\'s what the average Manchester rent costs. Every day. Including the days you\'re on holiday, ill, or between jobs.\n\nNow picture part of it going into a home with your name on it.','Data'),
  LI(4,'Anouar','Why we built a way to buy a home without a mortgage.','Millions of people won\'t take on interest. Millions more can\'t get a loan. Both groups still deserve a home of their own.\n\nCo ownership, done properly, is the answer we believe in.','Founder why'),
  LI(5,'Bayuti','What a 10% home deposit means in Manchester: £24,100.','A typical first home: £241,000. Rent: £1,380 a month. The gap between those numbers is where most people give up.\n\nHere\'s how we close it.','Data'),
@@ -3108,7 +3108,7 @@ const LIPOSTS = [
  LI(9,'Anouar','Own together. Owe no one.','Those four words are the whole company. Here\'s what they mean for a family in Manchester.','Values'),
  LI(10,'Bayuti','If you could ask one question about buying in Manchester, what would it be?','Drop it below. We\'ll answer the best ones live on Wednesday 9 December at 18:00.','Community'),
  LI(11,'Bayuti','Live on Wednesday 9 December, 18:00: Manchester\'s homebuying questions, answered.','45 minutes, free. Manchester\'s real numbers, a live Quick Score, and the questions you sent us.','Webinar'),
- LI(12,'Anouar','One month of CrowdtoLive in Manchester.','[Real numbers from the board after four weeks only, nothing invented.] What we learned, what surprised us, and what\'s next.','Recap')
+ LI(12,'Anouar','One month of CrowdtoLive® in Manchester.','[Real numbers from the board after four weeks only, nothing invented.] What we learned, what surprised us, and what\'s next.','Recap')
 ];
 const liIdx = HB.sections.mcr.findIndex(x=>x.id==='MCR-LI');
 HB.sections.mcr.splice(liIdx, 1, MB('MCR-LI','ad','LinkedIn · the 12 post series',{owner:'Darcy', also:'Anouar (his posts), SJ, Anouar', when:'Tuesday, Wednesday and Thursday at 08:00 for 4 weeks from launch', platform:'linkedin12',
@@ -3124,10 +3124,10 @@ HB.sections.mcr.splice(liIdx, 1, MB('MCR-LI','ad','LinkedIn · the 12 post serie
 const TP = (outlet, slug, format, headline, angle) => ({outlet, format, headline, angle, link:UTM('trade_press','earned','tp_'+slug,'hb_mcr_trade')});
 const TRADE = [
  TP('Mortgage Solutions','mortgagesolutions','Byline by Anouar','The renters lenders can\'t reach: why a third route to ownership matters','Who falls through the gaps in mortgage lending, and how co ownership catches them.'),
- TP('MPA UK (mpamag)','mpamag','Interview pitch','The founder bringing interest free home buying to Manchester','Anouar on building CrowdtoLive and why Manchester first.'),
+ TP('MPA UK (mpamag)','mpamag','Interview pitch','The founder bringing interest free home buying to Manchester','Anouar on building CrowdtoLive® and why Manchester first.'),
  TP('IFA Magazine','ifamagazine','Explainer','Shariah compliant home ownership: what advisers should know','How the model works, who it suits, where it doesn\'t.'),
  TP('Financial Reporter','financialreporter','Data story','Manchester renters pay £165,600 a decade and own nothing at the end','ONS figures, the 10% home deposit gap, and the third way.'),
- TP('Place North West','placenorthwest','News','CrowdtoLive by Bayuti opens in Manchester','Local launch, the community evening, what it means for renters.'),
+ TP('Place North West','placenorthwest','News','CrowdtoLive® by Bayuti opens in Manchester','Local launch, the community evening, what it means for renters.'),
  TP('Islamic Finance News','ifn','Opinion','Co ownership without riba: taking it to the UK regions','Why the model scales outside London, starting with Manchester.')
 ];
 const prIdx = HB.sections.mcr.findIndex(x=>x.id==='MCR-PR');
@@ -3143,11 +3143,11 @@ HB.sections.mcr.splice(prIdx+1, 0, MB('MCR-TRADE','doc','Trade press · six piec
 /* ---------- Reddit answers ---------- */
 const RD = (sub, slug, q, a, linkOk) => ({sub, q, a, linkOk, link:UTM('reddit','community','rd_'+slug,'hb_mcr_reddit')});
 const REDDIT = [
- RD('r/manchester','manchester_oneincome','Is it even possible to buy in Manchester on one income anymore?','It\'s hard, honestly. Average first home is around £241k, so a 10% home deposit is about £24k, and rent at £1,380 a month makes building that slow. Options people use: a bigger home deposit and a standard mortgage, buying with someone else, shared ownership through a housing association, or co ownership models like the one I work on (CrowdtoLive by Bayuti, so take my view with that in mind): you buy a share with your home deposit and pay rent on the rest, no mortgage. Whichever route, get your credit file clean and know your real monthly budget first.', true),
- RD('r/HousingUK','housinguk_nomortgage','Can\'t get a mortgage. Are there any other routes to owning?','A few, each with trade offs. Shared ownership (housing association, restricted to certain homes), rent to buy schemes, family help, or co ownership where you buy a share and pay rent on the rest. Disclosure: I work at Bayuti, which runs CrowdtoLive, a co ownership model. Whatever you choose, read the terms on selling, rent reviews and buying more, because that\'s where these schemes differ most.', true),
+ RD('r/manchester','manchester_oneincome','Is it even possible to buy in Manchester on one income anymore?','It\'s hard, honestly. Average first home is around £241k, so a 10% home deposit is about £24k, and rent at £1,380 a month makes building that slow. Options people use: a bigger home deposit and a standard mortgage, buying with someone else, shared ownership through a housing association, or co ownership models like the one I work on (CrowdtoLive® by Bayuti, so take my view with that in mind): you buy a share with your home deposit and pay rent on the rest, no mortgage. Whichever route, get your credit file clean and know your real monthly budget first.', true),
+ RD('r/HousingUK','housinguk_nomortgage','Can\'t get a mortgage. Are there any other routes to owning?','A few, each with trade offs. Shared ownership (housing association, restricted to certain homes), rent to buy schemes, family help, or co ownership where you buy a share and pay rent on the rest. Disclosure: I work at Bayuti, which runs CrowdtoLive®, a co ownership model. Whatever you choose, read the terms on selling, rent reviews and buying more, because that\'s where these schemes differ most.', true),
  RD('r/UKPersonalFinance','ukpf_halal','Halal alternatives to a mortgage in the UK?','Main options: Islamic home purchase plans from banks (usually diminishing musharakah or ijara), and co ownership models where you buy a share and pay rent on the rest. Compare total cost over the term, not just the monthly figure, and check who certifies the product as Shariah compliant. (I work at a company in this space, so I\'m not linking anything here.)', false),
- RD('r/islamicfinance','islamicfinance_uk','UK home finance without riba: what are the real options?','In the UK: home purchase plans from Islamic banks, and newer co ownership models. With co ownership, you own a share from day one, pay rent on the part you don\'t own, and buy more over time, with no loan and no interest. Disclosure: I work at Bayuti (CrowdtoLive), certified Shariah compliant, certificate 2578875-01. Ask any provider for their certificate and check it on the certifier\'s register.', true),
- RD('r/HousingUK','housinguk_sharedownership','Shared ownership vs other part buy schemes, what\'s the difference?','Shared ownership is a government backed scheme run by housing associations, usually on specific new build or resale homes, with a lease and rent to the housing association. Private co ownership models work differently: you can often choose the home on the open market, and the terms on rent, buying more and selling are set by the provider. Disclosure: I work at one (CrowdtoLive by Bayuti). Compare the lease, the rent review terms and the cost of buying more.', true)
+ RD('r/islamicfinance','islamicfinance_uk','UK home finance without riba: what are the real options?','In the UK: home purchase plans from Islamic banks, and newer co ownership models. With co ownership, you own a share from day one, pay rent on the part you don\'t own, and buy more over time, with no loan and no interest. Disclosure: I work at Bayuti (CrowdtoLive®), certified Shariah compliant, certificate 2578875-01. Ask any provider for their certificate and check it on the certifier\'s register.', true),
+ RD('r/HousingUK','housinguk_sharedownership','Shared ownership vs other part buy schemes, what\'s the difference?','Shared ownership is a government backed scheme run by housing associations, usually on specific new build or resale homes, with a lease and rent to the housing association. Private co ownership models work differently: you can often choose the home on the open market, and the terms on rent, buying more and selling are set by the provider. Disclosure: I work at one (CrowdtoLive® by Bayuti). Compare the lease, the rent review terms and the cost of buying more.', true)
 ];
 const evIdx = HB.sections.mcr.findIndex(x=>x.id==='MCR-EVT');
 HB.sections.mcr.splice(evIdx, 0, MB('MCR-RED','ad','Reddit · five honest answers',{owner:'Fofee', also:'SJ, Anouar', when:'Weeks 1 to 4, answering live threads only', platform:'reddit',
@@ -3490,7 +3490,7 @@ JOURNEY.forEach(L=>{ if(L.lane==='app') L.stages.forEach((S,i)=>{ const b = APPQ
     primary:'Since you last visited us, Manchester rent has quietly taken about £950 from you. 💸\n\nNot to rush you. Just saying. Your Quick Score takes 60 seconds and might change what next month looks like.',
     headline:'Since your last visit: about £950 of rent.', desc:'60 second Quick Score', cta:'Learn more', bigline:'£950', smallline:'of rent since your last visit', link:U_('meta','paid_social','rt_rentmeter')}
   ];
-  rt.ad.note = 'Trustpilot: only use the live TrustScore and review count on the day the ad runs, show the official Trustpilot widget or logo as their brand rules require, and never pay or reward anyone for a review. "Regulated" always refers to Bayuti (ECMS Ltd), never to CrowdtoLive.';
+  rt.ad.note = 'Trustpilot: only use the live TrustScore and review count on the day the ad runs, show the official Trustpilot widget or logo as their brand rules require, and never pay or reward anyone for a review. "Regulated" always refers to Bayuti (ECMS Ltd), never to CrowdtoLive®.';
   rt.links = rt.ad.variants.map(v=>[v.name, v.link]);
 })();
 
@@ -3675,7 +3675,7 @@ const CTA4 = ['Download the app','Join the '+CITYN+' webinar','Email me the guid
 const GEN = {'LP-R':'Ready to stop renting? Let\'s move fast.','LP-A':'You\'re closer than you think.','LP-P':'One day, a home of your own. Let\'s plan the day.','LP-C':'You\'ve already bought a house. It just isn\'t yours.'};
 LPS.forEach(b=>{ b.cta4 = CTA4[3]; b.primary = 1; });
 const LPC4 = LP('LP-C','Wants the numbers',CITYN+', you\'ve already bought a house. It just isn\'t yours.','£1,380 a month is £45 a day. Ten years is £165,600. See what owning a share would look like instead.',
-  {calc:true, primary:4, cta4:CTA4[3], what:'The CrowdtoLive '+CITYN+' page, led by the calculator: rent paid so far, ten years of rent, the home price and the home deposit, then what owning a share would look like. The calculator is the first button; the other three sit underneath.',
+  {calc:true, primary:4, cta4:CTA4[3], what:'The CrowdtoLive® '+CITYN+' page, led by the calculator: rent paid so far, ten years of rent, the home price and the home deposit, then what owning a share would look like. The calculator is the first button; the other three sit underneath.',
    exp:[['Visitors who use the calculator',35,'%','The calculator sits right under the hero.'],['Of those, email for their results',30,'%','"Email me my results" straight after the numbers.']]});
 LPS.push(LPC4); HB.sections.app.push(LPC4);
 LPS.forEach(b=>{ b.headG = GEN[b.id]; b.city = CITYN; });
@@ -3753,8 +3753,8 @@ const PLP = {'Ready now':'LP-R','Almost there':'LP-A','Needs a plan':'LP-P','Wan
   if(tik) ['Almost there','Wants the numbers','Needs a plan'].forEach((p,i)=>{ const v = tik.ad.videos[i]; if(v){ v.persona = p; v.lp = PLP[p]; } });
   const rt = fbk('MCR-RT');
   if(rt){
-    rt.ad.variants[2] = {name:'Day 7 · Don\'t ask us. Ask them.', visual:'A real CrowdtoLive customer at their own front door in Manchester, keys in hand, photographed with their written permission.',
-      primary:'"[A real quote from a CrowdtoLive customer in Manchester, used with their written permission]" 🏡\n\n[First name], [Manchester area]\n\nReal people, real keys. Your Quick Score takes 60 seconds.',
+    rt.ad.variants[2] = {name:'Day 7 · Don\'t ask us. Ask them.', visual:'A real CrowdtoLive® customer at their own front door in Manchester, keys in hand, photographed with their written permission.',
+      primary:'"[A real quote from a CrowdtoLive® customer in Manchester, used with their written permission]" 🏡\n\n[First name], [Manchester area]\n\nReal people, real keys. Your Quick Score takes 60 seconds.',
       headline:'Don\'t ask us. Ask them.', desc:'A real Manchester customer', cta:'Learn more', bigline:'Their keys.', smallline:'a real Manchester customer [with permission]', link:U_('meta','paid_social','rt_testimonial'), persona:'Almost there'};
     ['Ready now','Needs a plan',null,'Almost there','Wants the numbers'].forEach((p,i)=>{ const v = rt.ad.variants[i]; if(v && p) v.persona = p; });
     rt.ad.variants.forEach(v=>{ if(v.persona) v.lp = PLP[v.persona]; });
@@ -4652,7 +4652,7 @@ function adText(b){
 function adPreview(b){
   const a = b.ad; if(!a) return '';
   const nl = s => esc(s).replace(/\n/g,'<br>');
-  const img = (big, small, tall) => `<div class="ad-img${tall?' tall':''}"><b>${esc(big||'')}</b><span>${esc(small||'')}</span><i>CrowdtoLive by Bayuti</i></div>`;
+  const img = (big, small, tall) => `<div class="ad-img${tall?' tall':''}"><b>${esc(big||'')}</b><span>${esc(small||'')}</span><i>CrowdtoLive® by Bayuti</i></div>`;
   let h = '';
   if(b.platform==='meta') h = a.variants.map(v=>`<p class="ad-vn">${esc(v.name)}</p><div class="ad-fb"><div class="ad-fbh"><i>B</i><div><b>${esc(a.page)}</b><span>Sponsored · 🌐</span></div></div><p class="ad-pt">${nl(v.primary)}</p>${img(v.bigline,v.smallline)}<div class="ad-fbf"><div><span>BAYUTI.COM</span><b>${esc(v.headline)}</b><small>${esc(v.desc||'')}</small></div><em>${esc(v.cta)}</em></div></div><p class="ad-vis">Visual: ${esc(v.visual)}</p>`).join('') + (a.audience?`<p class="ad-vis"><b>Audience:</b> ${esc(a.audience)}</p>`:'') + (a.note?`<p class="ad-warn">${esc(a.note)}</p>`:'');
   if(b.platform==='tiktok' && !a.videos) h = `<div class="ad-tt"><div class="ad-ttv"><b>${esc(a.bigline)}</b><span>${esc(a.smallline)}</span><div class="ad-ttc"><b>${esc(a.handle)}</b><p>${esc(a.caption)}</p><em>${esc(a.cta)}</em></div><ul><li>♥</li><li>💬</li><li>↗</li></ul></div></div><p class="ad-vis">${esc(a.length)}</p><div class="bb-matrix"><table><thead><tr><th>Time</th><th>Voice</th><th>On screen</th></tr></thead><tbody>${a.script.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')}</tbody></table></div>`;
@@ -4666,7 +4666,7 @@ function adPreview(b){
   if(b.platform==='linkedin12') h = `<div class="li-grid">${a.posts.map(p=>`<div class="li-post"><div class="li-h"><i>${p.who==='Anouar'?'AA':'B'}</i><div><b>${p.who==='Anouar'?'Anouar Adham':'Bayuti'}</b><span>Post ${p.n} of 12 · ${esc(p.theme)}</span></div></div><p class="li-hook">${esc(p.hook)}</p><p class="ad-pt">${nl(p.body)}</p><p class="li-u">💬 First comment: <code>utm_content=${esc(p.link.split('utm_content=')[1])}</code></p></div>`).join('')}</div>`;
   if(b.platform==='trade') h = `<div class="li-grid">${a.pieces.map(p=>`<div class="tp-card"><p class="ad-prk">${esc(p.outlet)} · ${esc(p.format)}</p><h4>${esc(p.headline)}</h4><p>${esc(p.angle)}</p><p class="li-u"><code>utm_content=${esc(p.link.split('utm_content=')[1])}</code></p></div>`).join('')}</div>`;
   if(b.platform==='reddit') h = `<ul class="rd-rules">${a.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${a.answers.map(r=>`<div class="rd"><p class="rd-s">${esc(r.sub)}</p><p class="rd-q">${esc(r.q)}</p><div class="rd-a"><span>u/bayuti_team · I work at Bayuti</span><p>${esc(r.a)}</p></div><p class="li-u">${r.linkOk?`<code>utm_content=${esc(r.link.split('utm_content=')[1])}</code>`:'No link: self promotion not allowed here'}</p></div>`).join('')}`;
-  if(b.platform==='event') h = `<div class="ad-ev"><p>CrowdtoLive by Bayuti · Manchester</p><h4>${esc(a.headline)}</h4><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="ad-qr">QR</div></div><p class="ad-vis">${esc(a.qr)}</p>`;
+  if(b.platform==='event') h = `<div class="ad-ev"><p>CrowdtoLive® by Bayuti · Manchester</p><h4>${esc(a.headline)}</h4><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="ad-qr">QR</div></div><p class="ad-vis">${esc(a.qr)}</p>`;
   return `<h5>The creative</h5>${h}<button type="button" class="btn" data-copyad="${b.id}">Copy the ad copy</button>`;
 }
 function trackBox(b){
@@ -4849,7 +4849,7 @@ function finalFiles(v){
 }
 function wayItems(b){
   const a = b.ad || {}, bid = b.id, items = [];
-  if(b.platform==='meta') (a.variants||[]).forEach((v,i)=>items.push([v.name, `<div class="az-mock">${v.img?finalFiles(v):`<div class="ad-img"><b>${esc(v.bigline)}</b><span>${esc(v.smallline)}</span><i>CrowdtoLive by Bayuti</i></div>`}<p class="ad-vis">Picture: ${esc(v.visual)}</p></div>
+  if(b.platform==='meta') (a.variants||[]).forEach((v,i)=>items.push([v.name, `<div class="az-mock">${v.img?finalFiles(v):`<div class="ad-img"><b>${esc(v.bigline)}</b><span>${esc(v.smallline)}</span><i>CrowdtoLive® by Bayuti</i></div>`}<p class="ad-vis">Picture: ${esc(v.visual)}</p></div>
      <div class="az-fields">${ef(bid,`ad~variants~${i}~primary`,'Main text','area')}${ef(bid,`ad~variants~${i}~headline`,'Headline','line')}${ef(bid,`ad~variants~${i}~desc`,'Line under the headline','line')}${ef(bid,`ad~variants~${i}~cta`,'Button text (the goal)','line')}
      <p class="az-utm">${gl('UTM')}: <code>${esc((v.link||'').split('utm_content=')[1]||'')}</code> <button type="button" class="lnk" data-copytxt="${esc(v.link||'')}">Copy link</button></p></div>${adNums(bid, `ad~variants~${i}`, 'meta')}`]));
   else if(b.platform==='tiktok') (a.videos||[]).forEach((v,i)=>items.push([v.name, `<div class="az-mock"><div class="ad-tt"><div class="ad-ttv"><b>${esc(v.bigline)}</b><span>${esc(v.smallline)}</span></div></div><p class="ad-vis">${esc(v.length)}</p></div>
@@ -5160,7 +5160,7 @@ function lpMock(b){
 const BOARD_URL = location.origin + location.pathname;
 function teamsMsg(b){
   const [k, lab] = plainStatus(b); const ch = changesAsked().filter(x=>x.bid===srcOf(b));
-  return 'CrowdtoLive board · '+b.id+' · '+b.t+'\nStatus: '+lab+(ch.length?'\n⚠ '+ch.length+' change'+(ch.length>1?'s':'')+' asked by '+ch[0].who+(ch[0].note?': "'+ch[0].note+'"':''):'')+'\nOwner: '+b.owner+(dueOf(b)?' · due '+dueOf(b):'')+'\nOpen the board and search '+b.id+'.';
+  return 'CrowdtoLive® board · '+b.id+' · '+b.t+'\nStatus: '+lab+(ch.length?'\n⚠ '+ch.length+' change'+(ch.length>1?'s':'')+' asked by '+ch[0].who+(ch[0].note?': "'+ch[0].note+'"':''):'')+'\nOwner: '+b.owner+(dueOf(b)?' · due '+dueOf(b):'')+'\nOpen the board and search '+b.id+'.';
 }
 function teamsBtn(b){
   const url = 'https://teams.microsoft.com/share?href='+encodeURIComponent(BOARD_URL)+'&msgText='+encodeURIComponent(teamsMsg(b))+'&preview=true';
@@ -5384,7 +5384,7 @@ function reportText(F, day){
   const {ev, done, lines} = reportData(F, day), byP = {};
   ev.forEach(e=>{ const n = who(e.by); (byP[n] = byP[n]||[]).push(e); });
   const d = new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long', day:'numeric', month:'long'});
-  let t = `CrowdtoLive daily report · ${d}\n${done.length} tasks completed · ${ev.filter(e=>e.kind==='tick').length} build steps · ${ev.filter(e=>e.kind==='result'&&e.what==='Test passed').length} tests passed, ${ev.filter(e=>e.kind==='result'&&e.what==='Test failed').length} failed · ${ev.filter(e=>e.kind==='approval').length} approvals`;
+  let t = `CrowdtoLive® daily report · ${d}\n${done.length} tasks completed · ${ev.filter(e=>e.kind==='tick').length} build steps · ${ev.filter(e=>e.kind==='result'&&e.what==='Test passed').length} tests passed, ${ev.filter(e=>e.kind==='result'&&e.what==='Test failed').length} failed · ${ev.filter(e=>e.kind==='approval').length} approvals`;
   if(lines.an||lines.sj||lines.ch) t += ` · Copy library: ${lines.an} lines approved by Anouar, ${lines.sj} by SJ${lines.ch?', '+lines.ch+' sent back':''}`;
   if(done.length) t += `\n\nCOMPLETED\n` + done.map(b=>`• ${b.id} ${b.t} (${b.owner})`).join('\n');
   Object.keys(byP).sort().forEach(n=>{ t += `\n\n${n.toUpperCase()}\n` + byP[n].map(e=>`• ${hm(e.at)} ${e.b.id}: ${e.what}${e.note?' ('+e.note+')':''}`).join('\n'); });
@@ -5672,7 +5672,7 @@ function nextStep(b){ if(isComplete(b)) return null; const c = checksOf(b).find(
 function teamsEmail(name){ const p = (ST.people||{}).emails || {}; return (p[name]||'').trim(); }
 function teamsChat(name, msg){ const e = teamsEmail(name); if(!e){ ST.view = 'open'; ST.showEmails = true; render(); alertBox('Add '+name+"'s work email under \"Teams emails\" first, then try again."); return; } window.open('https://teams.microsoft.com/l/chat/0/0?users='+encodeURIComponent(e)+'&message='+encodeURIComponent(msg.slice(0,1500)), '_blank', 'noopener'); }
 function boxReminder(b){ const n = nextStep(b); if(!n) return ''; const d = dueOf(b);
-  return `Hi ${n.who}, a reminder from the CrowdtoLive board: ${b.id} ${b.t} needs "${tickLabel(b,n.c)}"${d?' by '+fmtDate(d):''}. ${stateOf(b)==='overdue'?'It is overdue. ':''}Open it here: ${boxLink(b.id)}`; }
+  return `Hi ${n.who}, a reminder from the CrowdtoLive® board: ${b.id} ${b.t} needs "${tickLabel(b,n.c)}"${d?' by '+fmtDate(d):''}. ${stateOf(b)==='overdue'?'It is overdue. ':''}Open it here: ${boxLink(b.id)}`; }
 function personReminder(name){
   const F = flowOf(ST.flow), today = TODAY();
   const mine = blocksOf(F,true).filter(b=>typeof inScope!=='function'||inScope(b)).filter(b=>{ const n = nextStep(b); return n && n.who===name && !tickBlocked(b,n.c); }).map(b=>({b, d:dueOf(b), n:nextStep(b)})).sort((a,c)=>(a.d||'9')<(c.d||'9')?-1:1);

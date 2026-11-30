@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manchester, let's get you the keys | CrowdtoLive by Bayuti</title>
+<title>Manchester, let's get you the keys | CrowdtoLive® by Bayuti</title>
 <meta name="description" content="Home deposit ready? Own a share of your Manchester home from day one and pay rent only on the rest. No mortgage, no interest. Check what you can buy in two minutes.">
 <link rel="canonical" href="https://crowdtolive.bayuti.com/manchester/ready">
 <meta property="og:title" content="Manchester, let's get you the keys">
@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(3,7,51,.8);backdrop-filter:blur(6px)}
 
 <header class="nav"><div class="bar">
   <img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti">
-  <span class="ctl">CrowdtoLive by Bayuti</span>
+  <span class="ctl">CrowdtoLive® by Bayuti</span>
   <a class="go" href="#" data-cta="nav">Get the app</a>
 </div></header>
 
@@ -254,10 +254,10 @@ dialog::backdrop{background:rgba(3,7,51,.8);backdrop-filter:blur(6px)}
 <section class="light" aria-labelledby="cmp">
   <div class="wrap">
     <h2 id="cmp" class="reveal">Same front door.<br>Different ten years.</h2>
-    <p class="lead reveal">Renting vs CrowdtoLive, side by side.</p>
+    <p class="lead reveal">Renting vs CrowdtoLive®, side by side.</p>
     <div class="vs">
       <div class="side rent reveal"><h3>Renting</h3><ul><li><i>✕</i>You own nothing</li><li><i>✕</i>Rent on the whole home</li><li><i>✕</i>Rent goes up every year</li><li><i>✕</i>Paint over the height marks when you leave</li></ul></div>
-      <div class="side ctl2 reveal"><h3>CrowdtoLive</h3><ul><li><i>✓</i>A share of your home from day one</li><li><i>✓</i>Rent only on the part you don't own</li><li><i>✓</i>Buy more, and your rent goes down</li><li><i>✓</i>No mortgage. No interest.</li></ul></div>
+      <div class="side ctl2 reveal"><h3>CrowdtoLive®</h3><ul><li><i>✓</i>A share of your home from day one</li><li><i>✓</i>Rent only on the part you don't own</li><li><i>✓</i>Buy more, and your rent goes down</li><li><i>✓</i>No mortgage. No interest.</li></ul></div>
     </div>
   </div>
 </section>
@@ -280,7 +280,7 @@ dialog::backdrop{background:rgba(3,7,51,.8);backdrop-filter:blur(6px)}
     <details><summary>What do I need to start?</summary><p>Your home deposit, your ID, and the Bayuti app. Your Bayuti Score in the app shows your home budget in a couple of minutes.</p></details>
     <details><summary>Is there a credit check?</summary><p>Not to start. Your Bayuti Score uses the answers you give us. Checks only come later, when you apply for a specific home.</p></details>
     <details><summary>How quickly will I hear back?</summary><p>Once you submit a home in the app, you'll usually hear back within 24 hours.</p></details>
-    <details><summary>Is it Shariah compliant?</summary><p>Yes. CrowdtoLive is certified Shariah compliant, certificate 2578875-01.</p></details>
+    <details><summary>Is it Shariah compliant?</summary><p>Yes. CrowdtoLive® is certified Shariah compliant, certificate 2578875-01.</p></details>
   </div>
 </section>
 
@@ -296,7 +296,7 @@ dialog::backdrop{background:rgba(3,7,51,.8);backdrop-filter:blur(6px)}
 <div class="stick" id="stick"><a class="cta" href="#" data-cta="sticky">Download the app and apply <span class="arr" aria-hidden="true">→</span></a></div>
 
 <footer><div class="wrap">
-  <p>CrowdtoLive by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
+  <p>CrowdtoLive® by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
   <p><a href="https://www.bayuti.com/faq">FAQs</a> · <a href="https://www.bayuti.com/privacy-policy">Privacy</a> · <a href="https://www.bayuti.com/terms">Terms</a> · <a href="mailto:growth@bayuti.com">growth@bayuti.com</a></p>
 </div></footer>
 
@@ -351,6 +351,7 @@ function track(event, props){
   var data = Object.assign({event: event, city: CONFIG.city, persona: CONFIG.persona, page: CONFIG.page}, (window.CTL_UTM||{}).last, props||{});
   (window.dataLayer = window.dataLayer || []).push(data);
   if(window._cio && _cio.track) _cio.track(event, data);
+  try{ if(typeof window.clarity === 'function'){ window.clarity('event', event); } }catch(e){}
   if(location.hostname === 'localhost') console.log('[track]', data);
 }
 track('page_viewed', {first_utm_source: (CTL_UTM.first||{}).utm_source || 'direct'});
@@ -387,6 +388,28 @@ if(new URLSearchParams(location.search).get('go') === 'app' && osOf() !== 'deskt
     var s = document.getElementById('stick'); if(s) s.classList.toggle('on', h.scrollTop > 520);
   }, {passive: true});
   document.querySelectorAll('details').forEach(function(d){ d.addEventListener('toggle', function(){ if(d.open) track('faq_opened', {question: d.querySelector('summary').textContent}); }); });
+})();
+</script>
+<script>
+/* ===== Microsoft Clarity: every button and link gets its own name =====
+   DEV · paste the Clarity project ID below (Clarity > Settings > Overview).
+   Leave it empty if Clarity is already loaded through Google Tag Manager: the button names still work. */
+window.CTL_CLARITY_ID = window.CTL_CLARITY_ID || '';
+(function(){
+  var ID = window.CTL_CLARITY_ID;
+  if(ID && typeof window.clarity !== 'function'){ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ID); }
+  function C(){ try{ if(typeof window.clarity === 'function') window.clarity.apply(null, arguments); }catch(e){} }
+  var cfg = (typeof CONFIG !== 'undefined' && CONFIG) || {};
+  C('set','city', String(cfg.city||'')); C('set','persona', String(cfg.persona||'')); C('set','page', String(cfg.page||location.pathname));
+  var u = ((window.CTL_UTM||{}).last)||{}; ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(u[k]) C('set', k, String(u[k])); });
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40); }
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('a,button,[role="button"],summary,input[type="submit"],input[type="radio"],input[type="checkbox"]') : null; if(!el) return;
+    var name = el.getAttribute('data-clarity') || el.getAttribute('data-cta') || el.getAttribute('aria-label') || el.textContent || el.value || el.name;
+    var ev = 'btn_' + slug(name); if(ev === 'btn_') return;
+    C('event', ev); C('set', 'last_button', ev);
+    (window.dataLayer = window.dataLayer || []).push({event:'button_clicked', button:ev, page: String(cfg.page||location.pathname)});
+  }, true);
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manchester, you've already bought a house. It just isn't yours. | CrowdtoLive by Bayuti</title>
+<title>Manchester, you've already bought a house. It just isn't yours. | CrowdtoLive® by Bayuti</title>
 <meta name="description" content="Put in your rent and see what owning a share of your Manchester home would look like instead. 60 seconds, no credit check.">
 <link rel="canonical" href="https://crowdtolive.bayuti.com/manchester">
 <meta property="og:title" content="Manchester, you've already bought a house. It just isn't yours.">
@@ -194,7 +194,7 @@ h1{font-size:clamp(42px,6vw,86px)}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SBGPBFX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="nav"><div class="bar">
   <img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti">
-  <span class="ctl">CrowdtoLive by Bayuti</span>
+  <span class="ctl">CrowdtoLive® by Bayuti</span>
   <a class="go" href="#calculator" data-cta="nav">Get the calculator</a>
 </div></header>
 <script>
@@ -210,6 +210,7 @@ function track(event, props){
   var data = Object.assign({event: event, city: CONFIG.city, persona: CONFIG.persona, page: CONFIG.page}, (window.CTL_UTM||{}).last, props||{});
   (window.dataLayer = window.dataLayer || []).push(data);
   if(window._cio && _cio.track) _cio.track(event, data);
+  try{ if(typeof window.clarity === 'function'){ window.clarity('event', event); } }catch(e){}
 }
 track('page_viewed', {first_utm_source: (CTL_UTM.first||{}).utm_source || 'direct'});
 /* DEV 4 · city numbers for the calculator. Change per city. */
@@ -406,7 +407,7 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
     card(740, 'CO OWNING', gbp(r.owned), 'of the home is mine ('+gbp(r.ctlRent)+' rent paid)', true);
     card(960, 'EACH MONTH', gbp(r.first.rent+r.first.more)+' → '+gbp(r.last.rent+r.last.more), 'rent + towards my home, start to end', false);
     x.fillStyle = '#C9CEFF'; x.font = f(600,22); x.fillText('Illustration only, not a quote. Rent '+gbp(S.rent)+', home '+gbp(S.price)+',', 80, 1205); x.fillText('home deposit '+gbp(S.dep)+', '+gbp(S.more)+' a month towards more of the home.', 80, 1236);
-    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive by Bayuti · crowdtolive.bayuti.com', 80, 1280);
+    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive® by Bayuti · crowdtolive.bayuti.com', 80, 1280);
     var a = document.createElement('a'); a.download = 'my-'+C.city.toLowerCase()+'-numbers.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
     msg('Downloaded. Check your downloads folder.'); tk('calculator_downloaded');
   });
@@ -441,14 +442,14 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
     <h2 id="faq" class="reveal">Your questions.</h2>
     <details><summary>Is this a quote?</summary><p>No. It's an illustration using today's rent and home price. Your Bayuti Score in the app gives you your real home budget.</p></details>
     <details><summary>Can I keep my numbers?</summary><p>Yes. Email them to yourself, download them as an image, print them to PDF, or copy a link that opens the calculator with your numbers.</p></details>
-    <details><summary>Is CrowdtoLive a mortgage?</summary><p>No. You buy a share of your home with your home deposit, pay rent only on the part you don't own yet, and buy more over time. No loan and no interest.</p></details>
-    <details><summary>Is it Shariah compliant?</summary><p>Yes. CrowdtoLive is certified Shariah compliant, certificate 2578875-01.</p></details>
+    <details><summary>Is CrowdtoLive® a mortgage?</summary><p>No. You buy a share of your home with your home deposit, pay rent only on the part you don't own yet, and buy more over time. No loan and no interest.</p></details>
+    <details><summary>Is it Shariah compliant?</summary><p>Yes. CrowdtoLive® is certified Shariah compliant, certificate 2578875-01.</p></details>
   </div>
 </section>
 </main>
 <div class="stick" id="stick"><a class="cta" href="#calculator" data-cta="sticky">Get the calculator <span class="arr" aria-hidden="true">→</span></a></div>
 <footer><div class="wrap">
-  <p>CrowdtoLive by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
+  <p>CrowdtoLive® by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the Financial Conduct Authority (FRN 822039). Registered in England and Wales, company number 10347767. 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ.</p>
   <p><a href="https://www.bayuti.com/faq">FAQs</a> · <a href="https://www.bayuti.com/privacy-policy">Privacy</a> · <a href="https://www.bayuti.com/terms">Terms</a> · <a href="mailto:growth@bayuti.com">growth@bayuti.com</a></p>
 </div></footer>
 <script>
@@ -471,6 +472,28 @@ document.addEventListener('click', function(e){ var a = e.target.closest('[data-
     el.querySelectorAll('[data-count]').forEach(function(n){ if(reduce) return; var to = +n.dataset.count, p = n.dataset.prefix||'', t0 = performance.now(), d = 1400;
       (function tick(t){ var k = Math.min(1,(t-t0)/d), v = Math.round(to*(1-Math.pow(1-k,3))); n.textContent = p+v.toLocaleString('en-GB'); if(k<1) requestAnimationFrame(tick); })(t0); }); }); }, {threshold:.2});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script>
+/* ===== Microsoft Clarity: every button and link gets its own name =====
+   DEV · paste the Clarity project ID below (Clarity > Settings > Overview).
+   Leave it empty if Clarity is already loaded through Google Tag Manager: the button names still work. */
+window.CTL_CLARITY_ID = window.CTL_CLARITY_ID || '';
+(function(){
+  var ID = window.CTL_CLARITY_ID;
+  if(ID && typeof window.clarity !== 'function'){ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",ID); }
+  function C(){ try{ if(typeof window.clarity === 'function') window.clarity.apply(null, arguments); }catch(e){} }
+  var cfg = (typeof CONFIG !== 'undefined' && CONFIG) || {};
+  C('set','city', String(cfg.city||'')); C('set','persona', String(cfg.persona||'')); C('set','page', String(cfg.page||location.pathname));
+  var u = ((window.CTL_UTM||{}).last)||{}; ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ if(u[k]) C('set', k, String(u[k])); });
+  function slug(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40); }
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('a,button,[role="button"],summary,input[type="submit"],input[type="radio"],input[type="checkbox"]') : null; if(!el) return;
+    var name = el.getAttribute('data-clarity') || el.getAttribute('data-cta') || el.getAttribute('aria-label') || el.textContent || el.value || el.name;
+    var ev = 'btn_' + slug(name); if(ev === 'btn_') return;
+    C('event', ev); C('set', 'last_button', ev);
+    (window.dataLayer = window.dataLayer || []).push({event:'button_clicked', button:ev, page: String(cfg.page||location.pathname)});
+  }, true);
 })();
 </script>
 </body>
