@@ -209,7 +209,7 @@ function track(event, props){
 }
 track('page_viewed', {first_utm_source: (CTL_UTM.first||{}).utm_source || 'direct'});
 /* DEV 4 · city numbers for the calculator. Change per city. */
-window.CALC_DEFAULTS = {city:'Manchester', rent:1380, price:241000, dep:24100, more:200, yrs:10, shareUrl:'https://crowdtolive.bayuti.com/manchester/calculator'};
+window.CALC_DEFAULTS = {city:'Manchester', presetLabel:'An example', s1:50000, s2:30000, s3:0, s4:0, people:2, dep:40000, price:241000, buy:5000, every:6, shareUrl:'https://crowdtolive.bayuti.com/manchester/calculator'};
 </script>
 <div class="st">
   <header><img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/Bayuti%20-%20White%20Logo.png" alt="Bayuti"><span>CrowdtoLive® calculator</span></header>
@@ -263,23 +263,40 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
 .keep .msg{font-size:13px;font-weight:700;color:var(--neon);min-height:1em}
 @media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr);padding:20px;border-radius:26px}.keep .row{flex-wrap:wrap}.keep .row input,.keep .go2{flex:1 1 100%}.duo{gap:8px}.box{padding:14px}.duo{grid-template-columns:1fr 1fr}.housewrap{grid-template-columns:110px 1fr}.house{width:110px;height:96px}}
 @media print{.keep .row,.keep .tools,.presets{display:none}.calc{box-shadow:none;grid-template-columns:1fr 1fr}}
+.fld .sub{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.fld select{font:inherit;font-weight:800;font-size:14px;border:2px solid #DDE0F0;border-radius:999px;padding:6px 10px;color:var(--navy);background:#fff}
+.addp{font:inherit;font-weight:800;font-size:13.5px;border:2px dashed #C9CDF0;background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;cursor:pointer;margin:-6px 0 18px}
+.rmp{font:inherit;font-size:12px;font-weight:800;border:0;background:none;color:var(--muted);cursor:pointer;text-decoration:underline}
+.cap{border-radius:22px;padding:18px;background:linear-gradient(150deg,#000F96,#3D5BFF);color:#fff;box-shadow:0 20px 40px rgba(0,15,150,.3)}
+.cap small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--neon)}
+.cap b{display:block;font-family:var(--display);font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.03em;margin:6px 0 4px}
+.cap p{margin:0;font-size:13.5px;font-weight:700;color:#C9CEFF}
+.why{margin:0;font-weight:700;font-size:14px;border-radius:16px;padding:12px 14px;background:#F0F1FA;color:var(--ink)}
+.why.warn{background:#FFF4E5;color:#6B4E00}.why.bad{background:#FDECEC;color:#8A1C1C}
+.box.plain{background:#F0F1FA}.box.plain small{color:var(--muted)}.box.plain b{color:var(--navy)}.box.plain span{color:var(--muted)}
 </style>
 
 <div class="calc" id="calc" role="region" aria-labelledby="calc-h">
   <div>
     <h3 id="calc-h">Your numbers</h3>
     <p class="hint">Move the sliders. Everything updates as you go.</p>
-    <div class="presets" role="group" aria-label="Start from"><button type="button" data-preset="city" aria-pressed="true" id="pr-city">Manchester average</button><button type="button" data-preset="mine" aria-pressed="false">My own numbers</button></div>
-    <div class="fld"><div class="top"><label for="c-rent">Your rent a month</label><output id="o-rent" for="c-rent"></output></div><input type="range" id="c-rent" min="500" max="3000" step="10"></div>
-    <div class="fld"><div class="top"><label for="c-price">The home you want</label><output id="o-price" for="c-price"></output></div><input type="range" id="c-price" min="100000" max="600000" step="1000"></div>
-    <div class="fld"><div class="top"><label for="c-dep">Your home deposit</label><output id="o-dep" for="c-dep"></output></div><input type="range" id="c-dep" min="5000" max="150000" step="500"><small id="s-dep"></small></div>
-    <div class="fld"><div class="top"><label for="c-more">Put towards more of your home, a month</label><output id="o-more" for="c-more"></output></div><input type="range" id="c-more" min="0" max="2000" step="25"></div>
-    <div class="fld"><div class="top"><label for="c-yrs">Over how many years</label><output id="o-yrs" for="c-yrs"></output></div><input type="range" id="c-yrs" min="1" max="25" step="1"></div>
+    <div class="presets" role="group" aria-label="Start from"><button type="button" data-preset="city" aria-pressed="true" id="pr-city">An example</button><button type="button" data-preset="mine" aria-pressed="false">My own numbers</button></div>
+    <div class="fld"><div class="top"><label for="c-s1">Your salary a year, before tax</label><output id="o-s1" for="c-s1"></output></div><input type="range" id="c-s1" min="0" max="150000" step="1000"></div>
+    <div class="fld" id="f-s2" hidden><div class="top"><label for="c-s2">Second person's salary</label><output id="o-s2" for="c-s2"></output></div><input type="range" id="c-s2" min="0" max="150000" step="1000"><button type="button" class="rmp" data-rmp="2">Remove</button></div>
+    <div class="fld" id="f-s3" hidden><div class="top"><label for="c-s3">Third person's salary</label><output id="o-s3" for="c-s3"></output></div><input type="range" id="c-s3" min="0" max="150000" step="1000"><button type="button" class="rmp" data-rmp="3">Remove</button></div>
+    <div class="fld" id="f-s4" hidden><div class="top"><label for="c-s4">Fourth person's salary</label><output id="o-s4" for="c-s4"></output></div><input type="range" id="c-s4" min="0" max="150000" step="1000"><button type="button" class="rmp" data-rmp="4">Remove</button></div>
+    <button type="button" class="addp" id="c-addp">+ Add someone buying with you</button>
+    <div class="fld"><div class="top"><label for="c-dep">Your home deposit</label><output id="o-dep" for="c-dep"></output></div><input type="range" id="c-dep" min="0" max="250000" step="500"></div>
+    <div class="fld"><div class="top"><label for="c-price">The home you're looking at</label><output id="o-price" for="c-price"></output></div><input type="range" id="c-price" min="75000" max="600000" step="1000"><small id="s-price"></small></div>
+    <div class="fld"><div class="top"><label for="c-buy">Buy more of your home</label><output id="o-buy" for="c-buy"></output></div><input type="range" id="c-buy" min="0" max="20000" step="500">
+      <div class="sub"><label for="c-every">every</label><select id="c-every"><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select><small id="s-buy" style="margin:0"></small></div></div>
   </div>
   <div class="res" aria-live="polite">
+    <div class="cap"><small>Homes you could look at</small><b id="r-max">£0</b><p id="r-max-t"></p></div>
+    <p class="why" id="r-why"></p>
     <div class="duo">
-      <div class="box rent"><small>Renting</small><b id="r-rent">£0</b><span>of rent paid, owned: nothing</span></div>
-      <div class="box own"><small>Co owning</small><b id="r-own">£0</b><span id="r-own-t">of your home is yours</span></div>
+      <div class="box plain"><small>Rent a month, at the start</small><b id="r-rent">£0</b><span id="r-rent-t">rent only on the part you don't own</span></div>
+      <div class="box own"><small>Yours from day one</small><b id="r-own">0%</b><span id="r-own-t">of the home, with your home deposit</span></div>
     </div>
     <div class="housewrap">
       <svg class="house" viewBox="0 0 150 130" aria-hidden="true">
@@ -290,15 +307,16 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
         <path d="M75 6 L144 62 L130 62 L130 124 L20 124 L20 62 L6 62 Z" fill="none" stroke="#000F96" stroke-width="5" stroke-linejoin="round"/>
         <rect x="62" y="88" width="26" height="36" rx="4" fill="#000F96"/>
       </svg>
-      <div><b id="r-share">0%</b><p id="r-share-t">of the home is yours after 10 years</p></div>
+      <div><b id="r-yrs">0</b><p id="r-yrs-t"></p></div>
     </div>
     <p class="permo" id="r-rentdrop"></p>
     <p class="tot" id="r-total"></p>
     <div class="chart">
-      <div class="lg"><span><i style="background:#B9BED8"></i>Rent paid, renting</span><span><i style="background:#00A569"></i>Rent paid, co owning (not counting what you put towards your home)</span></div>
-      <svg id="c-svg" viewBox="0 0 400 170" role="img" aria-label="Rent paid over time, renting against co owning"></svg>
+      <div class="lg"><span><i style="background:#00A569"></i>Share of the home that's yours</span><span><i style="background:#000F96"></i>Rent a month</span></div>
+      <svg id="c-svg" viewBox="0 0 400 170" role="img" aria-label="Your share of the home and your monthly rent over time"></svg>
     </div>
-    <p class="disc">Illustration only, not a quote or a forecast. It keeps today's rent and home price the same. Rent on the part you don't own is the market rent times the share you don't own yet [Anouar to confirm this is how rent on the rest is set]. Money you put towards your home buys more of it at today's price. Your real figures depend on the home, its rent and when you buy more.</p>
+    <p class="tot" id="r-stress"></p>
+    <p class="disc" id="r-disc"></p>
     <div class="keep">
       <p>Keep your numbers</p>
       <form class="row" id="c-form" novalidate><label class="sr" for="c-email">Your email</label><input id="c-email" type="email" placeholder="Your email" autocomplete="email"><button class="go2" type="submit">Email me my numbers</button></form>
@@ -310,97 +328,138 @@ input[type=range]:focus-visible{outline:3px solid var(--neon);outline-offset:4px
 
 <script>
 (function(){
-  var C = window.CALC = Object.assign({city:'Manchester', rent:1380, price:241000, dep:24100, more:200, yrs:10, page:'CALC-1'}, window.CALC_DEFAULTS||{});
+  /* DEV · the product rules. Change them here only (from the Model sheet, 1 Dec 2026). */
+  var RULES = {rate:0.08, rise:0.01, riseMonths:24, cap:0.40, minDep:0.05, maxFin:500000, minValue:75000};
+  var C = window.CALC = Object.assign({city:'Manchester', s1:50000, s2:30000, s3:0, s4:0, people:2, dep:40000, price:280000, buy:5000, every:6, page:'CALC-1'}, window.CALC_DEFAULTS||{});
+  var R = Object.assign({}, RULES, C.rules||{});
   var q = new URLSearchParams(location.search), $ = function(id){ return document.getElementById(id); };
-  var S = {rent:+q.get('rent')||C.rent, price:+q.get('price')||C.price, dep:+q.get('dep')||C.dep, more:q.get('more')!=null?+q.get('more'):C.more, yrs:+q.get('yrs')||C.yrs};
-  var IN = {rent:$('c-rent'), price:$('c-price'), dep:$('c-dep'), more:$('c-more'), yrs:$('c-yrs')};
+  var num = function(k, d){ return q.get(k)!=null && q.get(k)!=='' && !isNaN(+q.get(k)) ? +q.get(k) : d; };
+  var S = {s1:num('s1',C.s1), s2:num('s2',C.s2), s3:num('s3',C.s3), s4:num('s4',C.s4), dep:num('dep',C.dep), price:num('price',C.price), buy:num('buy',C.buy), every:num('every',C.every)};
+  var people = num('people', C.people);
+  var IN = {s1:$('c-s1'), s2:$('c-s2'), s3:$('c-s3'), s4:$('c-s4'), dep:$('c-dep'), price:$('c-price'), buy:$('c-buy')};
   var gbp = function(v){ return '£'+Math.round(v).toLocaleString('en-GB'); };
+  var pct = function(v, d){ return (Math.round(v*100*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('en-GB')+'%'; };
   var tk = window.track || function(){};
-  /* The model, month by month, at today's rent and home price:
-     renting: you pay the full rent and own nothing.
-     co owning: your home deposit buys a share on day one; you pay rent only on the part you don't own yet,
-     plus whatever you put towards buying more. Each month that payment buys more of the home, so the rent drops.
-     Money out = rent (gone) + payments towards your share (they become yours). */
-  function model(){
-    var share = Math.min(1, S.dep / S.price), months = S.yrs*12, rentPaid = 0, ctlRent = 0, bought = 0, ptsR = [0], ptsC = [0], ownedAt = null;
-    var first = {rent: S.rent*(1-share), more: share<1 ? Math.min(S.more, (1-share)*S.price) : 0}, last = first;
-    for(var m=1; m<=months; m++){
-      var rentM = S.rent*(1-share), moreM = Math.min(S.more, (1-share)*S.price);
-      ctlRent += rentM; bought += moreM; rentPaid += S.rent; last = {rent: rentM, more: moreM};
-      share = Math.min(1, share + moreM / S.price);
-      if(share>=1 && ownedAt===null) ownedAt = m;
-      if(m % Math.max(1, Math.round(months/40)) === 0 || m === months){ ptsR.push(rentPaid); ptsC.push(ctlRent); }
+  var yrsTxt = function(m){ var y = m/12; return y < 1 ? m+' months' : (Math.round(y*10)/10).toLocaleString('en-GB')+' years'; };
+
+  /* 1. What you can afford: the Model sheet. */
+  function afford(){
+    var inc = S.s1 + (people>1?S.s2:0) + (people>2?S.s3:0) + (people>3?S.s4:0), mon = inc/12, maxRent = mon*R.cap;
+    var byRent = maxRent*12/R.rate, byDep = S.dep/R.minDep - S.dep, fin = Math.max(0, Math.min(byRent, byDep, R.maxFin));
+    var limit = fin===R.maxFin && R.maxFin<=Math.min(byRent,byDep) ? 'max' : byRent<=byDep ? 'rent' : 'deposit';
+    var value = fin + S.dep, depNeeded = Math.min(byRent, R.maxFin)*R.minDep/(1-R.minDep), gap = Math.max(0, depNeeded - S.dep);
+    var stressMult = R.cap/(R.rate+R.rise), stressValue = Math.min(stressMult*inc, R.maxFin, byDep) + S.dep;
+    return {inc:inc, mon:mon, maxRent:maxRent, byRent:byRent, byDep:byDep, fin:fin, limit:limit, value:value, depNeeded:depNeeded, gap:gap, gapValue:Math.min(byRent,R.maxFin)+depNeeded, stressValue:stressValue, mult: inc ? fin/inc : 0};
+  }
+  /* 2 and 3. The home you pick: rent only on the part you don't own, and buying more every few months (the Staircasing sheet).
+     The rent rate rises evenly by R.rise over R.riseMonths, then stays flat. Shares are bought at today's value. */
+  function staircase(){
+    var price = S.price, bal = Math.max(0, price - S.dep), m = 0, rentTot = 0, capTot = 0, pts = [], firstRent = bal*R.rate/12, maxM = 480;
+    var rateAt = function(mm){ return R.rate + R.rise*Math.min(mm, R.riseMonths)/R.riseMonths; };
+    pts.push({m:0, share: price ? 1-bal/price : 1, rent: firstRent});
+    while(bal > 0.5 && m < maxM){
+      for(var i=0; i<S.every && m<maxM; i++){ m++; var r = bal*rateAt(m)/12; rentTot += r; pts.push({m:m, share:1-bal/price, rent:r}); }
+      if(S.buy > 0){ var b = Math.min(S.buy, bal); bal -= b; capTot += b; }
+      if(S.buy <= 0 && m >= 300) break;
     }
-    return {rentPaid:rentPaid, ctlRent:ctlRent, bought:bought, share:share, owned: share*S.price, first:first, last:last, ownedAt:ownedAt, ptsR:ptsR, ptsC:ptsC,
-      outRent: rentPaid, outCtl: ctlRent + bought};
+    pts.push({m:m, share:1-bal/price, rent: bal*rateAt(m)/12});
+    var afterRise = Math.max(0, price - S.dep)*(R.rate+R.rise)/12;
+    return {price:price, finance:Math.max(0, price-S.dep), share0: price ? Math.min(1, S.dep/price) : 1, firstRent:firstRent, afterRise:afterRise, months: bal<=0.5 ? m : null, rentTot:rentTot, capTot:capTot, pts:pts, endShare:1-bal/price, horizon:m};
   }
   var anim = {};
   function tween(el, to, fmt){ var from = anim[el.id]||0; anim[el.id] = to; var t0 = performance.now(), d = 450;
     (function f(t){ var k = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-k,3); el.textContent = fmt(from+(to-from)*e); if(k<1) requestAnimationFrame(f); })(t0); }
-  function draw(r){
-    var W = 400, H = 170, pad = 8, max = Math.max(r.ptsR[r.ptsR.length-1], 1), n = r.ptsR.length-1;
-    var pt = function(v,i){ return (pad+(W-2*pad)*i/n).toFixed(1)+','+(H-pad-(H-2*pad)*v/max).toFixed(1); };
-    var path = function(p){ return p.map(function(v,i){ return (i?'L':'M')+pt(v,i); }).join(''); };
-    var back = r.ptsC.map(function(v,i){ return 'L'+pt(v,i); }).reverse().join('');
-    var gap = path(r.ptsR) + back;
-    $('c-svg').innerHTML = '<path d="'+gap+'Z" fill="rgba(43,224,143,.18)"/><path class="ln" d="'+path(r.ptsR)+'" stroke="#B9BED8"/><path class="ln" d="'+path(r.ptsC)+'" stroke="#00A569"/>'
-      + '<text x="'+(W-pad)+'" y="16" text-anchor="end" font-size="12" font-weight="800" fill="#00704A">'+gbp(r.rentPaid-r.ctlRent)+' less rent paid</text>';
+  function draw(st){
+    var W = 400, H = 170, pad = 10, pts = st.pts, n = Math.max(1, pts[pts.length-1].m), mr = Math.max.apply(null, pts.map(function(p){ return p.rent; }).concat([1]));
+    var X = function(m){ return (pad+(W-2*pad)*m/n).toFixed(1); }, Ys = function(v){ return (H-pad-(H-2*pad)*v).toFixed(1); }, Yr = function(v){ return (H-pad-(H-2*pad)*v/mr*0.9).toFixed(1); };
+    var share = pts.map(function(p,i){ return (i?'L':'M')+X(p.m)+','+Ys(p.share); }).join(''), area = share+'L'+X(n)+','+(H-pad)+'L'+X(0)+','+(H-pad)+'Z';
+    var rent = pts.map(function(p,i){ return (i?'L':'M')+X(p.m)+','+Yr(p.rent); }).join('');
+    var ticks = ''; for(var y=5; y*12<n*0.94; y+=5) ticks += '<line x1="'+X(y*12)+'" x2="'+X(y*12)+'" y1="'+pad+'" y2="'+(H-pad)+'" stroke="#E4E6F2"/><text x="'+X(y*12)+'" y="'+(H-pad-4)+'" font-size="10" text-anchor="middle" fill="#6B6F8F">'+y+'y</text>';
+    $('c-svg').innerHTML = ticks+'<path d="'+area+'" fill="rgba(43,224,143,.22)"/><path class="ln" d="'+share+'" stroke="#00A569"/><path class="ln" d="'+rent+'" stroke="#000F96"/>';
   }
+  function setSlider(el, v){ el.value = v; el.style.setProperty('--p', ((v-el.min)/(el.max-el.min)*100)+'%'); }
   function update(src){
-    if(S.dep > S.price*0.9) S.dep = Math.round(S.price*0.9/500)*500;
-    Object.keys(IN).forEach(function(k){ var el = IN[k]; el.value = S[k]; el.style.setProperty('--p', ((S[k]-el.min)/(el.max-el.min)*100)+'%'); });
-    $('o-rent').textContent = gbp(S.rent); $('o-price').textContent = gbp(S.price); $('o-dep').textContent = gbp(S.dep); $('o-more').textContent = gbp(S.more); $('o-yrs').textContent = S.yrs+(S.yrs>1?' years':' year');
-    $('s-dep').textContent = 'That buys '+Math.round(S.dep/S.price*100)+'% of the home on day one.';
-    var r = model();
-    tween($('r-rent'), r.rentPaid, gbp); tween($('r-own'), r.owned, gbp); tween($('r-share'), r.share*100, function(v){ return Math.round(v)+'%'; });
-    $('r-own-t').textContent = 'is yours: '+gbp(S.dep)+' home deposit + '+gbp(r.bought)+' you put in';
-    $('r-share-t').textContent = r.ownedAt ? 'of the home is yours: fully yours after '+(r.ownedAt<12?r.ownedAt+' months':Math.round(r.ownedAt/12*10)/10+' years') : 'of the home is yours after '+S.yrs+(S.yrs>1?' years':' year');
-    var fm = r.first.rent + r.first.more, lm = r.last.rent + r.last.more;
-    $('r-rentdrop').textContent = 'Each month, renting: '+gbp(S.rent)+'. Co owning: '+gbp(r.first.rent)+' rent + '+gbp(r.first.more)+' towards your home = '+gbp(fm)+' at the start, '+gbp(r.last.rent)+' rent + '+gbp(r.last.more)+' = '+gbp(lm)+' by the end.';
-    $('r-total').innerHTML = 'Over '+S.yrs+(S.yrs>1?' years':' year')+'. Renting: <b>'+gbp(r.outRent)+'</b> of rent, and nothing is yours. Co owning: <b>'+gbp(r.ctlRent)+'</b> of rent and <b>'+gbp(r.bought)+'</b> towards your home. At the end, <b>'+gbp(r.owned)+'</b> of the home is yours: your '+gbp(S.dep)+' home deposit plus the '+gbp(r.bought)+' you put in.';
-    var h = 118*r.share; $('h-fill').setAttribute('y', 124-h); $('h-fill').setAttribute('height', h);
-    draw(r); C.last = r;
-    if(src) tk('calculator_used', {field: src, rent:S.rent, price:S.price, home_deposit:S.dep, monthly_more:S.more, years:S.yrs});
+    for(var i=2;i<=4;i++) $('f-s'+i).hidden = people < i;
+    $('c-addp').hidden = people >= 4;
+    var a = afford();
+    IN.price.max = Math.max(600000, Math.ceil(a.value/10000)*10000);
+    if(S.price < R.minValue) S.price = R.minValue;
+    Object.keys(IN).forEach(function(k){ setSlider(IN[k], S[k]); });
+    $('c-every').value = String(S.every);
+    ['s1','s2','s3','s4'].forEach(function(k){ $('o-'+k).textContent = gbp(S[k]); });
+    $('o-dep').textContent = gbp(S.dep); $('o-price').textContent = gbp(S.price); $('o-buy').textContent = S.buy ? gbp(S.buy) : 'Not yet';
+    $('s-buy').textContent = S.buy ? '' : 'Rent only: your share stays the same';
+    tween($('r-max'), a.value >= R.minValue ? a.value : 0, function(v){ return a.value >= R.minValue ? 'Up to '+gbp(v) : 'Not yet'; });
+    $('r-max-t').textContent = 'Your '+gbp(S.dep)+' home deposit plus up to '+gbp(a.fin)+' from us, on '+gbp(a.inc)+' a year of income'+(people>1?' between '+people+' of you':'')+'.';
+    var why = $('r-why'); why.className = 'why';
+    if(a.value < R.minValue){ why.className = 'why bad'; why.textContent = 'We look at homes from '+gbp(R.minValue)+'. Add income or grow your home deposit to get there.'; }
+    else if(a.limit==='rent') why.textContent = 'Your income sets this limit: rent is never more than '+pct(R.cap)+' of your income before tax, so at most '+gbp(a.maxRent)+' a month.';
+    else if(a.limit==='deposit'){ why.className = 'why warn'; why.textContent = 'Your home deposit sets this limit: it needs to be at least '+pct(R.minDep)+' of the home\'s value. Grow it by '+gbp(a.gap)+' and you could look at homes up to '+gbp(a.gapValue)+'.'; }
+    else why.textContent = 'You\'ve reached our most finance, '+gbp(R.maxFin)+'. A bigger home deposit raises the price you can look at.';
+    var st = staircase(), over = S.price > a.value + 0.5, lowDep = S.dep < S.price*R.minDep;
+    $('s-price').textContent = S.dep >= S.price ? 'Your home deposit covers the whole home.' : over ? 'Above what you could look at today ('+gbp(a.value)+').' : lowDep ? 'Your home deposit needs to be at least '+gbp(S.price*R.minDep)+' for this home.' : 'Within what you could look at.';
+    $('s-price').style.color = (over || lowDep) ? '#B3261E' : '';
+    tween($('r-rent'), st.firstRent, gbp);
+    $('r-rent-t').textContent = 'on the '+gbp(st.finance)+' you don\'t own yet, '+pct(st.firstRent/(a.mon||1))+' of your income';
+    tween($('r-own'), st.share0*100, function(v){ return Math.round(v)+'%'; });
+    $('r-own-t').textContent = 'of the home, with your '+gbp(S.dep)+' home deposit';
+    if(st.months!==null){ $('r-yrs').textContent = st.months===0 ? '100%' : yrsTxt(st.months); $('r-yrs-t').textContent = st.months===0 ? 'of the home is yours from day one' : 'until the whole home is yours, buying '+gbp(S.buy)+' every '+S.every+' months'; }
+    else { $('r-yrs').textContent = Math.round(st.share0*100)+'%'; $('r-yrs-t').textContent = 'stays yours on rent only. Buy more of your home to make more of it yours.'; }
+    var h = 118*(st.months!==null ? 1 : st.share0); $('h-fill').setAttribute('y', 124-h); $('h-fill').setAttribute('height', h);
+    var perMonth = S.buy/S.every;
+    $('r-rentdrop').textContent = st.finance<=0 ? 'No rent: the home is all yours.' : S.buy ? 'Each month: '+gbp(st.firstRent)+' rent at the start, plus about '+gbp(perMonth)+' a month set aside to buy '+gbp(S.buy)+' of your home every '+S.every+' months. Every time you buy more, your rent goes down.'
+      : 'Each month: '+gbp(st.firstRent)+' rent, rent only. Your rent pays for living there; it does not buy more of the home.';
+    $('r-total').innerHTML = st.months ? 'To own the whole home: <b>'+gbp(st.rentTot)+'</b> of rent and <b>'+gbp(st.capTot)+'</b> to buy the rest, over '+yrsTxt(st.months)+'. Cost to own it outright: <b>'+gbp(st.rentTot+st.capTot)+'</b>, on top of your '+gbp(S.dep)+' home deposit, without fees.'
+      : st.months===0 ? '' : 'On rent only you keep paying rent on the '+gbp(st.finance)+' you don\'t own, and your share stays at '+Math.round(st.share0*100)+'%.';
+    $('r-stress').innerHTML = st.finance>0 ? 'These numbers include a rise in the rent rate of '+(R.rise*100)+' point over '+R.riseMonths+' months, from '+pct(R.rate)+' to '+pct(R.rate+R.rise)+'. On today\'s finance that takes rent from '+gbp(st.firstRent)+' to '+gbp(st.afterRise)+' a month ('+pct(st.afterRise/(a.mon||1))+' of your income). To stay within '+pct(R.cap)+' after a rise, look at homes up to <b>'+gbp(a.stressValue)+'</b>.' : '';
+    $('r-disc').textContent = 'Illustration only, not an offer or a quote. Based on a starting rent rate of '+pct(R.rate)+' a year on the part of the home you don\'t own, rent of no more than '+pct(R.cap)+' of household income before tax, a home deposit of at least '+pct(R.minDep)+', up to '+gbp(R.maxFin)+' of finance and homes from '+gbp(R.minValue)+'. Shares you buy later are at today\'s value; home prices can go up or down. Rates can change. Fees are not included. What you can actually get depends on checks on your income, credit and the home.';
+    draw(st); C.last = {a:a, st:st};
+    if(src){ tk('calculator_used', {field: src}); if(!C.started){ C.started = 1; tk('calculator_started', {field: src}); } clearTimeout(C.tv); C.tv = setTimeout(function(){ tk('calculator_result_viewed', {people: people, income_band: band(a.inc, 20000), home_deposit_band: band(S.dep, 10000), max_home_band: band(a.value, 50000), limit: a.limit, buys_more: S.buy>0, years_to_own: st.months ? Math.round(st.months/12) : null}); }, 1500); }
   }
-  var used = {};
-  Object.keys(IN).forEach(function(k){ IN[k].addEventListener('input', function(){ S[k] = +IN[k].value; document.querySelectorAll('[data-preset]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.preset==='mine'); }); update(); });
-    IN[k].addEventListener('change', function(){ if(!used[k]){ used[k] = 1; update(k); } }); });
+  function band(v, step){ var lo = Math.floor(v/step)*step; return '£'+(lo/1000)+'k to £'+((lo+step)/1000)+'k'; }
+  Object.keys(IN).forEach(function(k){ IN[k].addEventListener('input', function(){ S[k] = +IN[k].value; mine(); update(); }); IN[k].addEventListener('change', function(){ update(k); }); });
+  $('c-every').addEventListener('change', function(){ S.every = +this.value; mine(); update('every'); });
+  $('c-addp').addEventListener('click', function(){ people = Math.min(4, people+1); if(!S['s'+people]) S['s'+people] = 25000; mine(); update('people'); var f = $('c-s'+people); if(f) f.focus(); });
+  document.querySelectorAll('[data-rmp]').forEach(function(b){ b.addEventListener('click', function(){ var i = +b.dataset.rmp; for(var j=i;j<4;j++) S['s'+j] = S['s'+(j+1)]; S.s4 = 0; people = Math.max(1, people-1); mine(); update('people'); }); });
+  function mine(){ document.querySelectorAll('[data-preset]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.preset==='mine'); }); }
   document.querySelectorAll('[data-preset]').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('[data-preset]').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
-    if(b.dataset.preset==='city'){ S = {rent:C.rent, price:C.price, dep:C.dep, more:C.more, yrs:C.yrs}; update(); } else IN.rent.focus(); }); });
-  $('pr-city').textContent = C.city+' average';
-  function link(){ var u = new URL(C.shareUrl || location.href); ['rent','price','dep','more','yrs'].forEach(function(k){ u.searchParams.set(k, S[k]); }); return u.toString(); }
+    if(b.dataset.preset==='city'){ S = {s1:C.s1, s2:C.s2, s3:C.s3, s4:C.s4, dep:C.dep, price:C.price, buy:C.buy, every:C.every}; people = C.people; update(); } else IN.s1.focus(); }); });
+  $('pr-city').textContent = C.presetLabel || 'An example';
+  function link(){ var u = new URL(C.shareUrl || location.href); ['s1','s2','s3','s4','dep','price','buy','every'].forEach(function(k){ u.searchParams.set(k, S[k]); }); u.searchParams.set('people', people); return u.toString(); }
   function msg(t){ $('c-msg').textContent = t; }
   $('c-link').addEventListener('click', function(){ var l = link(); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ msg('Link copied. Open it any time to see your numbers again.'); }, function(){ prompt('Copy your link:', l); }); tk('calculator_link_copied'); });
   $('c-pdf').addEventListener('click', function(){ tk('calculator_printed'); print(); });
   $('c-png').addEventListener('click', function(){
-    var r = C.last, cv = document.createElement('canvas'), W = 1080, H = 1350, x = cv.getContext('2d'); cv.width = W; cv.height = H;
+    var a = C.last.a, st = C.last.st, cv = document.createElement('canvas'), W = 1080, H = 1350, x = cv.getContext('2d'); cv.width = W; cv.height = H;
     var g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#3D5BFF'); g.addColorStop(.55,'#000F96'); g.addColorStop(1,'#030733'); x.fillStyle = g; x.fillRect(0,0,W,H);
     var f = function(w,s){ return w+' '+s+'px "Bricolage Grotesque", "Manrope", system-ui, sans-serif'; };
-    x.fillStyle = '#2BE08F'; x.font = f(800,30); x.fillText('MY '+C.city.toUpperCase()+' NUMBERS', 80, 130);
-    x.fillStyle = '#fff'; x.font = f(800,84); x.fillText('In '+S.yrs+' years,', 80, 240); x.fillStyle = '#2BE08F'; x.fillText(Math.round(r.share*100)+'% of my home', 80, 340); x.fillStyle = '#fff'; x.fillText('could be mine.', 80, 440);
+    x.fillStyle = '#2BE08F'; x.font = f(800,30); x.fillText('MY HOME NUMBERS', 80, 130);
+    x.fillStyle = '#fff'; x.font = f(800,84); x.fillText('Homes up to', 80, 240); x.fillStyle = '#2BE08F'; x.fillText(gbp(a.value), 80, 340);
     function card(y, label, val, sub, hot){ x.fillStyle = hot ? '#2BE08F' : 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(80,y,920,190,36); x.fill();
       x.fillStyle = hot ? '#030733' : '#C9CEFF'; x.font = f(800,26); x.fillText(label, 120, y+56); x.fillStyle = hot ? '#030733' : '#fff'; x.font = f(800,72); x.fillText(val, 120, y+136); x.font = f(600,24); x.fillStyle = hot ? '#003D27' : '#C9CEFF'; x.fillText(sub, 120, y+172); }
-    card(520, 'RENTING', gbp(r.rentPaid), 'of rent paid, owned: nothing', false);
-    card(740, 'CO OWNING', gbp(r.owned), 'of the home is mine ('+gbp(r.ctlRent)+' rent paid)', true);
-    card(960, 'EACH MONTH', gbp(r.first.rent+r.first.more)+' → '+gbp(r.last.rent+r.last.more), 'rent + towards my home, start to end', false);
-    x.fillStyle = '#C9CEFF'; x.font = f(600,22); x.fillText('Illustration only, not a quote. Rent '+gbp(S.rent)+', home '+gbp(S.price)+',', 80, 1205); x.fillText('home deposit '+gbp(S.dep)+', '+gbp(S.more)+' a month towards more of the home.', 80, 1236);
-    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive® by Bayuti · crowdtolive.bayuti.com', 80, 1280);
-    var a = document.createElement('a'); a.download = 'my-'+C.city.toLowerCase()+'-numbers.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+    card(440, 'RENT A MONTH, AT THE START', gbp(st.firstRent), 'on a '+gbp(S.price)+' home, rent only on the part I don\'t own', false);
+    card(660, 'MINE FROM DAY ONE', Math.round(st.share0*100)+'%', 'with my '+gbp(S.dep)+' home deposit', true);
+    card(880, 'ALL MINE IN', st.months ? yrsTxt(st.months) : 'Rent only', st.months ? 'buying '+gbp(S.buy)+' every '+S.every+' months' : 'my share stays the same', false);
+    x.fillStyle = '#C9CEFF'; x.font = f(600,22); x.fillText('Illustration only, not an offer. Starting rent rate '+pct(R.rate)+', rising to '+pct(R.rate+R.rise)+'.', 80, 1150); x.fillText('Rent capped at '+pct(R.cap)+' of income before tax. Fees not included.', 80, 1182);
+    x.fillStyle = '#fff'; x.font = f(800,28); x.fillText('CrowdtoLive® by Bayuti · crowdtolive.bayuti.com', 80, 1270);
+    var el = document.createElement('a'); el.download = 'my-home-numbers.png'; el.href = cv.toDataURL('image/png'); document.body.appendChild(el); el.click(); el.remove();
     msg('Downloaded. Check your downloads folder.'); tk('calculator_downloaded');
   });
   $('c-form').addEventListener('submit', function(e){ e.preventDefault(); var em = $('c-email').value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg('Please check your email address.'); $('c-email').focus(); return; }
-    var r = C.last, first = (window.CTL_UTM||{}).first || {};
-    /* DEV · Customer.io: identify with the numbers (used by CALC-E1), then calculator_results_requested starts Flow 4 */
-    if(window._cio && _cio.identify) _cio.identify({id: em, email: em, city_slug: (C.city||'').toLowerCase(), persona:'wants_numbers', calc_rent:S.rent, calc_price:S.price, calc_home_deposit:S.dep, calc_monthly_more:S.more, calc_years:S.yrs,
-      calc_rent_paid_renting: gbp(r.outRent), calc_rent_paid_co_owning: gbp(r.ctlRent), calc_put_in: gbp(r.bought), calc_owned_end: gbp(r.owned), calc_share_end: Math.round(r.share*100), calc_link: link(), first_utm_source: first.utm_source, first_utm_campaign: first.utm_campaign, first_utm_content: first.utm_content, created_at: Math.floor(Date.now()/1000)});
-    tk('calculator_results_requested', {years:S.yrs, share_end: Math.round(r.share*100)});
+    var a = C.last.a, st = C.last.st, first = (window.CTL_UTM||{}).first || {};
+    /* DEV · Customer.io: identify with the numbers (used by CALC-E1 and CALC-E2), then calculator_results_requested starts Flow 4 */
+    if(window._cio && _cio.identify) _cio.identify({id: em, email: em, city_slug: (C.city||'').toLowerCase(), persona:'wants_numbers', calc_people: people, calc_income: Math.round(a.inc), calc_home_deposit: S.dep,
+      calc_max_home: gbp(a.value), calc_limit: a.limit, calc_deposit_gap: gbp(a.gap), calc_price: S.price, calc_first_rent: gbp(st.firstRent), calc_share_day_one: Math.round(st.share0*100), calc_buy: S.buy, calc_every_months: S.every,
+      calc_years_to_own: st.months ? Math.round(st.months/12*10)/10 : '', calc_link: link(), first_utm_source: first.utm_source, first_utm_campaign: first.utm_campaign, first_utm_content: first.utm_content, created_at: Math.floor(Date.now()/1000)});
+    tk('calculator_results_requested', {limit: a.limit, buys_more: S.buy>0});
     msg('Sent. Your numbers are on their way to '+em+'.'); $('c-form').style.display = 'none';
   });
   update();
 })();
 </script>
 <!-- ===== END CALCULATOR COMPONENT ===== -->
+
 
   <p class="add">On your phone? Tap Share, then "Add to Home Screen" to keep the calculator one tap away.</p>
   <footer><div>
