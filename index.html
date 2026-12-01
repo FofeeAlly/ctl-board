@@ -864,6 +864,7 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .ap-urg{border:3px solid #D92D20;border-radius:16px;padding:6px 16px 16px;background:#FFF6F5;margin:8px 0 18px}.ap-urg h4{color:#B42318}.ap-urg>p{margin:0 0 10px;font-size:15px;color:#3D4060}
 .ap-card.urg{border-color:#F3B4AE}.ap-card.urg .ap-ok:not(:disabled){background:#00A569;color:#fff;border-color:#00A569}.urg-tag{margin-right:8px;vertical-align:2px}.urg-tag{display:inline-block;background:#D92D20;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:6px}
 .tm-back{position:fixed;inset:0;background:rgba(10,15,60,.35);z-index:9990}.tm-form input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #C9CDF0;border-radius:10px;margin-bottom:10px}
+.bb-main5{display:flex;align-items:center;flex-wrap:wrap}.bb-more{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--navy,#000F96);padding:8px 12px;border-radius:999px;cursor:pointer}.bb-more.on{background:#000F96;color:#fff}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -4179,6 +4180,8 @@ const doneCount = b => checksOf(b).filter(c=>isDone(b,c)).length;
 const HOSTED = !!window.CTL_STORE_URL;
 const meName = () => { try{ return localStorage.getItem('ctl-me')||''; }catch(e){ return ''; } };
 const TEAM_BASE = ['Fofee','Omar','Ridhima','SJ','Anouar','Darcy','Alex','Pankaj','Louise'];
+/* 1 Dec: 5 main tabs + More. Each person lands on their own home tab. */
+const homeView = () => { const n = meName(); return n==='Anouar'||n==='SJ' ? 'approve' : n==='Ridhima' ? 'tests' : 'mine'; };
 /* 1 Dec: Fofee can add people from the board (Team and access); they live in people/team */
 const teamExtra = () => (((ST.people||{}).team||{}).list||[]).filter(x=>x && x.name && !TEAM_BASE.includes(x.name));
 const TEAM_ALL = () => TEAM_BASE.concat(teamExtra().map(x=>x.name));
@@ -4217,7 +4220,7 @@ function applyReassign(){
 }
 async function connect(){
   applyReassign();
-  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && (meName()==='SJ'||meName()==='Anouar') && !new URLSearchParams(location.search).get('box')){ ST.view = 'approve'; ST.apFor = meName(); } }catch(e){}
+  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box')){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
   try{ const bx = new URLSearchParams(location.search).get('box'); if(bx){ ST.open = bx; const f = FLOWS.find(F=>blocksOf(F,true).some(b=>b.id===bx)); if(f) ST.flow = f.id; if(!['journey','mcr','build','open','copy','approve'].includes(ST.view)) ST.view = 'build'; if(!location.hash) location.hash = 'build'; } }catch(e){}
   document.addEventListener('click', e=>{ const r = document.getElementById('bb-qres'); if(r && !e.target.closest('.bb-search')) r.hidden = true; });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const r = document.getElementById('bb-qres'); if(r) r.hidden = true; } });
@@ -4618,14 +4621,18 @@ function render(){
   const status = ST.live ? (ST.stale ? 'Shared ticks can\'t be reached yet; showing what we have.' : (ST.canWrite ? 'Everything you tick, type or approve is shared with everyone on this link, with your name.' : 'You can look; ask Fofee for edit access to tick or approve.')) : 'Ticks are kept on this device only (sign in to share them).';
   const allOwners = [...new Set(FLOWS.flatMap(f=>blocksOf(f,true).map(b=>b.owner)))];
   const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix']]);
+  const apLab = 'Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'');
+  const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map']]:[]);
+  const moreV = views.filter(([v])=>!mainV.some(m=>m[0]===v)).map(([v,l])=>[v, v==='open'?'All open tasks':l]);
+  const curV = ST.view==='open' && ST.mine ? 'mine' : ST.view;
   const ac = alertCount(F) + changesAsked().length;
   const body = ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
   const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
   wrap.innerHTML = soloTop + `<div class="bb-bar">
     <div class="bb-seg" role="tablist" aria-label="Flow">${FLOWS.map(f=>`<button type="button" role="tab" aria-selected="${f.id===ST.flow}" data-flow="${f.id}">${esc(f.name)}</button>`).join('')}</div>
-    <div class="bb-seg" role="tablist" aria-label="View" ${ST.solo?'hidden':''}>${views.map(([v,l])=>`<button type="button" role="tab" aria-selected="${v===ST.view}" data-view="${v}">${l}</button>`).join('')}</div>
+    <div class="bb-seg bb-main5" role="tablist" aria-label="View" ${ST.solo?'hidden':''}>${mainV.map(([v,l])=>`<button type="button" role="tab" aria-selected="${v===curV}" data-view="${v}">${l}</button>`).join('')}<label class="sr" for="bb-more">More views</label><select id="bb-more" class="bb-more${moreV.some(([v])=>v===curV)?' on':''}"><option value="">More ▾</option>${moreV.map(([v,l])=>`<option value="${v}"${v===curV?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
     ${ST.solo?'':`<button type="button" class="bb-bell${ac?' on':''}" data-view="alerts" aria-label="${ac} alerts">🔔 <b>${ac}</b></button>`}
-    ${ST.view!=='journey'||ST.open||ST.clSide||ST.owner||ST.q?`<button type="button" class="bb-home" data-home="1">← Back to the main board</button>`:''}
+    ${(()=>{ const hv = homeView(); const atHome = hv==='mine' ? (ST.view==='open' && ST.mine) : ST.view===hv; return !atHome||ST.open||ST.clSide||ST.q ? `<button type="button" class="bb-home" data-home="1">← Back to ${hv==='mine'?'my tasks':hv==='approve'?'my approvals':'my testing'}</button>` : ''; })()}
     <label class="sr" for="bb-owner">Filter by owner</label><select id="bb-owner" class="jump"><option value="">Everyone</option>${allOwners.map(o=>`<option ${o===ST.owner?'selected':''}>${esc(o)}</option>`).join('')}</select>
     <form class="bb-search" role="search" id="bb-sform"><label class="sr" for="bb-q">Search the whole board</label><input id="bb-q" type="search" placeholder="Search: a code like LP-P, a word, a name" value="${esc(ST.q)}" autocomplete="off" aria-controls="bb-qres"><button type="submit" class="btn" aria-label="Search">🔍 Search</button>${ST.q?'<button type="button" class="btn" data-qclear="1">Clear</button>':''}<div id="bb-qres" role="listbox" hidden></div></form>
     <button type="button" class="btn" id="bb-report">Daily report</button>
@@ -5340,7 +5347,7 @@ function viewOpen(F){
   const wi = d => d ? Math.floor((new Date(d)-mon)/6048e5) : -1;
   const byWeek = wk.map((_,i)=>rows.filter(r=>wi(r.due)===i || (i===0 && wi(r.due)<0)));
   const cal = `<div class="ot-cal">${wk.map((s,i)=>`<div class="ot-wk${i===0?' now':''}"><p>${i===0?'This week':'w/c '+s.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}<b>${byWeek[i].length}</b></p>${byWeek[i].slice(0,40).map(r=>`<button type="button" class="ot-pill st-${r.st}${r.d.late.length?' risk':''}" data-open="${r.b.id}" title="${esc(r.b.t)} · ${esc(r.b.owner)} · due ${esc(r.due||'')}">${r.d.late.length?'⚠ ':r.d.open.length?'⛓ ':''}${r.b.id}</button>`).join('')}</div>`).join('')}</div>`;
-  return `<section class="bb-sec"><div class="bb-sh"><h3>Open tasks</h3><p>Everything not finished, in the order it has to happen: each task has a step number, and a task can only start when the tasks it waits on are done. Stage 1 can start now; stage 2 starts when its stage 1 tasks are done, and so on. ⛓ waits on something unfinished. ⚠ waits on something due after it, so the date can't hold.</p></div>
+  return `<section class="bb-sec"><div class="bb-sh"><h3>${ST.mine && ST.owner ? "My tasks · "+esc(ST.owner) : "Open tasks"}</h3><p>Everything not finished, in the order it has to happen: each task has a step number, and a task can only start when the tasks it waits on are done. Stage 1 can start now; stage 2 starts when its stage 1 tasks are done, and so on. ⛓ waits on something unfinished. ⚠ waits on something due after it, so the date can't hold.</p></div>
    <div class="ot-share"><button type="button" class="btn" data-copytxt="${BOARD_URL}">Copy the board link</button><a class="bb-teams" href="https://teams.microsoft.com/share?href=${encodeURIComponent(BOARD_URL)}&msgText=${encodeURIComponent('CrowdtoLive open tasks: due dates, what waits on what, and testing. Open the link in Chrome or Edge, then click Open tasks at the top.\n'+cnt.risk+' dates clash, '+cnt.overdue+' overdue.')}&preview=true" target="_blank" rel="noopener">Share in Teams</a><button type="button" class="btn" data-digest="1">Copy a summary for Teams</button>${ST.solo?'':`<button type="button" class="btn" data-solo="1">Open tasks full screen</button>`}</div>
    <div class="ot-scope" role="group" aria-label="Which tasks"><button type="button" class="ot-chip${(ST.openScope||'journey')==='journey'?' on':''}" data-oscope="journey">Journey map · ${CITYN} only <b>${blocksOf(F,true).filter(b=>journeyIds().has(b.id)&&!isComplete(b)).length}</b></button><button type="button" class="ot-chip${ST.openScope==='all'?' on':''}" data-oscope="all">Everything in the flow <b>${blocksOf(F,true).filter(b=>!isComplete(b)).length}</b></button></div>
    <div class="ot-chips">${chip('all','All open')}${chip('overdue','Overdue')}${chip('week','Due in 7 days')}${chip('blocked','Waiting on something')}${chip('risk','Dates clash')}${chip('test','Testing pending (Ridhima)')}</div>
@@ -5775,7 +5782,7 @@ function onClick(e){
   if(t.dataset.apmode){ ST.apMode = t.dataset.apmode; render(); return; }
   if(t.dataset.emf){ ST.emF = t.dataset.emf; render(); return; }
   if(t.dataset.emread){ ST.emOpen = ST.emOpen===t.dataset.emread ? null : t.dataset.emread; render(); return; }
-  if(t.dataset.home){ ST.view = 'journey'; ST.open = null; ST.clSide = null; ST.owner = ''; ST.q = ''; ST.apFor = (HOSTED && (meName()==='SJ'||meName()==='Anouar')) ? meName() : ST.apFor; render(); window.scrollTo({top:0, behavior:'smooth'}); return; }
+  if(t.dataset.home){ const hv = homeView(); ST.open = null; ST.clSide = null; ST.q = ''; if(hv==='mine'){ ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } else { ST.view = hv; ST.mine = 0; ST.owner = ''; } ST.apFor = (HOSTED && (meName()==='SJ'||meName()==='Anouar')) ? meName() : ST.apFor; render(); window.scrollTo({top:0, behavior:'smooth'}); return; }
   if(t.dataset.cmtread){ try{ localStorage.setItem('ctl-seen', new Date().toISOString()); }catch(e){} notifyPanel(); return; }
   if(t.dataset.cmtperm){ try{ Notification.requestPermission().then(()=>notifyPanel()); }catch(e){} return; }
   if(t.dataset.cmtopen){ ST.open = t.dataset.cmtopen; if(ST.view==='approve'||ST.view==='tests'||ST.view==='report'||ST.view==='copy') ST.view = 'build'; render(); setTimeout(()=>{ const d = document.querySelector('.bb-notes'); if(d) d.scrollIntoView({block:'center'}); }, 300); return; }
@@ -5807,7 +5814,7 @@ function onClick(e){
   if(t.dataset.sall){ const q = document.getElementById('bb-q'); ST.q = (q&&q.value||'').toLowerCase().trim(); render(); return; }
   const F = flowOf(ST.flow);
   if(t.dataset.flow){ ST.flow = t.dataset.flow; ST.open=null; location.hash = ST.flow==='hb'?'build':'build-inv'; return; }
-  if(t.dataset.view){ if(ST.solo && t.dataset.view!=='open'){ location.hash='build'; return; } ST.view = t.dataset.view; render(); const m=$('#bb-main'); if(m) m.scrollTop=0; if(t.dataset.gotoafter){ const s=document.getElementById(t.dataset.gotoafter); if(s) s.scrollIntoView({block:'start'}); } return; }
+  if(t.dataset.view){ if(ST.solo && t.dataset.view!=='open'){ location.hash='build'; return; } if(t.dataset.view==='mine'){ ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } else { if(ST.mine){ ST.owner = ''; } ST.mine = 0; ST.view = t.dataset.view; } render(); const m=$('#bb-main'); if(m) m.scrollTop=0; if(t.dataset.gotoafter){ const s=document.getElementById(t.dataset.gotoafter); if(s) s.scrollIntoView({block:'start'}); } return; }
   if(t.dataset.ck){ e.stopPropagation(); const b = blocksOf(F,true).find(x=>x.id===t.dataset.ck) || (/^AZ-/.test(t.dataset.ck) ? {id:t.dataset.ck, checks:AZC, owner:cioOwner()} : null); if(b) toggleCheck(b, t.dataset.c); return; }
   if(t.dataset.clgo){ ST.view = 'copy'; ST.clF = t.dataset.clgo; ST.clN = 80; render(); return; }
   if(t.dataset.osort){ ST.openSort = t.dataset.osort; render(); return; }
@@ -5861,6 +5868,7 @@ function onInput(e){
 function onChange(e){
   const t = e.target; const F = flowOf(ST.flow);
   if(t.id==='bb-owner'){ ST.owner = t.value; render(); }
+  if(t.id==='bb-more' && t.value){ if(ST.mine){ ST.owner = ''; } ST.mine = 0; ST.view = t.value; render(); const m=$('#bb-main'); if(m) m.scrollTop=0; }
   if(t.id==='bb-more' && t.value){ const [k,v] = t.value.split(':'); if(k==='v'){ ST.view=v; render(); const m=$('#bb-main'); if(m) m.scrollTop=0; } else if(k==='f'){ ST.flow=v; ST.open=null; ST.view = v==='hb'?'az':'build'; location.hash = v==='hb'?'build':'build-inv'; } else if(k==='h'){ location.hash = v; } return; }
   if(t.dataset.edit){ const [bid,k,ty] = t.dataset.edit.split('|'); saveEdit(bid, k, ty==='num' ? (t.value===''?'':Number(t.value)) : t.value); return; }
   if(t.dataset.count){ saveCount(t.dataset.count, t.value); return; }
