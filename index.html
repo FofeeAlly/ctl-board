@@ -861,6 +861,8 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .em-cm{margin:8px 0 0;font-size:14.5px;color:#6B4E00;background:#FFF8E5;border-radius:8px;padding:8px 10px}
 .li-ph{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px}.li-ph img{width:200px;max-width:100%;border-radius:10px;border:1px solid #D5DAF0;display:block}
 .li-ph-none{margin:4px 0 8px;font-size:14px;color:#3D4060;background:#F4F5FF;border-radius:8px;padding:8px 10px}.li-ph-tip{margin:0 0 8px;font-size:12.5px;color:#6B6F8F}
+.ap-urg{border:3px solid #D92D20;border-radius:16px;padding:6px 16px 16px;background:#FFF6F5;margin:8px 0 18px}.ap-urg h4{color:#B42318}.ap-urg>p{margin:0 0 10px;font-size:15px;color:#3D4060}
+.ap-card.urg{border-color:#F3B4AE}.ap-card.urg .ap-ok:not(:disabled){background:#00A569;color:#fff;border-color:#00A569}.urg-tag{margin-right:8px;vertical-align:2px}.urg-tag{display:inline-block;background:#D92D20;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:6px}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -4298,6 +4300,8 @@ const TODAY = () => new Date().toISOString().slice(0,10);
 /* 30 Nov: everything that was overdue (the 27/11 deadline) moves to 3/12. Dates typed in by hand after 30 Nov 17:25 are kept. */
 const DEADLINE = '2026-12-03', DEADLINE_SET = '2026-11-24T17:34:00Z', DEADLINE_MOVED = '2026-11-30T17:25:00Z';
 const dueOf = b => { const e = ST.due[b.id];
+  if(e && e.date && e.at && e.at > URGENT_SET) return e.date;
+  if(typeof mcrEmailIds==='function' && mcrEmailIds().has(b.id)) return URGENT_DUE;
   if(e && e.date && e.at && e.at > DEADLINE_MOVED) return e.date;
   if(e && e.date && e.at && e.at > DEADLINE_SET) return e.date < DEADLINE ? DEADLINE : e.date;
   return DEADLINE; };
@@ -4729,7 +4733,7 @@ async function approveLines(rows, w){
   ST.copyrev = ST.copyrev||{}; const docs = {};
   todo.forEach(r=>{ const cur = JSON.parse(JSON.stringify(ST.copyrev[r.rid]||{})); cur[w] = {s:'approved', by:ST.me||'local', at:now, txt:r.v, via:'sync'}; ST.copyrev[r.rid] = cur; docs[r.rid] = cur; });
   render();
-  if(ST.db){ for(const id of Object.keys(docs)){ try{ await ST.db.doc('copyrev/'+id).set(docs[id]); }catch(e){} ST.copyrev[id] = Object.assign({}, ST.copyrev[id]||{}, docs[id]); } } else localSave();
+  if(ST.db){ const ids = Object.keys(docs); for(let i=0; i<ids.length; i+=6){ await Promise.all(ids.slice(i,i+6).map(id=>ST.db.doc('copyrev/'+id).set(docs[id]).catch(()=>{}))); ids.slice(i,i+6).forEach(id=>{ ST.copyrev[id] = Object.assign({}, ST.copyrev[id]||{}, docs[id]); }); } } else localSave();
   return todo.length;
 }
 async function approvePieces(bid, w, idx){
@@ -4930,6 +4934,35 @@ function viewAZ(F){
 }
 
 /* ---------- approvals ---------- */
+/* 1 Dec: every Manchester email is urgent for approval, due today. Words can be approved before the email is built. */
+const URGENT_DUE = '2026-12-01', URGENT_SET = '2026-12-01T14:55:00Z';
+let _mcrEmailIds = null;
+function mcrEmailIds(){ if(_mcrEmailIds) return _mcrEmailIds; try{ const F = FLOWS.find(f=>f.id==='hb'); _mcrEmailIds = new Set(F ? emailSteps(F).map(x=>x.b.id) : []); }catch(e){ _mcrEmailIds = new Set(); } return _mcrEmailIds; }
+const emailLines = b => linesOf(b.id);
+function emailWordsOK(b, w){ const L = emailLines(b); return L.length ? L.every(r=>lineOK(r, w)) : false; }
+function urgentEmails(F, w){
+  if(F.id!=='hb') return [];
+  return emailSteps(F).map(x=>x.b).filter(b=>{
+    if(isDone(b, W2C[w])) return false;
+    if(ST.wordsDone && ST.wordsDone.has(b.id+'|'+w) && !waitingAn(b) && !waitingSJ(b)) return false;
+    if(w==='an') return !emailWordsOK(b,'an') || waitingAn(b);
+    return (emailWordsOK(b,'an') || isDone(b,'Anouar approved') || (ST.wordsDone && ST.wordsDone.has(b.id+'|an'))) && (!emailWordsOK(b,'sj') || waitingSJ(b));
+  });
+}
+function urgRow(b, w){
+  const E = EMAILS[b.msg]||{}, ns = notesFor(b.id), last = ns[ns.length-1], fid = 'apu-'+w+'-'+b.id, chk = W2C[w], L = emailLines(b);
+  const boxReady = w==='an' ? waitingAn(b) : waitingSJ(b), wordsOK = emailWordsOK(b, w), n = L.filter(r=>!lineOK(r,w)).length;
+  const btn = boxReady ? `<button type="button" class="btn ok ap-ok" data-ck="${b.id}" data-c="${chk}" ${ST.canWrite?'':'disabled'} ${apprLock(chk)}>✓ Approve the email</button>`
+    : wordsOK ? `<span class="em-ok">✓ Words approved. The email itself follows once it is built and tested.</span>`
+    : `<button type="button" class="btn ok ap-ok" data-apwords="${b.id}|${w}" ${ST.canWrite?'':'disabled'} ${apprLock(w)}>✓ Approve the words (${n} line${n>1?'s':''})</button>`;
+  return `<li class="ap-card urg"><div class="ap-ch"><span class="urg-tag">Urgent · due today</span><button type="button" class="lnk" data-open="${b.id}"><b>${b.id}</b> ${esc(sampleOf(E.subject||b.t))}</button><small>${esc(b.t)}${b.when?' · sent '+esc(b.when):''}</small></div>
+    ${E.preview?`<p class="ap-what">${esc(sampleOf(E.preview))}</p>`:''}
+    ${ns.length?`<div class="ap-last"><b>Latest comment · ${esc(who(last.by))} · ${ago(last.at)}</b><p>${esc(last.text)}</p></div>`:''}
+    <div class="ap-acts"><button type="button" class="btn em-read" data-emread="${b.id}" aria-expanded="${ST.emOpen===b.id}">${ST.emOpen===b.id?'▲ Hide the email':'👁 Read the email'}</button>${btn}</div>
+    ${ST.emOpen===b.id?`<div class="em-frame"><iframe title="Email: ${esc(E.subject||'')}" sandbox="" srcdoc="${esc(sampleOf(emailHTML(b.msg, FLOWS.find(f=>f.id==='hb'), b.id)))}"></iframe></div>`:''}
+    <form class="ap-form" data-apnote="${b.id}"><label for="${fid}">Comment on this email</label><textarea id="${fid}" rows="2" placeholder="Write here. Everyone on the board gets a notification." ${ST.canWrite?'':'disabled'}></textarea>
+    <div class="ap-acts"><button type="submit" class="btn ap-send" ${ST.canWrite?'':'disabled'}>💬 Send comment</button><button type="button" class="btn ap-back" data-apback="${b.id}|${fid}" ${ST.canWrite?'':'disabled'}>↩ Needs changes</button></div></form></li>`;
+}
 function viewApprove(F){
   const blocks = blocksOf(F,true);
   const pieces = []; (AZ.sources||[]).forEach(([bid, label])=>{ const b = findBlock(bid); if(!b) return; wayItems(b).forEach(([name],i)=>pieces.push({bid, i, name, label, r:revOf(bid,i)})); });
@@ -4937,12 +4970,13 @@ function viewApprove(F){
   const lst = lines.map(r=>clState(r)[0]);
   const ago2 = x => x ? `${esc(who(x.by))} · ${ago(x.at)}` : '';
   const col = (who_, name, chk) => {
-    const boxW = blocks.filter(who_==='an' ? waitingAn : who_==='fo' ? waitingFo : waitingSJ);
+    const urg = who_==='fo' ? [] : urgentEmails(F, who_), urgIds = new Set(urg.map(b=>b.id));
+    const boxW = blocks.filter(who_==='an' ? waitingAn : who_==='fo' ? waitingFo : waitingSJ).filter(b=>!urgIds.has(b.id));
     const pcW = who_==='fo' ? [] : pieces.filter(p=> who_==='an' ? !p.r.an : (p.r.an&&p.r.an.s==='approved'&&!p.r.sj));
     const fixes = who_==='fo' ? [] : pieces.filter(p=> p.r[who_] && p.r[who_].s==='rejected');
     const lnW = who_==='fo' ? 0 : who_==='an' ? lst.filter(k=>k==='wait'||k==='changed').length : lst.filter(k=>k==='an').length;
     const done = blocks.filter(b=>isDone(b,chk)).map(b=>({b, x:ST.checks[b.id][chk]})).sort((a,c)=>a.x.at<c.x.at?1:-1);
-    const total = boxW.length + pcW.length + lnW;
+    const total = urg.length + boxW.length + pcW.length + lnW;
     const boxRow = b => { const ns = notesFor(b.id), last = ns[ns.length-1], fid = 'apn-'+who_+'-'+b.id;
       return `<li class="ap-card"><div class="ap-ch"><button type="button" class="lnk" data-open="${b.id}"><b>${b.id}</b> ${esc(b.t)}</button><small>Built by ${esc(b.owner)}${dueOf(b)?' · due '+fmtDate(dueOf(b)):''}${who_==='sj'&&isDone(b,'Anouar approved')?' · Anouar approved '+ago(ST.checks[b.id]['Anouar approved'].at):''}</small></div>
        ${b.what?`<p class="ap-what">${esc(String(b.what).slice(0,260))}${String(b.what).length>260?'…':''}</p>`:''}
@@ -4951,6 +4985,7 @@ function viewApprove(F){
        <div class="ap-acts"><button type="submit" class="btn ap-send" ${ST.canWrite?'':'disabled'}>💬 Send comment</button><button type="button" class="btn ap-back" data-apback="${b.id}|${fid}" ${ST.canWrite?'':'disabled'}>↩ Needs changes</button><button type="button" class="btn ok ap-ok" data-ck="${b.id}" data-c="${chk}" ${ST.canWrite?'':'disabled'} ${apprLock(chk)}>✓ Approve</button><button type="button" class="btn ap-open" data-open="${b.id}">Open the full task</button></div></form></li>`; };
     const pcRow = p => `<li class="ap-row"><div><button type="button" class="lnk" data-goway="${p.bid}"><b>${esc(p.label)}</b> · ${esc(p.name)}</button>${who_==='sj'&&p.r.an?`<small>Anouar approved · ${ago2(p.r.an)}</small>`:''}</div><span class="ap-btns"><button type="button" class="btn sm" data-goway="${p.bid}">Open and review</button></span></li>`;
     return `<section class="ap-col ap-${who_}"><div class="ap-head"><h3>${name}</h3><p>${who_==='fo'?'Approves Darcy\'s videos first, before Anouar.':who_==='an'?'Approves before SJ. Everything below is ready for you.':'Approves after Anouar. Only things Anouar has approved show here.'}</p><b class="ap-big">${total}</b><span>waiting</span></div>
+     ${urg.length?`<div class="ap-urg"><h4>🔴 Urgent: Manchester emails, due today <span class="az-cnt">${urg.length}</span></h4><p>In the order the customer gets them. Read each one, then approve its words. ${who_==='sj'?'Each one here is already approved by Anouar.':'SJ sees each one as soon as you approve it.'}</p><ul class="ap-list ap-cards">${urg.map(b=>urgRow(b, who_)).join('')}</ul></div>`:''}
      <h4>Tasks to approve <span class="az-cnt">${boxW.length}</span></h4>${boxW.length?`<ul class="ap-list ap-cards">${boxW.map(boxRow).join('')}</ul>`:'<p class="bb-empty">Nothing waiting.</p>'}
      ${who_==='fo'?'':`<h4>Ads and posts, piece by piece <span class="az-cnt">${pcW.length}</span></h4>`}${who_==='fo'?'':pcW.length?`<ul class="ap-list">${pcW.slice(0,40).map(pcRow).join('')}</ul>${pcW.length>40?`<p class="ot-n">+${pcW.length-40} more</p>`:''}`:'<p class="bb-empty">Nothing waiting.</p>'}
      ${F.id==='hb'?`<h4>Copy library lines <span class="az-cnt">${lnW}</span></h4><p class="ap-lines">${lnW?`${lnW} lines are waiting for ${name}. `:'No lines waiting. '}<button type="button" class="btn sm" data-clgo="${who_==='an'?'wait':'an'}">Open them in the Copy library</button></p>`:''}
@@ -4958,7 +4993,7 @@ function viewApprove(F){
      <h4>Approved so far <span class="az-cnt">${done.length}</span></h4>${done.length?`<ul class="ap-list done">${done.slice(0,15).map(({b,x})=>`<li class="ap-row"><div><button type="button" class="lnk" data-open="${b.id}">✓ <b>${b.id}</b> ${esc(b.t)}</button><small>${ago2(x)}</small></div></li>`).join('')}</ul>`:'<p class="bb-empty">Nothing approved yet.</p>'}
     </section>`;
   };
-  const modeBar = `<div class="ap-mode" role="tablist" aria-label="How to show approvals"><button type="button" role="tab" class="ap-m${ST.apMode!=='emails'?' on':''}" aria-selected="${ST.apMode!=='emails'}" data-apmode="person">👤 By person</button><button type="button" role="tab" class="ap-m${ST.apMode==='emails'?' on':''}" aria-selected="${ST.apMode==='emails'}" data-apmode="emails">📧 Emails, step by step <b>${emailSteps(F).filter(x=>waitingAn(x.b)||waitingSJ(x.b)).length}</b></button></div>`;
+  const modeBar = `<div class="ap-mode" role="tablist" aria-label="How to show approvals"><button type="button" role="tab" class="ap-m${ST.apMode!=='emails'?' on':''}" aria-selected="${ST.apMode!=='emails'}" data-apmode="person">👤 By person</button><button type="button" role="tab" class="ap-m${ST.apMode==='emails'?' on':''}" aria-selected="${ST.apMode==='emails'}" data-apmode="emails">📧 Emails, step by step <b>${F.id==='hb' ? emailSteps(F).filter(x=>!isDone(x.b,'SJ approved') && !emailWordsOK(x.b,'sj')).length : 0}</b></button></div>`;
   if(ST.apMode==='emails') return `<section class="bb-sec">${modeBar}${viewEmailSteps(F)}</section>`;
   return `<section class="bb-sec">${modeBar}<div class="bb-sh"><h3>Approvals</h3><p>Anouar approves first, then SJ. Darcy's videos go to Fofee before Anouar. Each side lists only what is waiting for that person: whole boxes (tick Approve right here, or open to review), ad and post pieces, and Copy library lines. "Needs changes" sends a piece back to its owner with a comment.</p></div>
    <div class="ap-tools"><span>Show:</span><button type="button" class="ot-chip${!ST.apFor?' on':''}" data-sjonly="">Both</button><button type="button" class="ot-chip${ST.apFor==='Fofee'?' on':''}" data-sjonly="Fofee">Fofee only</button><button type="button" class="ot-chip${ST.apFor==='Anouar'?' on':''}" data-sjonly="Anouar">Anouar only</button><button type="button" class="ot-chip${ST.apFor==='SJ'?' on':''}" data-sjonly="SJ">SJ only</button>
@@ -5714,6 +5749,8 @@ function onClick(e){
   if(t.dataset.zgo!=null){ if(ST.zb){ ST.zb.src = ST.zb.set[+t.dataset.zgo][0]; zoomBox(); } return; }
   if(t.dataset.zclose){ ST.zb = null; zoomBox(); if(ST.zoomFrom && document.body.contains(ST.zoomFrom)) ST.zoomFrom.focus(); return; }
   if(t.dataset.clside!=null){ ST.clSide = t.dataset.clside || null; render(); if(ST.clSide) setTimeout(()=>{ const x = document.querySelector('.cs .cs-x'); if(x) x.focus(); }, 30); return; }
+  if(t.dataset.apwords){ const [bid, w] = t.dataset.apwords.split('|'); const b = findBlock(bid); if(!b || !canApprove(w)) return; t.disabled = true; t.textContent = 'Approving…'; (ST.wordsDone = ST.wordsDone || new Set()).add(bid+'|'+w); setTimeout(render, 50);
+    approveLines(linesOf(bid), w).then(n=>{ alertBox(`${bid}: ${n} line${n===1?'':'s'} approved as ${w==='an'?'Anouar':'SJ'}.`+(w==='an'?' It now shows for SJ.':'')); if(w==='an') toSJ(bid, bid+' '+b.t, true); syncUp(bid, w); render(); }); return; }
   if(t.dataset.apmode){ ST.apMode = t.dataset.apmode; render(); return; }
   if(t.dataset.emf){ ST.emF = t.dataset.emf; render(); return; }
   if(t.dataset.emread){ ST.emOpen = ST.emOpen===t.dataset.emread ? null : t.dataset.emread; render(); return; }
