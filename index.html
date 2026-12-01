@@ -863,6 +863,7 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .li-ph-none{margin:4px 0 8px;font-size:14px;color:#3D4060;background:#F4F5FF;border-radius:8px;padding:8px 10px}.li-ph-tip{margin:0 0 8px;font-size:12.5px;color:#6B6F8F}
 .ap-urg{border:3px solid #D92D20;border-radius:16px;padding:6px 16px 16px;background:#FFF6F5;margin:8px 0 18px}.ap-urg h4{color:#B42318}.ap-urg>p{margin:0 0 10px;font-size:15px;color:#3D4060}
 .ap-card.urg{border-color:#F3B4AE}.ap-card.urg .ap-ok:not(:disabled){background:#00A569;color:#fff;border-color:#00A569}.urg-tag{margin-right:8px;vertical-align:2px}.urg-tag{display:inline-block;background:#D92D20;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.tm-back{position:fixed;inset:0;background:rgba(10,15,60,.35);z-index:9990}.tm-form input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #C9CDF0;border-radius:10px;margin-bottom:10px}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -924,7 +925,8 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
   window.CTL_ASK_NAME = function(force){
     var PEOPLE0 = ['Fofee','Omar','Ridhima','SJ','Anouar','Darcy','Alex','Pankaj','Louise'];
     if(me() && !force) return;
-    var people = ['Fofee','Omar','Ridhima','SJ','Anouar','Darcy','Alex','Pankaj','Louise'];
+    if(STORE && !cache && !window.CTL_ASK_WAITED){ window.CTL_ASK_WAITED = 1; pull().then(function(){ window.CTL_ASK_NAME(force); }, function(){ window.CTL_ASK_NAME(force); }); return; }
+    var people = PEOPLE0.slice(); try{ ((((cache||{}).people||{}).team||{}).list||[]).forEach(function(x){ if(x && x.name && people.indexOf(x.name)<0) people.push(x.name); }); }catch(e){}
     var w = document.createElement('div'); w.id='ctl-who';
     w.innerHTML = '<div class="ctl-who-card" role="dialog" aria-modal="true" aria-labelledby="ctl-who-h"><h2 id="ctl-who-h">Who are you?</h2><p>So everyone can see who ticked, approved or changed something. Asked once on this device.</p><div class="ctl-who-g">'+people.map(function(p){ return '<button type="button" data-n="'+p+'">'+p+'</button>'; }).join('')+'</div><form><label for="ctl-who-o">Someone else</label><input id="ctl-who-o" placeholder="Your first name" maxlength="30"><button type="submit">Go</button></form></div>';
     document.body.appendChild(w);
@@ -4176,8 +4178,24 @@ const isDone = (b,c) => !!(ST.checks[b.id] && ST.checks[b.id][c] && ST.checks[b.
 const doneCount = b => checksOf(b).filter(c=>isDone(b,c)).length;
 const HOSTED = !!window.CTL_STORE_URL;
 const meName = () => { try{ return localStorage.getItem('ctl-me')||''; }catch(e){ return ''; } };
-const TEAM = ['Fofee','Omar','Ridhima','SJ','Anouar','Darcy','Alex','Pankaj','Louise'];
-const hasKey = () => TEAM.includes(meName());
+const TEAM_BASE = ['Fofee','Omar','Ridhima','SJ','Anouar','Darcy','Alex','Pankaj','Louise'];
+/* 1 Dec: Fofee can add people from the board (Team and access); they live in people/team */
+const teamExtra = () => (((ST.people||{}).team||{}).list||[]).filter(x=>x && x.name && !TEAM_BASE.includes(x.name));
+const TEAM_ALL = () => TEAM_BASE.concat(teamExtra().map(x=>x.name));
+const hasKey = () => TEAM_ALL().includes(meName());
+async function saveTeam(list){ ST.people = ST.people||{}; ST.people.team = {list, by: ST.me||'local', at: new Date().toISOString()}; render(); if(ST.db){ await ST.db.doc('people/team').set(ST.people.team).catch(()=>alertBox('Could not save the team. Try again.')); } else localSave(); }
+function teamPanel(){
+  if(!ST.teamOpen) return '';
+  const ex = teamExtra(), em = (ST.people||{}).emails||{}, base = TEAM_BASE.map(n=>({name:n, role:(PEOPLE[n]||{}).role||''}));
+  const canEdit = isMe('Fofee');
+  return `<div class="tm-back" data-teamclose="1"></div><aside class="cs tm" role="dialog" aria-modal="true" aria-labelledby="tm-h">
+   <div class="cs-top"><div><h2 id="tm-h">Team and access</h2><p>Who can pick their name on the board and tick their own steps.</p></div><button type="button" class="cs-x" data-teamclose="1" aria-label="Close">✕</button></div>
+   <h3>On the board <span class="az-cnt">${base.length+ex.length}</span></h3>
+   <ul class="cs-apr">${base.map(x=>`<li><b>${esc(x.name)}</b>${x.role?' · '+esc(x.role):''}${em[x.name]?' · '+esc(em[x.name]):''}</li>`).join('')}${ex.map(x=>`<li><b>${esc(x.name)}</b>${x.role?' · '+esc(x.role):''}${x.email?' · '+esc(x.email):''} <small>added ${ago(x.at)}</small>${canEdit?` <button type="button" class="rmp" data-teamrm="${esc(x.name)}">Remove</button>`:''}</li>`).join('')}</ul>
+   ${canEdit?`<h3>Add a person</h3><form class="cs-form tm-form" id="tm-form"><label for="tm-name">First name, as they will pick it</label><input id="tm-name" required maxlength="24" autocomplete="off"><label for="tm-role">Role</label><input id="tm-role" maxlength="60" autocomplete="off"><label for="tm-email">Work email (for Teams reminders)</label><input id="tm-email" type="email" autocomplete="off"><button type="submit" class="btn">Add to the board</button></form>
+   <p class="cs-meta">Then send them the board link. They open it, pick their name, and can comment straight away. They can tick a step once you make them the owner of a task.</p>`:'<p class="cs-meta">Only Fofee can add or remove people.</p>'}
+  </aside>`;
+}
 const apprName = w => w==='an'||w==='Anouar approved' ? 'Anouar' : w==='fo'||w==='Fofee approved' ? 'Fofee' : 'SJ';
 /* 25 Nov: every button belongs to the person who does that step. Fofee can click them all. */
 const isMe = n => !HOSTED || (hasKey() && (meName()==='Fofee' || meName()===n));
@@ -4587,7 +4605,7 @@ function drawLinks(){
 }
 /* ---------- shell ---------- */
 function render(){
-  try{ setTimeout(()=>{ notifyPanel(); zoomBox(); }, 0); }catch(e){}
+  try{ setTimeout(()=>{ notifyPanel(); zoomBox(); const w = document.getElementById('buildwrap'); let tp = document.getElementById('team-pop'); if(ST.teamOpen && w){ if(!tp){ tp = document.createElement('div'); tp.id = 'team-pop'; w.appendChild(tp); } tp.innerHTML = teamPanel(); } else if(tp) tp.remove(); }, 0); }catch(e){}
   document.body.classList.toggle('map-light', !ST.mapDark);
   try{ if(!ST.solo) localStorage.setItem('ctl-view', ST.view); }catch(e){}
   const wrap = document.getElementById('buildwrap'); if(!wrap || wrap.hidden) return;
@@ -4612,7 +4630,7 @@ function render(){
     <form class="bb-search" role="search" id="bb-sform"><label class="sr" for="bb-q">Search the whole board</label><input id="bb-q" type="search" placeholder="Search: a code like LP-P, a word, a name" value="${esc(ST.q)}" autocomplete="off" aria-controls="bb-qres"><button type="submit" class="btn" aria-label="Search">🔍 Search</button>${ST.q?'<button type="button" class="btn" data-qclear="1">Clear</button>':''}<div id="bb-qres" role="listbox" hidden></div></form>
     <button type="button" class="btn" id="bb-report">Daily report</button>
     ${ST.view==='build'?`<nav class="bb-jump" aria-label="Sections">${SECTIONS.map(([k,t])=>`<a href="#" data-goto="sec-${F.id}-${k}">${esc(t)}</a>`).join('')}</nav>`:''}
-    <p class="bb-status">${esc(status)}${HOSTED&&meName()?` · You are <b>${esc(meName())}</b>${hasKey()?(meName()==='Fofee'?' (can click every button)':' (you can click your own steps)'):' (view only)'} <button type="button" class="lnk" data-whoreset="1">Change</button>`:''}</p></div>
+    <p class="bb-status">${esc(status)}${HOSTED&&meName()?` · You are <b>${esc(meName())}</b>${hasKey()?(meName()==='Fofee'?' (can click every button)':' (you can click your own steps)'):' (view only)'}${isMe('Fofee')&&HOSTED?' · <button type="button" class="lnk" data-teamopen="1">👥 Team and access</button>':''} <button type="button" class="lnk" data-whoreset="1">Change</button>`:''}</p></div>
    <div class="bb-layout${!ST.open&&ST.fold?' folded':''}"><div id="bb-main">${body}
    <p class="bb-src">Benchmarks: our HubSpot sends (Jul 2026: 20 to 23.5% open, 0.9 to 1.5% click); Omnisend 2025 (automations 4.66% click vs campaigns 0.74%; welcome emails 35.5% open); GetResponse 2024 (welcome emails 83.6% open, inflated by Apple Mail Privacy); WordStream/LocalIQ 2025 (Meta traffic CTR 1.71%); Superads (Meta finance cost per lead about $39). Opens are inflated by Apple Mail Privacy, so clicks and goal events decide In or Out.</p></div>
    <aside id="bb-side" class="${ST.open?'has':''}${!ST.open&&ST.fold?' fold':''}" aria-label="Ticks, comments and details">${ST.open?drawer(ST.open):ST.fold?`<button type="button" class="bb-unfold" data-fold="0" aria-label="Show alerts and build plan"><span>🔔</span><b>${ac}</b><i>Alerts and plan</i></button>`:panelHome(F)}</aside></div>
@@ -5276,7 +5294,7 @@ function digestText(){
   return out;
 }
 function ownerSel(b, cls){
-  const names = [...new Set(Object.keys(PEOPLE).filter(n=>n!=='Mudassar'))];
+  const names = [...new Set(Object.keys(PEOPLE).filter(n=>n!=='Mudassar').concat(teamExtra().map(x=>x.name)))];
   if(b.owner && !names.includes(b.owner)) names.unshift(b.owner);
   const was = ORIG[b.id+'|owner'];
   return `<span class="own-w ${cls||''}"><label class="sr" for="own-${cls||'x'}-${b.id}">Owner of ${esc(b.id)}</label><select id="own-${cls||'x'}-${b.id}" class="own-sel" data-owner="${esc(b.id)}" ${ST.canWrite&&isMe('Fofee')?'':'disabled title="Only Fofee can change the owner"'}>${names.map(n=>`<option${n===b.owner?' selected':''}>${esc(n)}</option>`).join('')}</select>${was&&was!==b.owner?`<small class="own-was">was ${esc(was)}</small>`:''}</span>`;
@@ -5749,6 +5767,9 @@ function onClick(e){
   if(t.dataset.zgo!=null){ if(ST.zb){ ST.zb.src = ST.zb.set[+t.dataset.zgo][0]; zoomBox(); } return; }
   if(t.dataset.zclose){ ST.zb = null; zoomBox(); if(ST.zoomFrom && document.body.contains(ST.zoomFrom)) ST.zoomFrom.focus(); return; }
   if(t.dataset.clside!=null){ ST.clSide = t.dataset.clside || null; render(); if(ST.clSide) setTimeout(()=>{ const x = document.querySelector('.cs .cs-x'); if(x) x.focus(); }, 30); return; }
+  if(t.dataset.teamopen){ ST.teamOpen = 1; render(); setTimeout(()=>{ const x = document.getElementById('tm-name'); if(x) x.focus(); }, 30); return; }
+  if(t.dataset.teamclose){ ST.teamOpen = 0; render(); return; }
+  if(t.dataset.teamrm){ if(!isMe('Fofee')) return; saveTeam(teamExtra().filter(x=>x.name!==t.dataset.teamrm)); return; }
   if(t.dataset.apwords){ const [bid, w] = t.dataset.apwords.split('|'); const b = findBlock(bid); if(!b || !canApprove(w)) return; t.disabled = true; t.textContent = 'Approving…'; (ST.wordsDone = ST.wordsDone || new Set()).add(bid+'|'+w); setTimeout(render, 50);
     approveLines(linesOf(bid), w).then(n=>{ alertBox(`${bid}: ${n} line${n===1?'':'s'} approved as ${w==='an'?'Anouar':'SJ'}.`+(w==='an'?' It now shows for SJ.':'')); if(w==='an') toSJ(bid, bid+' '+b.t, true); syncUp(bid, w); render(); }); return; }
   if(t.dataset.apmode){ ST.apMode = t.dataset.apmode; render(); return; }
@@ -5852,13 +5873,16 @@ function onSubmit(e){
   if(e.target.id==='bb-sform'){ e.preventDefault(); const q = document.getElementById('bb-q'); const hits = searchHits(q&&q.value); const first = hits.find(h=>h.kind==='box'); const v = (q&&q.value||'').trim(); if(first && v.length>=2 && first.id.toLowerCase()===v.toLowerCase()){ ST.flow = first.flow; ST.open = first.id; } else ST.q = v.toLowerCase(); render(); return; }
   const fc = e.target.closest('form[data-clnote]'); if(fc){ e.preventDefault(); const inp = fc.querySelector('textarea,input'); const v = inp.value.trim(); if(!v) return; const [rid, bid] = fc.dataset.clnote.split('|'); const r = libRows().find(x=>x.rid===rid); inp.value=''; ST.clNote = null; addNote({id:bid}, '['+(r?r.id:rid)+'] '+v).then(()=>render()); alertBox('Comment sent. Everyone on the board gets a notification.'); return; }
   const fi = e.target.closest('form[data-inote]'); if(fi){ e.preventDefault(); const inp = fi.querySelector('input'); const v = inp.value.trim(); if(!v) return; const [bid, label] = fi.dataset.inote.split('|'); inp.value=''; addNote({id:bid}, '['+label+'] '+v); return; }
+  const ft = e.target.closest('#tm-form'); if(ft){ e.preventDefault(); if(!isMe('Fofee')) return; const nm = ft.querySelector('#tm-name').value.trim().replace(/[^A-Za-z' ]/g,'').slice(0,24), role = ft.querySelector('#tm-role').value.trim(), email = ft.querySelector('#tm-email').value.trim();
+    if(!nm){ alertBox('Add a first name.'); return; } if(TEAM_ALL().some(n=>n.toLowerCase()===nm.toLowerCase())){ alertBox(nm+' is already on the board.'); return; }
+    saveTeam(teamExtra().concat([{name:nm, role, email, at:new Date().toISOString(), by:ST.me||'local'}])); if(email) saveEmails(Object.assign({}, (ST.people||{}).emails||{}, {[nm]:email})); alertBox(nm+' is on the board. Send them the link.'); return; }
   const fa = e.target.closest('form[data-apnote]'); if(fa){ e.preventDefault(); const ta = fa.querySelector('textarea'); const v = ta.value.trim(); if(!v){ ta.focus(); return; } ta.value = ''; addNote({id:fa.dataset.apnote}, v).then(()=>render()); alertBox('Comment sent. Everyone on the board gets a notification.'); return; }
   const fe = e.target.closest('form[data-editnote]'); if(fe){ e.preventDefault(); const v = fe.querySelector('textarea').value.trim(); if(!v) return; editNote(fe.dataset.editnote, v); return; }
   const f = e.target.closest('form[data-note]'); if(!f) return; e.preventDefault();
   const ta = f.querySelector('textarea'); const v = ta.value.trim(); if(!v) return;
   const F = flowOf(ST.flow); const b = blocksOf(F,true).find(x=>x.id===f.dataset.note); ta.value=''; addNote(b, v);
 }
-function onKey(e){ if(ST.zb && (e.key==='Escape'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ if(e.key==='Escape') ST.zb = null; else { const n = ST.zb.set.length, i = Math.max(0, ST.zb.set.findIndex(x=>x[0]===ST.zb.src)); ST.zb.src = ST.zb.set[(i+(e.key==='ArrowRight'?1:n-1))%n][0]; } zoomBox(); return; } if(e.key==='Escape' && ST.clSide){ ST.clSide = null; render(); return; } if(e.key==='Escape' && $('#bb-modal') && !$('#bb-modal').hidden){ $('#bb-modal').hidden=true; $('#bb-modal').innerHTML=''; return; } if(e.key==='Escape' && ST.open){ const id=ST.open; ST.open=null; render(); const back=document.querySelector(`[data-open="${id}"]`); if(back) back.focus(); } }
+function onKey(e){ if(e.key==='Escape' && ST.teamOpen){ ST.teamOpen = 0; render(); return; } if(ST.zb && (e.key==='Escape'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ if(e.key==='Escape') ST.zb = null; else { const n = ST.zb.set.length, i = Math.max(0, ST.zb.set.findIndex(x=>x[0]===ST.zb.src)); ST.zb.src = ST.zb.set[(i+(e.key==='ArrowRight'?1:n-1))%n][0]; } zoomBox(); return; } if(e.key==='Escape' && ST.clSide){ ST.clSide = null; render(); return; } if(e.key==='Escape' && $('#bb-modal') && !$('#bb-modal').hidden){ $('#bb-modal').hidden=true; $('#bb-modal').innerHTML=''; return; } if(e.key==='Escape' && ST.open){ const id=ST.open; ST.open=null; render(); const back=document.querySelector(`[data-open="${id}"]`); if(back) back.focus(); } }
 
 let wired = false;
 window.BuildBoard = {
