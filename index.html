@@ -865,6 +865,20 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .ap-card.urg{border-color:#F3B4AE}.ap-card.urg .ap-ok:not(:disabled){background:#00A569;color:#fff;border-color:#00A569}.urg-tag{margin-right:8px;vertical-align:2px}.urg-tag{display:inline-block;background:#D92D20;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:6px}
 .tm-back{position:fixed;inset:0;background:rgba(10,15,60,.35);z-index:9990}.tm-form input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #C9CDF0;border-radius:10px;margin-bottom:10px}
 .bb-main5{display:flex;align-items:center;flex-wrap:wrap}.bb-more{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--navy,#000F96);padding:8px 12px;border-radius:999px;cursor:pointer}.bb-more.on{background:#000F96;color:#fff}
+
+/* 1 Dec: tracking board */
+.trk-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 16px}@media(max-width:900px){.trk-tiles{grid-template-columns:repeat(3,1fr)}}
+.trk-tile{background:#fff;border:2px solid #D5DAF0;border-radius:12px;padding:10px 12px}.trk-tile b{display:block;font-size:26px;color:#000F96}.trk-tile span{font-size:13px;color:#3D4060}
+.trk-tile.ok{border-color:#2EC27E}.trk-tile.ok b{color:#00704A}.trk-tile.setup{border-color:#E0A100}.trk-tile.setup b{color:#8A6100}.trk-tile.broken{border-color:#D92D20}.trk-tile.broken b{color:#B42318}
+.trk-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0 14px}.trk-arr{align-self:center;color:#8C90B0}
+.trk-link{font:inherit;text-align:left;border:2px solid #D5DAF0;background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;min-width:118px}.trk-link b{display:block;font-size:13px;color:#1A1A2E}.trk-link span{display:block;font-size:12px;color:#3D4060}.trk-link i{font-style:normal;font-size:11.5px;font-weight:800}
+.trk-link.s-ok{border-color:#2EC27E}.trk-link.s-ok i{color:#00704A}.trk-link.s-setup,.trk-link.s-part{border-color:#E0A100}.trk-link.s-setup i,.trk-link.s-part i{color:#8A6100}.trk-link.s-broken{border-color:#D92D20}.trk-link.s-broken i{color:#B42318}.trk-link.s-none i{color:#6B6F8F}.trk-link.on{outline:3px solid #000F96;outline-offset:1px}
+.trk-filt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.trk-filt select,.trk-filt input{font:inherit;font-size:14px;padding:7px 10px;border:2px solid #C9CDF0;border-radius:10px}.trk-filt input{flex:1;min-width:220px}
+.trk-wrap{overflow-x:auto}.trk-t{width:100%;border-collapse:collapse;font-size:14px;background:#fff}.trk-t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#3D4060;border-bottom:2px solid #D5DAF0;padding:8px}
+.trk-t td{border-bottom:1px solid #E3E4F2;padding:8px;vertical-align:top}.trk-t code{font-size:12px;background:#EEF0FF;color:#000F96;border-radius:6px;padding:1px 6px;display:inline-block;margin:1px 0}.trk-t small{color:#3D4060}
+.trk-t tr.s-ok td:first-child{box-shadow:inset 4px 0 #2EC27E}.trk-t tr.s-setup td:first-child{box-shadow:inset 4px 0 #E0A100}.trk-t tr.s-broken td:first-child{box-shadow:inset 4px 0 #D92D20}
+.trk-sel{font:inherit;font-size:13px;font-weight:700;padding:6px 8px;border-radius:8px;border:2px solid #C9CDF0;background:#fff}.trk-sel.s-ok{border-color:#2EC27E;color:#00704A}.trk-sel.s-setup{border-color:#E0A100;color:#8A6100}.trk-sel.s-broken{border-color:#D92D20;color:#B42318}
+.trk-det{margin:14px 0}.trk-det summary{cursor:pointer;font-weight:800;color:#000F96}.trk-ph{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:6px}.trk-ph li{background:#fff;border:1px solid #E3E4F2;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.trk-ph small{color:#3D4060}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -4220,7 +4234,7 @@ function applyReassign(){
 }
 async function connect(){
   applyReassign();
-  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box')){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
+  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box') && location.hash!=='#tracking'){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
   try{ const bx = new URLSearchParams(location.search).get('box'); if(bx){ ST.open = bx; const f = FLOWS.find(F=>blocksOf(F,true).some(b=>b.id===bx)); if(f) ST.flow = f.id; if(!['journey','mcr','build','open','copy','approve'].includes(ST.view)) ST.view = 'build'; if(!location.hash) location.hash = 'build'; } }catch(e){}
   document.addEventListener('click', e=>{ const r = document.getElementById('bb-qres'); if(r && !e.target.closest('.bb-search')) r.hidden = true; });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const r = document.getElementById('bb-qres'); if(r) r.hidden = true; } });
@@ -4238,6 +4252,7 @@ async function connect(){
     db.collection('pings').orderBy('at').limit(500).onSnapshot(s=>{ ST.pings = s.docs.map(d=>Object.assign({id:d.id}, d.data())); render(); }, ()=>{});
     db.collection('edits').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.edits=o; applyEdits(); render(); }, ()=>{});
     db.collection('reviews').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.reviews=o; noticeReviews(o); render(); }, ()=>{});
+    db.collection('trk').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.trk=o; render(); }, ()=>{});
     db.collection('tests').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.tests=o; render(); }, ()=>{});
     db.collection('people').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.people=o; render(); }, ()=>{});
     db.collection('copyrev').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.copyrev=o; resolveNames(); render(); }, ()=>{});
@@ -4620,13 +4635,13 @@ function render(){
   const sc = {m: mainEl?mainEl.scrollTop:0, s: sideEl?sideEl.scrollTop:0, j: jw?jw.scrollLeft:0, open: ST._lastOpen};
   const status = ST.live ? (ST.stale ? 'Shared ticks can\'t be reached yet; showing what we have.' : (ST.canWrite ? 'Everything you tick, type or approve is shared with everyone on this link, with your name.' : 'You can look; ask Fofee for edit access to tick or approve.')) : 'Ticks are kept on this device only (sign in to share them).';
   const allOwners = [...new Set(FLOWS.flatMap(f=>blocksOf(f,true).map(b=>b.owner)))];
-  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix']]);
+  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['track','Tracking board']]);
   const apLab = 'Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'');
   const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map']]:[]);
   const moreV = views.filter(([v])=>!mainV.some(m=>m[0]===v)).map(([v,l])=>[v, v==='open'?'All open tasks':l]);
   const curV = ST.view==='open' && ST.mine ? 'mine' : ST.view;
   const ac = alertCount(F) + changesAsked().length;
-  const body = ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
+  const body = ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
   const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
   wrap.innerHTML = soloTop + `<div class="bb-bar">
     <div class="bb-seg" role="tablist" aria-label="Flow">${FLOWS.map(f=>`<button type="button" role="tab" aria-selected="${f.id===ST.flow}" data-flow="${f.id}">${esc(f.name)}</button>`).join('')}</div>
@@ -5534,6 +5549,71 @@ function zoomBox(){
    <div class="zb-thumbs">${z.set.map((x,n)=>`<button type="button" class="${n===i?'on':''}" data-zgo="${n}" aria-label="${esc(x[1])}"><img src="${esc(x[0])}" alt=""><span>${esc(x[1])}</span></button>`).join('')}</div></div>`;
 }
 
+/* ===== 1 Dec: Tracking board. Mirrors the tracking written inside every task, with a status each owner keeps up to date. ===== */
+const TRK_ST = [['none','Not set up'],['setup','Set up, not checked'],['ok','Checked and working'],['broken','Broken']];
+const TRK_GROUPS = [
+  ['ads','1. Ads and links', /^(ad_|utm|click_id|lead_ad)/],
+  ['page','2. Landing pages', /(page_viewed|scroll|_cta_clicked|button_clicked|faq|intent_selected|calculator_|video_|section_viewed)/],
+  ['form','3. Forms and sign ups', /(quick_score|webinar_|guide_|lead|form_|signup|sign_up|registered_interest|question)/],
+  ['msg','4. Emails, push and SMS', /^(email_|push_|sms_|message_|newsletter)/],
+  ['install','5. App store and install', /(app_store|app_installed|onelink|install)/],
+  ['app','6. Inside the app', /(registration|app_open|home_|property_|score_|profile|document|bayuti_score|notification)/],
+  ['money','7. ID checks and money', /(kyc|mandate|auto_reinvest|target_reached|deposit|invest|payment|staircase|dividend)/],
+  ['sales','8. Sales and keys', /(call_|deal_|meeting|keys|offer|application_|viewing)/]];
+const trkEvents = txt => [...new Set((String(txt||'').match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/g)||[]).filter(e=>!/^(utm_source|utm_campaign|utm_content|utm_medium|first_utm|city_slug|user_id|customer_user_id|page_path|deep_link_value|webinar_id)$/.test(e)))];
+const trkGroup = e => { const g = TRK_GROUPS.find(([, , re])=>re.test(e)); return g ? g[0] : 'other'; };
+function trkRows(){
+  const seen = new Set(), rows = [];
+  FLOWS.forEach(F=>blocksOf(F,true).forEach(b=>{ if(seen.has(b.id)) return; seen.add(b.id);
+    const tr = Array.isArray(b.track) ? b.track : null, px = Array.isArray(b.pixel) ? b.pixel : null;
+    if(!tr && !px && !b.event) return;
+    const evTxt = [tr&&tr[0], px&&px[1], b.event].filter(Boolean).join(', ');
+    const ev = trkEvents(evTxt);
+    rows.push({b, flow:F.id, events:ev, evTxt, tools:[tr&&tr[1], px&&px[0], b.fires].filter(Boolean).join('; '), who:(tr&&tr[2])||b.owner||'', check:(tr&&tr[3])||'', st:((ST.trk||{})[b.id]||{})}); }));
+  return rows;
+}
+const trkS = r => r.st.s || 'none';
+function trkRoll(list){ if(!list.length) return 'none'; if(list.some(x=>x==='broken')) return 'broken'; if(list.every(x=>x==='ok')) return 'ok'; if(list.every(x=>x!=='none')) return 'setup'; return list.some(x=>x!=='none') ? 'part' : 'none'; }
+async function saveTrk(bid, patch){
+  const cur = Object.assign({}, (ST.trk||{})[bid]||{}, patch, {by: ST.me||'local', at: new Date().toISOString()});
+  ST.trk = ST.trk||{}; ST.trk[bid] = cur; render();
+  if(ST.db){ await ST.db.doc('trk/'+bid).set(cur).catch(()=>alertBox('Could not save that. Try again.')); } else localSave();
+}
+function viewTrack(F){
+  const all = trkRows(), sc = ST.trkScope||'journey', f = ST.trkF||'all', ow = ST.trkOwner||'', q = (ST.trkQ||'').toLowerCase();
+  const inS = r => sc==='all' || journeyIds().has(r.b.id);
+  const scoped = all.filter(inS);
+  const cnt = k => scoped.filter(r=>trkS(r)===k).length;
+  const ord = taskOrder(scoped.map(r=>({b:r.b, due:dueOf(r.b)}))).step;
+  let rows = scoped.filter(r=> (!ST.trkGrp || r.events.some(e=>trkGroup(e)===ST.trkGrp)) && (f==='all' || trkS(r)===f) && (!ow || (r.who+' '+r.b.owner).includes(ow)) && (!q || (r.b.id+' '+r.b.t+' '+r.evTxt+' '+r.tools).toLowerCase().includes(q)));
+  rows.sort((a,c)=>(ord[a.b.id]||999)-(ord[c.b.id]||999));
+  /* chain strip */
+  const evMap = {}; scoped.forEach(r=>r.events.forEach(e=>{ (evMap[e] = evMap[e]||[]).push(r); }));
+  const evs = Object.keys(evMap).sort();
+  const grp = TRK_GROUPS.concat([['other','Other events',/$^/]]).map(([k,l])=>{ const es = evs.filter(e=>trkGroup(e)===k); const st = trkRoll(es.map(e=>trkRoll(evMap[e].map(trkS)))); return {k,l,n:es.length, st}; }).filter(g=>g.k!=='other'||g.n);
+  const LAB = {none:'Not set up', setup:'Set up', ok:'Working', broken:'Broken', part:'Partly set up'};
+  const owners = [...new Set(scoped.flatMap(r=>String(r.who).split(/[,()]/).map(x=>x.trim().split(' ')[0]).filter(x=>/^[A-Z][a-z]+$/.test(x))))].sort();
+  const can = r => ST.canWrite && hasKey();
+  const chip = (k,l,n) => `<button type="button" class="ot-chip${f===k?' on':''}" data-trkf="${k}" aria-pressed="${f===k}">${l} <b>${n}</b></button>`;
+  const ph = (ST.trk||{}).phases||{};
+  const PH = [['p1','1. Agree the rules: event names, link tags, access, consent','Fofee'],['p2','2. Connect the web pages: Tag Manager, GA4, ad tags, Clarity, Customer.io','Omar'],['p3','3. Connect the app: AppsFlyer, OneLink, user ID, backend events','App developer'],['p4','4. Customer.io holds one record per person','Fofee'],['p5','5. Numbers flow back to this board every hour','Claude, Omar'],['p6','6. Checks and alerts','Claude, Ridhima']];
+  return `<section class="bb-sec trk"><div class="bb-sh"><h3>Tracking board</h3><p>Every event the plan needs, taken from the tracking written inside each task. The owner sets each row's status after checking it in the tool. Numbers from GA4, Meta, AppsFlyer and Customer.io appear here once phase 5 is connected.</p></div>
+   <div class="trk-tiles"><div class="trk-tile"><b>${scoped.length}</b><span>tasks with tracking</span></div><div class="trk-tile ok"><b>${cnt('ok')}</b><span>checked and working</span></div><div class="trk-tile setup"><b>${cnt('setup')}</b><span>set up, not checked</span></div><div class="trk-tile none"><b>${cnt('none')}</b><span>not set up</span></div><div class="trk-tile broken"><b>${cnt('broken')}</b><span>broken</span></div><div class="trk-tile"><b>${evs.length}</b><span>different events</span></div></div>
+   <h4>The chain, from ad to app</h4>
+   <div class="trk-chain">${grp.map(g=>`<button type="button" class="trk-link s-${g.st}${ST.trkGrp===g.k?' on':''}" data-trkq="${g.k}" aria-pressed="${ST.trkGrp===g.k}"><b>${esc(g.l)}</b><span>${g.n} event${g.n===1?'':'s'}</span><i>${LAB[g.st]}</i></button>`).join('')}</div>
+   <div class="ot-chips" role="group" aria-label="Scope"><button type="button" class="ot-chip${sc!=='all'?' on':''}" data-trkscope="journey">Manchester journey</button><button type="button" class="ot-chip${sc==='all'?' on':''}" data-trkscope="all">Everything</button></div>
+   <div class="ot-chips" role="group" aria-label="Status">${chip('all','All',scoped.length)}${chip('none','Not set up',cnt('none'))}${chip('setup','Set up, not checked',cnt('setup'))}${chip('ok','Working',cnt('ok'))}${chip('broken','Broken',cnt('broken'))}</div>
+   <div class="trk-filt"><label for="trk-owner">Who sets it up</label><select id="trk-owner"><option value="">Everyone</option>${owners.map(o=>`<option${o===ow?' selected':''}>${esc(o)}</option>`).join('')}</select><label for="trk-q" class="sr">Search tracking</label><input id="trk-q" type="search" placeholder="Search an event, task or tool" value="${esc(ST.trkQ||'')}"></div>
+   <div class="trk-wrap"><table class="trk-t"><thead><tr><th>Step</th><th>Task</th><th>Events</th><th>Where it is recorded</th><th>Who sets it up</th><th>How we check</th><th>Status</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr class="s-${trkS(r)}"><td>${ord[r.b.id]||''}</td><td><button type="button" class="lnk" data-open="${r.b.id}"><b>${r.b.id}</b></button><br><small>${esc(r.b.t)}</small></td><td>${r.events.length?r.events.map(e=>`<code>${esc(e)}</code>`).join(' '):`<small>${esc(r.evTxt)}</small>`}</td><td><small>${esc(r.tools)}</small></td><td><small>${esc(r.who)}</small></td><td><small>${esc(r.check)}</small></td>
+     <td><label class="sr" for="trk-${r.b.id}">Status of ${r.b.id}</label><select id="trk-${r.b.id}" class="trk-sel s-${trkS(r)}" data-trk="${r.b.id}" ${can(r)?'':'disabled title="Pick your name first"'}>${TRK_ST.map(([k,l])=>`<option value="${k}"${trkS(r)===k?' selected':''}>${l}</option>`).join('')}</select>${r.st.at?`<small>${esc(who(r.st.by))} · ${ago(r.st.at)}</small>`:''}</td></tr>`).join('')||'<tr><td colspan="7">No rows match.</td></tr>'}
+   </tbody></table></div>
+   <details class="trk-det"><summary>Every event, one line each (${evs.length})</summary><table class="trk-t"><thead><tr><th>Event</th><th>Part of the chain</th><th>Fired in</th><th>Status</th></tr></thead><tbody>${evs.map(e=>{ const st = trkRoll(evMap[e].map(trkS)); return `<tr class="s-${st}"><td><code>${esc(e)}</code></td><td><small>${esc((TRK_GROUPS.find(g=>g[0]===trkGroup(e))||[0,'Other'])[1])}</small></td><td>${evMap[e].map(r=>`<button type="button" class="lnk" data-open="${r.b.id}">${r.b.id}</button>`).join(', ')}</td><td><small>${LAB[st]}</small></td></tr>`; }).join('')}</tbody></table></details>
+   <h4>Setup, phase by phase</h4><ul class="trk-ph">${PH.map(([k,l,o])=>`<li><label><input type="checkbox" data-trkph="${k}" ${ph[k]&&ph[k].v?'checked':''} ${ST.canWrite&&hasKey()?'':'disabled'}> <span>${esc(l)}</span></label><small>${esc(o)}${ph[k]&&ph[k].v?' · done, '+esc(who(ph[k].by))+' '+ago(ph[k].at):''}</small></li>`).join('')}</ul>
+   <h4>Live numbers and the pairs that must agree</h4><p class="bb-empty">Not connected yet. Once phase 5 is done, this shows each channel from ad click to KYC, and checks pairs such as Meta clicks against GA4 sessions from Meta, and AppsFlyer installs against Customer.io first opens. The full plan is in the tracking doc.</p>
+  </section>`;
+}
+
 /* ================= COPY LIBRARY: one row per sentence ================= */
 const CL_GROUPS = ['Ads','Social and press','Landing pages','Emails','Push and SMS','In app','Video scripts'];
 function clRid(bid, path){ return (bid+'.'+path).replace(/[^A-Za-z0-9_-]/g,'_'); }
@@ -5774,6 +5854,9 @@ function onClick(e){
   if(t.dataset.zgo!=null){ if(ST.zb){ ST.zb.src = ST.zb.set[+t.dataset.zgo][0]; zoomBox(); } return; }
   if(t.dataset.zclose){ ST.zb = null; zoomBox(); if(ST.zoomFrom && document.body.contains(ST.zoomFrom)) ST.zoomFrom.focus(); return; }
   if(t.dataset.clside!=null){ ST.clSide = t.dataset.clside || null; render(); if(ST.clSide) setTimeout(()=>{ const x = document.querySelector('.cs .cs-x'); if(x) x.focus(); }, 30); return; }
+  if(t.dataset.trkf){ ST.trkF = t.dataset.trkf; render(); return; }
+  if(t.dataset.trkscope){ ST.trkScope = t.dataset.trkscope; render(); return; }
+  if(t.dataset.trkq){ ST.trkGrp = ST.trkGrp===t.dataset.trkq ? '' : t.dataset.trkq; render(); return; }
   if(t.dataset.teamopen){ ST.teamOpen = 1; render(); setTimeout(()=>{ const x = document.getElementById('tm-name'); if(x) x.focus(); }, 30); return; }
   if(t.dataset.teamclose){ ST.teamOpen = 0; render(); return; }
   if(t.dataset.teamrm){ if(!isMe('Fofee')) return; saveTeam(teamExtra().filter(x=>x.name!==t.dataset.teamrm)); return; }
@@ -5859,7 +5942,7 @@ function copyText(txt, ok, showAlways){
   const show = () => { const m = $('#bb-modal'); m.hidden=false; m.innerHTML = `<div class="bb-dr-in" role="dialog" aria-modal="true" aria-label="Copy"><div class="bb-dr-head"><h3>Copy this</h3><button type="button" class="bb-x" data-closemodal aria-label="Close">✕</button></div><textarea class="bb-copy" rows="18" readonly>${esc(txt)}</textarea></div>`; const ta=$('.bb-copy',m); ta.focus(); ta.select(); m.querySelector('[data-closemodal]').onclick=()=>{ m.hidden=true; m.innerHTML=''; }; };
   try{ navigator.clipboard.writeText(txt).then(()=>{ alertBox(ok); if(showAlways) show(); }, show); }catch(e){ show(); }
 }
-function onInput(e){
+function onInput(e){ if(e.target && e.target.id==='trk-q'){ ST.trkQ = e.target.value; clearTimeout(ST.trkT); ST.trkT = setTimeout(()=>{ render(); const x = document.getElementById('trk-q'); if(x){ x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 250); return; } 
   const t = e.target;
   if(t.dataset.lim!=null && t.closest('.cl-row')){ const m = t.closest('td').querySelector('[data-n]'), L = +t.dataset.lim, n = clLen(t.value); if(m){ m.textContent = n+(L?' of '+L:'')+' characters'; m.classList.toggle('over', !!L && n>L); } }
   if(t.dataset.rpick && t.value){ ST.repDay = t.value; render(); return; }
@@ -5868,6 +5951,9 @@ function onInput(e){
 function onChange(e){
   const t = e.target; const F = flowOf(ST.flow);
   if(t.id==='bb-owner'){ ST.owner = t.value; render(); }
+  if(t.dataset && t.dataset.trk){ saveTrk(t.dataset.trk, {s: t.value}); }
+  if(t.dataset && t.dataset.trkph){ const cur = Object.assign({}, (ST.trk||{}).phases||{}); cur[t.dataset.trkph] = {v: t.checked, by: ST.me||'local', at: new Date().toISOString()}; ST.trk = ST.trk||{}; ST.trk.phases = cur; render(); if(ST.db) ST.db.doc('trk/phases').set(cur).catch(()=>{}); }
+  if(t.id==='trk-owner'){ ST.trkOwner = t.value; render(); }
   if(t.id==='bb-more' && t.value){ if(ST.mine){ ST.owner = ''; } ST.mine = 0; ST.view = t.value; render(); const m=$('#bb-main'); if(m) m.scrollTop=0; }
   if(t.id==='bb-more' && t.value){ const [k,v] = t.value.split(':'); if(k==='v'){ ST.view=v; render(); const m=$('#bb-main'); if(m) m.scrollTop=0; } else if(k==='f'){ ST.flow=v; ST.open=null; ST.view = v==='hb'?'az':'build'; location.hash = v==='hb'?'build':'build-inv'; } else if(k==='h'){ location.hash = v; } return; }
   if(t.dataset.edit){ const [bid,k,ty] = t.dataset.edit.split('|'); saveEdit(bid, k, ty==='num' ? (t.value===''?'':Number(t.value)) : t.value); return; }
@@ -5897,7 +5983,7 @@ window.BuildBoard = {
   show(h){
     const wrap = document.getElementById('buildwrap');
     ST.flow = h==='build-inv' ? 'inv' : 'hb';
-    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey';
+    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; }
     if(!wired){ wired = true; wrap.addEventListener('click', onClick); wrap.addEventListener('wheel', e=>{ if(!(e.ctrlKey||e.metaKey) || !e.target.closest('.jr-wrap')) return; e.preventDefault(); setZoom(Math.max(0.3, Math.min(1.5, (ST.zoom||1) * (e.deltaY<0?1.08:0.93)))); }, {passive:false}); wrap.addEventListener('input', onInput); wrap.addEventListener('change', onChange); wrap.addEventListener('submit', onSubmit); document.addEventListener('keydown', onKey); window.addEventListener('resize', ()=>{ if(ST.view==='journey'||ST.view==='mcr') drawLinks(); }); connect(); }
     render();
   },
@@ -5928,7 +6014,7 @@ function inst(def){ return {def, uid: uid++, open:false, kids:null}; }
 function openInst(i){ if(!i.kids) i.kids = (i.def.c||[]).map(x => inst(resolve(x))); i.open = true; }
 const hasKids = def => (def.c||[]).length > 0;
 
-const VIEWS = [['build','Build board','B:'],['map','Goal ladder','root'],['cities','City flows','cities'],['situations','Situations','sits'],['loops','Back and forth','loops'],['triggers','Triggers','T:triggers'],['nudges','Nudges','T:nudges'],['touch','Touchpoints','T:touch'],['homehunt','Can\'t find a home','fh'],['safety','Safety nets','sys'],['added','Points added','added'],['counts','Counts per flow','T:counts']];
+const VIEWS = [['build','Build board','B:'],['map','Goal ladder','root'],['cities','City flows','cities'],['situations','Situations','sits'],['loops','Back and forth','loops'],['triggers','Triggers','T:triggers'],['nudges','Nudges','T:nudges'],['touch','Touchpoints','T:touch'],['homehunt','Can\'t find a home','fh'],['safety','Safety nets','sys'],['added','Points added','added'],['counts','Counts per flow','T:counts'],['tracking','Tracking board','B:']];
 const JUMP = [['Goals',[['g0','Goal 0 · Arrive'],['g1','Goal 1 · Known lead'],['g2','Goal 2 · Engaged'],['g3','Goal 3 · Full score'],['g4','Goal 4 · Sales conversation'],['g5','Goal 5 · Home approved'],['g6','Goal 6 · Application'],['g7','Goal 7 · Keys'],['g8','Goal 8 · Owning'],['g9','Goal 9 · Advocate']]],
  ['Flows',[['f1','Flow 1 Nurture'],['f2','Flow 2 Webinar'],['f3','Flow 3 Home sent'],['f3c','Flow 3 Call'],['f4','Flow 4 Retargeting'],['f5','Flow 5 Score'],['f6','Flow 6 Quiet'],['f7','Flow 7 Staircasing'],['f8','Flow 8 Investing'],['f9','Flow 9 Dividends'],['f10','Flow 10 Reviews'],['f11','Flow 11 Finder'],['f12','Flow 12 Kit'],['fh','Flow 13 Can\'t find a home'],['wp','Web push only'],['app','Application']]],
  ['Pages',[['pg-home','bayuti.com'],['pg-lp','Story landing page'],['pg-guides','GEO guides'],['pg-city','City pages'],['pg-faq','FAQs'],['pg-kit','Readiness Kit'],['pg-finder','Finder'],['pg-web','Webinar page']]],
