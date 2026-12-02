@@ -879,6 +879,33 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .trk-t tr.s-ok td:first-child{box-shadow:inset 4px 0 #2EC27E}.trk-t tr.s-setup td:first-child{box-shadow:inset 4px 0 #E0A100}.trk-t tr.s-broken td:first-child{box-shadow:inset 4px 0 #D92D20}
 .trk-sel{font:inherit;font-size:13px;font-weight:700;padding:6px 8px;border-radius:8px;border:2px solid #C9CDF0;background:#fff}.trk-sel.s-ok{border-color:#2EC27E;color:#00704A}.trk-sel.s-setup{border-color:#E0A100;color:#8A6100}.trk-sel.s-broken{border-color:#D92D20;color:#B42318}
 .trk-det{margin:14px 0}.trk-det summary{cursor:pointer;font-weight:800;color:#000F96}.trk-ph{list-style:none;padding:0;margin:6px 0 14px;display:grid;gap:6px}.trk-ph li{background:#fff;border:1px solid #E3E4F2;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.trk-ph small{color:#3D4060}
+
+.cp-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:0 0 12px}
+.cp-setup div{border:1px solid #E1E3F2;border-radius:12px;padding:9px 11px;background:#fff;display:grid;grid-template-columns:14px 1fr;gap:2px 8px;align-items:start}
+.cp-setup i{width:12px;height:12px;border-radius:50%;background:#C33;margin-top:4px;grid-row:span 2}.cp-setup .ok i{background:#12A150}
+.cp-setup b{font-size:13.5px}.cp-setup small{color:#5B5F80;font-size:12px}
+.cp-alerts{border:1px solid #F3C9C9;background:#FFF7F7;border-radius:12px;padding:8px 14px;margin:10px 0}.cp-alerts h4{margin:4px 0}.cp-alerts ul{margin:4px 0;padding-left:18px}
+.cp-map{display:grid;grid-template-columns:repeat(8,minmax(220px,1fr));gap:10px;overflow-x:auto;align-items:start;padding-bottom:8px;margin-top:10px}
+.cp-col h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5B5F80;position:sticky;top:0}.cp-col h5 small{text-transform:none;letter-spacing:0;font-weight:600}
+.cp-card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;color:#1A1A2E;background:#fff;border:1px solid #E1E3F2;border-left:6px solid #B9BCD0;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer;transition:opacity .15s}
+.cp-card.sel{outline:3px solid #000F96;outline-offset:1px}.cp-card.dim{opacity:.3}.cp-card.off{display:none}
+.cp-top{display:flex;justify-content:space-between;align-items:center}.cp-t{font-size:13px;font-weight:600}
+.cp-ev code{font-size:11px;background:#EEF0FB;padding:1px 4px;border-radius:4px;display:inline-block;margin:1px 0}
+.cp-n{font-size:12.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cp-last,.cp-go{font-size:11.5px;color:#5B5F80}.cp-go{display:flex;flex-direction:column}
+.cp-dot{width:11px;height:11px;border-radius:50%;background:#B9BCD0}
+.cp-bars{display:inline-flex;align-items:flex-end;gap:2px;height:18px}.cp-bars i{width:5px;background:#000F96;border-radius:1px;opacity:.7}
+.st-live.cp-card{border-left-color:#12A150}.st-live .cp-dot,.cp-legend .st-live i{background:#12A150;box-shadow:0 0 0 3px rgba(18,161,80,.2)}
+.st-quiet.cp-card{border-left-color:#E08A00}.st-quiet .cp-dot,.cp-legend .st-quiet i{background:#E08A00}
+.st-never.cp-card{border-left-color:#D92D3A;background:#FFF8F8}.st-never .cp-dot,.cp-legend .st-never i{background:#D92D3A}
+.cp-legend .st-wait i{background:#B9BCD0}.cp-legend .st-none i{background:#fff;border:1.5px dashed #B9BCD0}.st-none.cp-card{border-left-style:dashed}
+.cp-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#5B5F80;margin:6px 0 14px}.cp-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cp-det{border:2px solid #000F96;border-radius:12px;background:#fff;padding:10px 14px;margin:10px 0}.cp-dh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.cp-dh h4{margin:0;color:#000F96}
+.cp-dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:900px){.cp-dg{grid-template-columns:1fr}}.cp-det h6{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5B5F80}
+.cp-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#EEF0F5}.cp-pill.st-live{background:#DFF5E8;color:#0B6B35}.cp-pill.st-quiet{background:#FDF0D5;color:#8A5200}.cp-pill.st-never{background:#FDE8EA;color:#A3121F}
+.cp-low{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:14px;margin-top:8px}@media(max-width:1100px){.cp-low{grid-template-columns:1fr}}
+.cp-feed{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;font-size:12.5px}.cp-feed li{padding:4px 0;border-bottom:1px solid #EEF0F5}
+.cp-k{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:#EEF0FB}.cp-k.k-cio{background:#FDF0D5}.cp-k.k-app{background:#DFF5E8}
+.cp-how li{margin:4px 0}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -4234,7 +4261,7 @@ function applyReassign(){
 }
 async function connect(){
   applyReassign();
-  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box') && location.hash!=='#tracking'){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
+  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box') && location.hash!=='#tracking' && location.hash!=='#control'){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
   try{ const bx = new URLSearchParams(location.search).get('box'); if(bx){ ST.open = bx; const f = FLOWS.find(F=>blocksOf(F,true).some(b=>b.id===bx)); if(f) ST.flow = f.id; if(!['journey','mcr','build','open','copy','approve'].includes(ST.view)) ST.view = 'build'; if(!location.hash) location.hash = 'build'; } }catch(e){}
   document.addEventListener('click', e=>{ const r = document.getElementById('bb-qres'); if(r && !e.target.closest('.bb-search')) r.hidden = true; });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const r = document.getElementById('bb-qres'); if(r) r.hidden = true; } });
@@ -4253,6 +4280,7 @@ async function connect(){
     db.collection('edits').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.edits=o; applyEdits(); render(); }, ()=>{});
     db.collection('reviews').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.reviews=o; noticeReviews(o); render(); }, ()=>{});
     db.collection('trk').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.trk=o; render(); }, ()=>{});
+    db.collection('live').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); const k = JSON.stringify(o); if(k===ST.liveK) return; ST.liveK = k; ST.live=o; if(ST.view==='live') render(); }, ()=>{});
     db.collection('tests').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.tests=o; render(); }, ()=>{});
     db.collection('people').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.people=o; render(); }, ()=>{});
     db.collection('copyrev').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.copyrev=o; resolveNames(); render(); }, ()=>{});
@@ -4635,13 +4663,13 @@ function render(){
   const sc = {m: mainEl?mainEl.scrollTop:0, s: sideEl?sideEl.scrollTop:0, j: jw?jw.scrollLeft:0, open: ST._lastOpen};
   const status = ST.live ? (ST.stale ? 'Shared ticks can\'t be reached yet; showing what we have.' : (ST.canWrite ? 'Everything you tick, type or approve is shared with everyone on this link, with your name.' : 'You can look; ask Fofee for edit access to tick or approve.')) : 'Ticks are kept on this device only (sign in to share them).';
   const allOwners = [...new Set(FLOWS.flatMap(f=>blocksOf(f,true).map(b=>b.owner)))];
-  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['track','Tracking board']]);
+  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['track','Tracking board'],['live','Control panel']]);
   const apLab = 'Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'');
-  const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map']]:[]);
+  const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map'],['live','Control panel']]:[]);
   const moreV = views.filter(([v])=>!mainV.some(m=>m[0]===v)).map(([v,l])=>[v, v==='open'?'All open tasks':l]);
   const curV = ST.view==='open' && ST.mine ? 'mine' : ST.view;
   const ac = alertCount(F) + changesAsked().length;
-  const body = ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
+  const body = ST.view==='live'?viewLive(F):ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
   const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
   wrap.innerHTML = soloTop + `<div class="bb-bar">
     <div class="bb-seg" role="tablist" aria-label="Flow">${FLOWS.map(f=>`<button type="button" role="tab" aria-selected="${f.id===ST.flow}" data-flow="${f.id}">${esc(f.name)}</button>`).join('')}</div>
@@ -5614,6 +5642,130 @@ function viewTrack(F){
   </section>`;
 }
 
+/* ===== 2 Dec: Control panel. One live map from ads to the app; every box lights up when its event fires (Code v6 feeds the live collection). ===== */
+const CP_COLS = [
+  ['ads','Ads and posts', L=>L.lane==='main', S=>/^A/.test(S.t)],
+  ['page','Landing pages', L=>L.lane==='main', S=>/^B/.test(S.t)],
+  ['cta','Buttons', L=>L.lane==='main', S=>/^C/.test(S.t)],
+  ['flow','Flows: emails, SMS, push', L=>/^cta\d|^evg$/.test(L.lane), ()=>true],
+  ['reg','Register and Bayuti Score', L=>L.lane==='main', S=>/^[DE] /.test(S.t)],
+  ['chk','Checks: KYC, test, SCA', L=>L.lane==='main', S=>/^[FGH] /.test(S.t)],
+  ['money','Wallet, bank and money', L=>L.lane==='main', S=>/^([IJKLZ] |★)/.test(S.t)],
+  ['home','Ready buyers: find a home', L=>L.lane==='home', ()=>true]];
+const cpDay = (n=0) => { const d = new Date(Date.now()-n*864e5); return d.toLocaleDateString('en-CA',{timeZone:'Europe/London'}); };
+function cpNodes(){
+  if(typeof MCR_J==='undefined') return [];
+  const seen = {}, out = [];
+  CP_COLS.forEach(([col, , lf, sf])=>MCR_J.filter(lf).forEach(L=>L.stages.filter(sf).forEach(S=>S.n.forEach(n=>{
+    if(seen[n[0]]) return; seen[n[0]] = 1;
+    out.push({id:n[0], col, lane:L.name, stage:S.t, yes:n[1], next:n[2], no:n[3], nudge:n[4], b:findBlock(n[0])}); }))));
+  return out;
+}
+/* which events count a box: the tracking written in its task, with any "x = y" condition */
+function cpEvents(b){
+  if(!b) return [];
+  const txt = [Array.isArray(b.track)?b.track[0]:'', b.event||''].filter(Boolean).join(', ');
+  return trkEvents(txt).filter(e=>!/^(app_store|google_play)$/.test(e)).map(e=>{ const m = txt.slice(txt.indexOf(e)).match(new RegExp('^'+e+'[^,]*?\\b(cta|utm_content|page|screen|route)\\s*=\\s*([A-Za-z0-9_-]+)')); const rest = m ? txt.slice(txt.indexOf(e)).slice(m[0].length).split(')')[0] : ''; return {e, k:m && !/\bor\b/.test(rest) ? m[1]+'='+m[2] : ''}; });
+}
+function cpCount(ev){
+  const L = ST.live||{}, d = L['ev_'+ev.e]; if(!d) return null;
+  const days = ev.k ? (d.by||{})[ev.k] : d.d;
+  if(ev.k && !days) return {today:0, week:0, last:'', days:{}, src:{}};
+  let week = 0; for(let i=0;i<7;i++) week += (days||{})[cpDay(i)]||0;
+  return {today:(days||{})[cpDay()]||0, week, last: ev.k ? ((d.byl||{})[ev.k]||'') : d.last, days:days||{}, src:d.src||{}};
+}
+/* Customer.io messages are matched to a box when the message name in Customer.io starts with the board id, e.g. "HB-WB4 Starts in 1 hour" */
+function cpMsgs(id){
+  const L = ST.live||{}, acts = (L.acts||{}).map||{}, re = new RegExp('^'+id.replace(/[-]/g,'\\-')+'\\b','i');
+  return Object.keys(L).filter(k=>k.startsWith('msg_')).map(k=>Object.assign({k}, L[k], {name: L[k].name || (acts[L[k].a]||{}).n || ''})).filter(m=>re.test(m.name||''));
+}
+function cpSeg(b){ if(!b || !b.segment) return null; const list = ((ST.live||{}).seg||{}).list||[]; return list.find(s=>String(s.name).trim().toLowerCase()===String(b.segment.name).trim().toLowerCase()) || {name:b.segment.name, n:null}; }
+function cpState(nd){
+  const evs = cpEvents(nd.b), cs = evs.map(cpCount), ms = cpMsgs(nd.id);
+  const lasts = cs.filter(Boolean).map(c=>c.last).concat(ms.map(m=>m.last)).filter(Boolean).sort();
+  const last = lasts[lasts.length-1] || '';
+  const today = cs.reduce((t,c)=>t+(c?c.today:0),0) + ms.reduce((t,m)=>t+(((m.m||{}).sent||(m.m||{}).delivered||{})[cpDay()]||0),0);
+  const week = cs.reduce((t,c)=>t+(c?c.week:0),0);
+  const tk = ((ST.trk||{})[nd.id]||{}).s || '';
+  let st;
+  if(!evs.length && !ms.length) st = 'none';
+  else if(last && Date.now()-new Date(last) < 864e5) st = 'live';
+  else if(last) st = 'quiet';
+  else if(tk==='ok' || tk==='setup' || tk==='broken' || isComplete(nd.b||{})) st = 'never';
+  else st = 'wait';
+  return {evs, cs, ms, last, today, week, st, seg:cpSeg(nd.b)};
+}
+const CP_LAB = {live:'Firing', quiet:'Gone quiet', never:'Built, never fired', wait:'Not wired yet', none:'No event in the task'};
+function cpSetup(){
+  const m = (ST.live||{}).meta||{}, fresh = (t, h) => t && Date.now()-new Date(t) < h*36e5;
+  return [
+    ['Board takes in live data', fresh(m.roll, 1), m.roll ? 'Last added up '+ago(m.roll) : 'Omar: deploy Code v6, then run setupLive once.'],
+    ['Landing pages send events', !!m.web, m.web ? 'Last hit '+ago(m.web) : 'Goes live when Omar publishes the updated landing pages.'],
+    ['Customer.io sends email and push results', !!m.cio, m.cio ? 'Last hit '+ago(m.cio) : 'Customer.io: Reporting webhooks, paste the link from setupLive.'],
+    ['App events arrive', !!m.app, m.app ? 'Last hit '+ago(m.app) : 'Customer.io Data Pipelines: add a webhook destination with the same link.'],
+    ['Segments and campaigns pulled', !!m.pull && !m.pullErr, m.pullErr ? 'Problem: '+m.pullErr : m.pull ? 'Last pulled '+ago(m.pull) : 'Add CIO_APP_KEY and CIO_REGION in the script properties.']];
+}
+function cpBars(days){ const v = [6,5,4,3,2,1,0].map(i=>(days||{})[cpDay(i)]||0), mx = Math.max(1,...v); return `<span class="cp-bars" aria-label="Last 7 days: ${v.join(', ')}">${v.map(x=>`<i style="height:${Math.max(2, Math.round(18*x/mx))}px"></i>`).join('')}</span>`; }
+function viewLive(F){
+  const nodes = cpNodes(), S = {}; nodes.forEach(n=>{ S[n.id] = cpState(n); });
+  const f = ST.cpF||'all', sel = ST.cpSel||'';
+  const cnt = k => nodes.filter(n=>S[n.id].st===k).length;
+  const near = sel ? new Set([sel].concat(nodes.filter(n=>n.id===sel).flatMap(n=>[n.next,n.nudge]), nodes.filter(n=>n.next===sel||n.nudge===sel).map(n=>n.id)).filter(Boolean)) : null;
+  const L = ST.live||{}, m = L.meta||{}, setup = cpSetup();
+  const hitsToday = (m.hits||{})[cpDay()]||0;
+  const card = n => { const s = S[n.id], b = n.b||{};
+    return `<button type="button" class="cp-card st-${s.st}${sel===n.id?' sel':''}${near&&!near.has(n.id)?' dim':''}${f!=='all'&&s.st!==f?' off':''}" data-cpsel="${n.id}" aria-pressed="${sel===n.id}">
+      <span class="cp-top"><b>${esc(n.id)}</b><i class="cp-dot" title="${CP_LAB[s.st]}"></i></span>
+      <span class="cp-t">${esc(b.t||n.yes||'')}</span>
+      ${s.evs.length?`<span class="cp-ev">${s.evs.map(e=>`<code>${esc(e.e)}${e.k?' · '+esc(e.k):''}</code>`).join(' ')}</span>`:''}
+      <span class="cp-n">${s.st==='none'?'<small>No event written in the task</small>':`<b>${s.today}</b> today · ${s.week} in 7 days ${cpBars(s.cs.find(Boolean)?s.cs.find(Boolean).days:{})}`}</span>
+      <span class="cp-last">${s.last?'Last fired '+ago(s.last):CP_LAB[s.st]}${s.seg?` · <span class="cp-seg">${esc(s.seg.name)}: ${s.seg.n===null?'?':s.seg.n.toLocaleString()}</span>`:''}${s.ms.length?` · ${s.ms.length} Customer.io message${s.ms.length>1?'s':''}`:''}</span>
+      ${n.next||n.nudge?`<span class="cp-go">${n.next?`<span>✓ ${esc(n.yes||'Yes')} → <b>${esc(n.next)}</b></span>`:''}${n.nudge?`<span>✗ ${esc(n.no||'No')} → <b>${esc(n.nudge)}</b></span>`:''}</span>`:''}
+    </button>`; };
+  const cols = CP_COLS.map(([k,l])=>{ const ns = nodes.filter(n=>n.col===k); return `<div class="cp-col"><h5>${esc(l)} <small>${ns.filter(n=>S[n.id].st==='live').length}/${ns.length} firing</small></h5>${ns.map(card).join('')}</div>`; }).join('');
+  /* detail */
+  let det = '';
+  if(sel && nodes.find(n=>n.id===sel)){
+    const n = nodes.find(x=>x.id===sel), s = S[sel], b = n.b||{}, feeders = nodes.filter(x=>x.next===sel||x.nudge===sel);
+    det = `<div class="cp-det"><div class="cp-dh"><h4>${esc(sel)} · ${esc(b.t||'')}</h4><span><button type="button" class="btn sm" data-open="${esc(sel)}">Open the task</button> <button type="button" class="btn sm ghost" data-cpsel="${esc(sel)}">Close</button></span></div>
+      <p><span class="cp-pill st-${s.st}">${CP_LAB[s.st]}</span> ${s.last?'Last fired '+ago(s.last)+' ('+new Date(s.last).toLocaleString('en-GB',{timeZone:'Europe/London'})+')':''}</p>
+      <div class="cp-dg"><div><h6>Events that count it</h6>${s.evs.length?`<table class="trk-t"><thead><tr><th>Event</th><th>Today</th><th>7 days</th><th>Last 7 days</th><th>Last fired</th></tr></thead><tbody>${s.evs.map((e,i)=>{ const c = s.cs[i]; return `<tr><td><code>${esc(e.e)}</code>${e.k?`<br><small>only where ${esc(e.k)}</small>`:''}</td><td>${c?c.today:0}</td><td>${c?c.week:0}</td><td>${cpBars(c&&c.days)}</td><td>${c&&c.last?ago(c.last):'never'}</td></tr>`; }).join('')}</tbody></table>`:'<p class="bb-empty">The task has no event written in it. Add one in the task\'s tracking so this box can light up.</p>'}
+      ${s.cs.some(c=>c&&Object.keys(c.src).length)?`<h6>Where people came from (all time)</h6><p>${Object.entries(Object.assign({}, ...s.cs.filter(Boolean).map(c=>c.src))).sort((a,c)=>c[1]-a[1]).map(([k,v])=>`<span class="cp-pill">${esc(k)} ${v}</span>`).join(' ')}</p>`:''}</div>
+      <div><h6>Customer.io messages</h6>${s.ms.length?`<table class="trk-t"><thead><tr><th>Message</th><th>Sent 7d</th><th>Opened</th><th>Clicked</th><th>Bounced or failed</th><th>Last</th></tr></thead><tbody>${s.ms.map(mg=>{ const w = k => { let t=0; for(let i=0;i<7;i++) t += ((mg.m||{})[k]||{})[cpDay(i)]||0; return t; }; return `<tr><td>${esc(mg.name||mg.s||mg.k)}<br><small>${esc(mg.o||'')}</small></td><td>${w('sent')}</td><td>${w('opened')}</td><td>${w('clicked')}</td><td>${w('bounced')+w('failed')+w('dropped')}</td><td>${mg.last?ago(mg.last)+' · '+esc(mg.lm||''):''}</td></tr>`; }).join('')}</tbody></table>`:`<p class="bb-empty">No Customer.io message matched. Name the message in Customer.io starting with <code>${esc(sel)}</code> so its sends, opens and clicks show here.</p>`}
+      ${s.seg?`<h6>Segment</h6><p><b>${esc(s.seg.name)}</b>: ${s.seg.n===null?'not found in Customer.io yet':s.seg.n.toLocaleString()+' people'}${b.segment&&b.segment.rule?`<br><code>${esc(b.segment.rule)}</code>`:''}</p>`:''}
+      <h6>Connected to</h6><p>${feeders.length?'Fed by '+feeders.map(x=>`<button type="button" class="lnk" data-cpsel="${x.id}">${x.id}</button>`).join(', ')+'. ':''}${n.next?`If yes (${esc(n.yes||'')}): <button type="button" class="lnk" data-cpsel="${esc(n.next)}">${esc(n.next)}</button>. `:''}${n.nudge?`If no (${esc(n.no||'')}): <button type="button" class="lnk" data-cpsel="${esc(n.nudge)}">${esc(n.nudge)}</button>.`:''}</p></div></div></div>`;
+  }
+  /* alerts */
+  const quiet = nodes.filter(n=>S[n.id].st==='quiet'), never = nodes.filter(n=>S[n.id].st==='never');
+  const bounce = Object.keys(L).filter(k=>k.startsWith('msg_')).map(k=>{ const mg = L[k], w = x => { let t=0; for(let i=0;i<7;i++) t += ((mg.m||{})[x]||{})[cpDay(i)]||0; return t; }; const sent = w('sent')||w('delivered'), bad = w('bounced')+w('failed')+w('dropped'); return {k, name:mg.name||((L.acts||{}).map||{})[mg.a]&&L.acts.map[mg.a].n||mg.s||k, sent, bad}; }).filter(x=>x.sent>=20 && x.bad/x.sent>0.05);
+  const feed = ((L.feed||{}).list||[]).slice().reverse().slice(0,30);
+  const segs = ((L.seg||{}).list||[]), camps = ((L.camps||{}).list||[]);
+  const chip = (k,l,n) => `<button type="button" class="ot-chip${f===k?' on':''}" data-cpf="${k}" aria-pressed="${f===k}">${l} <b>${n}</b></button>`;
+  return `<section class="bb-sec cp"><div class="bb-sh"><h3>Control panel</h3><p>Everything from the ads to the app on one map. A box lights up when its event fires: landing pages, Customer.io emails, SMS and push, app events and segments. The board checks for new data every 20 seconds; the script adds up new hits every 5 minutes. Click a box to see what feeds it, where it sends people and its numbers.</p></div>
+   <div class="cp-setup">${setup.map(([l,ok,t])=>`<div class="${ok?'ok':''}"><i></i><b>${esc(l)}</b><small>${esc(t)}</small></div>`).join('')}</div>
+   <div class="trk-tiles"><div class="trk-tile ok"><b>${cnt('live')}</b><span>firing in the last 24 hours</span></div><div class="trk-tile setup"><b>${cnt('quiet')}</b><span>gone quiet</span></div><div class="trk-tile broken"><b>${cnt('never')}</b><span>built, never fired</span></div><div class="trk-tile none"><b>${cnt('wait')+cnt('none')}</b><span>not wired yet</span></div><div class="trk-tile"><b>${hitsToday.toLocaleString()}</b><span>hits today</span></div><div class="trk-tile"><b>${m.roll?ago(m.roll):'none'}</b><span>last data in</span></div></div>
+   ${quiet.length||never.length||bounce.length?`<div class="cp-alerts"><h4>Needs a look</h4><ul>${quiet.map(n=>`<li class="st-quiet"><button type="button" class="lnk" data-cpsel="${n.id}">${n.id}</button> has gone quiet: last fired ${ago(S[n.id].last)}.</li>`).join('')}${never.map(n=>`<li class="st-never"><button type="button" class="lnk" data-cpsel="${n.id}">${n.id}</button> is marked as built but <code>${esc(S[n.id].evs.map(e=>e.e).join(', ')||'its event')}</code> has never arrived.</li>`).join('')}${bounce.map(x=>`<li class="st-never">${esc(x.name)}: ${Math.round(100*x.bad/x.sent)}% bounced or failed in 7 days.</li>`).join('')}</ul></div>`:''}
+   <div class="ot-chips" role="group" aria-label="Show">${chip('all','All',nodes.length)}${chip('live','Firing',cnt('live'))}${chip('quiet','Gone quiet',cnt('quiet'))}${chip('never','Built, never fired',cnt('never'))}${chip('wait','Not wired yet',cnt('wait'))}${chip('none','No event in the task',cnt('none'))}</div>
+   ${det}
+   <div class="cp-map">${cols}</div>
+   <div class="cp-legend"><span class="st-live"><i></i>Firing: fired in the last 24 hours</span><span class="st-quiet"><i></i>Gone quiet: fired before, nothing in 24 hours</span><span class="st-never"><i></i>Built, never fired</span><span class="st-wait"><i></i>Not wired yet</span><span class="st-none"><i></i>No event in the task</span></div>
+   <div class="cp-low">
+    <div><h4>Live feed</h4>${feed.length?`<ul class="cp-feed">${feed.map(h=>`<li><small>${ago(h.t)}</small> <span class="cp-k k-${esc(h.k)}">${h.k==='web'?'Page':h.k==='app'?'App':'Customer.io'}</span> <code>${esc(h.ev)}</code> ${esc(h.x||'')}${h.s?` <small>from ${esc(h.s)}</small>`:''}</li>`).join('')}</ul>`:'<p class="bb-empty">Nothing yet. Hits show here as they arrive.</p>'}</div>
+    <div><h4>Customer.io segments</h4>${segs.length?`<table class="trk-t"><thead><tr><th>Segment</th><th>People</th><th>Since yesterday</th></tr></thead><tbody>${segs.map(s=>{ const y = (s.h||{})[cpDay(1)]; const dv = s.n!=null && y!=null ? s.n-y : null; return `<tr><td>${esc(s.name)}</td><td>${s.n==null?'?':s.n.toLocaleString()}</td><td>${dv==null?'':(dv>0?'+':'')+dv}</td></tr>`; }).join('')}</tbody></table><small>Pulled ${ago(L.seg.at)}</small>`:'<p class="bb-empty">Not pulled yet. Needs the Customer.io App API key in the script.</p>'}</div>
+    <div><h4>Customer.io campaigns and triggers</h4>${camps.length?`<table class="trk-t"><thead><tr><th>Campaign</th><th>Trigger</th><th>Running</th><th>Sent 7d</th><th>Opened</th><th>Clicked</th></tr></thead><tbody>${camps.map(c=>`<tr><td>${esc(c.name)}</td><td><small>${c.ev?'Event <code>'+esc(c.ev)+'</code>':c.trig&&c.trig.length?'Joins a segment':esc(c.type||'')}</small></td><td>${c.active?'Yes':'No'}</td><td>${(c.m||{}).sent||0}</td><td>${(c.m||{}).opened||0}</td><td>${(c.m||{}).clicked||0}</td></tr>`).join('')}</tbody></table>`:'<p class="bb-empty">Not pulled yet.</p>'}</div>
+   </div>
+   <details class="trk-det"><summary>How this gets connected (for Omar)</summary><ol class="cp-how">
+    <li>Paste Code v6 over the Apps Script code, then Deploy, Manage deployments, pencil, New version, Deploy. The link stays the same.</li>
+    <li>Project Settings, Script properties: add <code>CIO_APP_KEY</code> (Customer.io App API key) and <code>CIO_REGION</code> (<code>us</code> or <code>eu</code>).</li>
+    <li>Pick <code>setupLive</code> in the function menu and press Run. It starts the two timers and prints the webhook link.</li>
+    <li>Customer.io, Data and Integrations, Reporting webhooks: paste the link, tick sent, delivered, opened, clicked, converted, bounced, failed, dropped and unsubscribed for email, SMS and push.</li>
+    <li>Customer.io Data Pipelines: add a Webhook destination with the same link, so app events (registration_completed, bayuti_score_completed and the rest) arrive too.</li>
+    <li>Name every Customer.io message starting with its board id, for example <code>HB-WB4 Starts in 1 hour</code>, so its numbers land on the right box.</li>
+    <li>Publish the updated landing pages: their track() now also sends each event to the board.</li>
+   </ol></details>
+  </section>`;
+}
+
 /* ================= COPY LIBRARY: one row per sentence ================= */
 const CL_GROUPS = ['Ads','Social and press','Landing pages','Emails','Push and SMS','In app','Video scripts'];
 function clRid(bid, path){ return (bid+'.'+path).replace(/[^A-Za-z0-9_-]/g,'_'); }
@@ -5854,6 +6006,8 @@ function onClick(e){
   if(t.dataset.zgo!=null){ if(ST.zb){ ST.zb.src = ST.zb.set[+t.dataset.zgo][0]; zoomBox(); } return; }
   if(t.dataset.zclose){ ST.zb = null; zoomBox(); if(ST.zoomFrom && document.body.contains(ST.zoomFrom)) ST.zoomFrom.focus(); return; }
   if(t.dataset.clside!=null){ ST.clSide = t.dataset.clside || null; render(); if(ST.clSide) setTimeout(()=>{ const x = document.querySelector('.cs .cs-x'); if(x) x.focus(); }, 30); return; }
+  if(t.dataset.cpsel){ ST.cpSel = ST.cpSel===t.dataset.cpsel ? '' : t.dataset.cpsel; render(); if(ST.cpSel){ const d = document.querySelector('.cp-det'); if(d) d.scrollIntoView({block:'nearest'}); } return; }
+  if(t.dataset.cpf){ ST.cpF = t.dataset.cpf; render(); return; }
   if(t.dataset.trkf){ ST.trkF = t.dataset.trkf; render(); return; }
   if(t.dataset.trkscope){ ST.trkScope = t.dataset.trkscope; render(); return; }
   if(t.dataset.trkq){ ST.trkGrp = ST.trkGrp===t.dataset.trkq ? '' : t.dataset.trkq; render(); return; }
@@ -5983,7 +6137,7 @@ window.BuildBoard = {
   show(h){
     const wrap = document.getElementById('buildwrap');
     ST.flow = h==='build-inv' ? 'inv' : 'hb';
-    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; }
+    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; } if(h==='control'){ ST.view = 'live'; ST.mine = 0; }
     if(!wired){ wired = true; wrap.addEventListener('click', onClick); wrap.addEventListener('wheel', e=>{ if(!(e.ctrlKey||e.metaKey) || !e.target.closest('.jr-wrap')) return; e.preventDefault(); setZoom(Math.max(0.3, Math.min(1.5, (ST.zoom||1) * (e.deltaY<0?1.08:0.93)))); }, {passive:false}); wrap.addEventListener('input', onInput); wrap.addEventListener('change', onChange); wrap.addEventListener('submit', onSubmit); document.addEventListener('keydown', onKey); window.addEventListener('resize', ()=>{ if(ST.view==='journey'||ST.view==='mcr') drawLinks(); }); connect(); }
     render();
   },
@@ -6014,7 +6168,7 @@ function inst(def){ return {def, uid: uid++, open:false, kids:null}; }
 function openInst(i){ if(!i.kids) i.kids = (i.def.c||[]).map(x => inst(resolve(x))); i.open = true; }
 const hasKids = def => (def.c||[]).length > 0;
 
-const VIEWS = [['build','Build board','B:'],['map','Goal ladder','root'],['cities','City flows','cities'],['situations','Situations','sits'],['loops','Back and forth','loops'],['triggers','Triggers','T:triggers'],['nudges','Nudges','T:nudges'],['touch','Touchpoints','T:touch'],['homehunt','Can\'t find a home','fh'],['safety','Safety nets','sys'],['added','Points added','added'],['counts','Counts per flow','T:counts'],['tracking','Tracking board','B:']];
+const VIEWS = [['build','Build board','B:'],['map','Goal ladder','root'],['cities','City flows','cities'],['situations','Situations','sits'],['loops','Back and forth','loops'],['triggers','Triggers','T:triggers'],['nudges','Nudges','T:nudges'],['touch','Touchpoints','T:touch'],['homehunt','Can\'t find a home','fh'],['safety','Safety nets','sys'],['added','Points added','added'],['counts','Counts per flow','T:counts'],['tracking','Tracking board','B:'],['control','Control panel','B:']];
 const JUMP = [['Goals',[['g0','Goal 0 · Arrive'],['g1','Goal 1 · Known lead'],['g2','Goal 2 · Engaged'],['g3','Goal 3 · Full score'],['g4','Goal 4 · Sales conversation'],['g5','Goal 5 · Home approved'],['g6','Goal 6 · Application'],['g7','Goal 7 · Keys'],['g8','Goal 8 · Owning'],['g9','Goal 9 · Advocate']]],
  ['Flows',[['f1','Flow 1 Nurture'],['f2','Flow 2 Webinar'],['f3','Flow 3 Home sent'],['f3c','Flow 3 Call'],['f4','Flow 4 Retargeting'],['f5','Flow 5 Score'],['f6','Flow 6 Quiet'],['f7','Flow 7 Staircasing'],['f8','Flow 8 Investing'],['f9','Flow 9 Dividends'],['f10','Flow 10 Reviews'],['f11','Flow 11 Finder'],['f12','Flow 12 Kit'],['fh','Flow 13 Can\'t find a home'],['wp','Web push only'],['app','Application']]],
  ['Pages',[['pg-home','bayuti.com'],['pg-lp','Story landing page'],['pg-guides','GEO guides'],['pg-city','City pages'],['pg-faq','FAQs'],['pg-kit','Readiness Kit'],['pg-finder','Finder'],['pg-web','Webinar page']]],

@@ -352,6 +352,7 @@ function track(event, props){
   (window.dataLayer = window.dataLayer || []).push(data);
   if(window._cio && _cio.track) _cio.track(event, data);
   try{ if(typeof window.clarity === 'function'){ window.clarity('event', event); } }catch(e){}
+  try{ var LIVE = window.CTL_LIVE_URL || 'https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec'; if(navigator.sendBeacon) navigator.sendBeacon(LIVE, JSON.stringify({k:'web', ev:event, p:{page:data.page, city:data.city, persona:data.persona, cta:data.cta, utm_source:data.utm_source, utm_campaign:data.utm_campaign, utm_content:data.utm_content}})); }catch(e){} /* Control panel on the CrowdtoLive® board */
   if(location.hostname === 'localhost') console.log('[track]', data);
 }
 track('page_viewed', {first_utm_source: (CTL_UTM.first||{}).utm_source || 'direct'});
