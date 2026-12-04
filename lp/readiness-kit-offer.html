@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Readiness Kit form and exit offer · preview | CrowdtoLive® by Bayuti</title>
+<meta name="robots" content="noindex">
+<!--
+  FOR OMAR
+  Two drop-in parts for the landing pages (board task HB-W7):
+    PART A  the Readiness Kit form section (component C5). Paste where the page shows the Kit.
+    PART B  the exit offer (component C8). Paste once, just before </body>. It shows once per visit.
+  Both use the Customer.io snippet already on the page (window.cioanalytics). Nothing else is needed.
+  Events sent: readiness_kit_requested {source: "form" or "exit_offer", city_slug, page}
+               exit_offer_shown, exit_offer_accepted
+  On submit the person is identified with id = email, email, first_name, city_slug, marketing_consent.
+  Set data-city on the form to the page's city (manchester by default).
+  Customer.io campaign "Readiness Kit" triggers on readiness_kit_requested and sends KIT-E1.
+-->
+<style>
+body{margin:0;background:#F0F1FA;font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1A1A2E}
+.demo{max-width:880px;margin:30px auto;padding:0 20px}
+
+/* ===== PART A + B styles (scoped to .ctl-kit) ===== */
+.ctl-kit{--navy:#000F96;--green:#2BE08F;--deep:#00A569;--ink:#1A1A2E;--muted:#585C7A;--line:#DADDF0;--pink:#FF5FA2;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+.ctl-kit *{box-sizing:border-box}
+.ctl-kit .k-card{background:var(--navy);background-image:radial-gradient(90% 120% at 100% 100%,#3D5BFF 0%,#000F96 60%);color:#fff;border-radius:22px;padding:28px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}
+@media(max-width:760px){.ctl-kit .k-card{grid-template-columns:1fr}}
+.ctl-kit .k-tag{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ctl-kit h2{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:32px;line-height:1.06;letter-spacing:-.5px;margin:14px 0 10px;color:#fff}
+.ctl-kit h2 em{font-style:normal;color:var(--green)}
+.ctl-kit .k-sub{color:#C9CEFF;margin:0 0 14px}
+.ctl-kit .k-list{list-style:none;margin:0;padding:0;color:#fff;font-size:15px}
+.ctl-kit .k-list li{padding:3px 0 3px 26px;position:relative}
+.ctl-kit .k-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.ctl-kit form{background:#fff;color:var(--ink);border-radius:18px;padding:20px}
+.ctl-kit label.f{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+.ctl-kit input[type=text],.ctl-kit input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin:0 0 12px;background:#fff;color:var(--ink)}
+.ctl-kit input:focus{outline:3px solid var(--pink);outline-offset:1px;border-color:var(--navy)}
+.ctl-kit .k-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:2px 0 14px}
+.ctl-kit .k-consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--deep)}
+.ctl-kit .k-btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 20px;background:var(--green);color:var(--navy);font:900 17px/1 "Arial Black","Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.ctl-kit .k-btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.ctl-kit .k-small{font-size:12px;color:var(--muted);margin:10px 0 0}
+.ctl-kit .k-err{color:#C0182B;font-size:13px;margin:-6px 0 10px;min-height:1em}
+.ctl-kit .k-done{text-align:center;padding:10px 4px}
+.ctl-kit .k-done b{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:22px;color:var(--navy);display:block;margin:6px 0}
+.ctl-kit .k-done a{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:700}
+/* exit offer */
+.ctl-kit.k-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,40,.55)}
+.ctl-kit.k-modal.open{display:flex}
+.ctl-kit .k-box{position:relative;width:100%;max-width:460px;background:var(--navy);background-image:radial-gradient(90% 120% at 100% 100%,#3D5BFF 0%,#000F96 60%);border-radius:22px;padding:26px 22px 22px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ctl-kit .k-box h2{font-size:28px}
+.ctl-kit .k-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.ctl-kit .k-x:focus-visible{outline:3px solid var(--pink)}
+</style>
+</head>
+<body>
+<div class="demo"><p><b>Preview.</b> Part A is below. Part B, the exit offer, opens when you move the mouse off the top of the window (or after 40 seconds on a phone). <button type="button" onclick="window.ctlKitOffer&&ctlKitOffer.open()">Show the exit offer now</button></p></div>
+
+<!-- ===== PART A · Readiness Kit section (C5) ===== -->
+<section class="ctl-kit" id="readiness-kit" aria-labelledby="ctl-kit-h">
+ <div class="k-card">
+  <div>
+   <span class="k-tag">Free · The Readiness Kit</span>
+   <h2 id="ctl-kit-h">Twelve things. <em>Then you're ready.</em></h2>
+   <p class="k-sub">When you find the home, things move fast. Get the checklist we give every buyer, by email.</p>
+   <ul class="k-list"><li>Your home deposit and income, sorted</li><li>Your credit file, checked early</li><li>ID and documents, ready to send</li></ul>
+  </div>
+  <form data-ctl-kit data-source="form" data-city="manchester" novalidate>
+   <label class="f" for="kit-name">First name</label>
+   <input type="text" id="kit-name" name="first_name" autocomplete="given-name" required>
+   <label class="f" for="kit-email">Email</label>
+   <input type="email" id="kit-email" name="email" autocomplete="email" required>
+   <div class="k-err" aria-live="polite"></div>
+   <label class="k-consent"><input type="checkbox" name="consent"> <span>Send me home buying tips and news from CrowdtoLive® by Bayuti. Unsubscribe any time.</span></label>
+   <button class="k-btn" type="submit">Email me the kit &rarr;</button>
+   <p class="k-small">We'll email you the kit straight away. <!-- Omar: link the privacy policy here --></p>
+  </form>
+ </div>
+</section>
+
+<!-- ===== PART B · Exit offer (C8). Paste once, before </body> ===== -->
+<div class="ctl-kit k-modal" id="ctl-kit-modal" role="dialog" aria-modal="true" aria-labelledby="ctl-kit-mh" hidden>
+ <div class="k-box">
+  <button class="k-x" type="button" aria-label="Close" data-kit-close>&times;</button>
+  <span class="k-tag">Before you go</span>
+  <h2 id="ctl-kit-mh">Not ready yet? <em>Get ready.</em></h2>
+  <p class="k-sub">Our free Readiness Kit: twelve things to tick off so you can move fast when you find the home.</p>
+  <form data-ctl-kit data-source="exit_offer" data-city="manchester" novalidate>
+   <label class="f" for="kitx-name">First name</label>
+   <input type="text" id="kitx-name" name="first_name" autocomplete="given-name" required>
+   <label class="f" for="kitx-email">Email</label>
+   <input type="email" id="kitx-email" name="email" autocomplete="email" required>
+   <div class="k-err" aria-live="polite"></div>
+   <label class="k-consent"><input type="checkbox" name="consent"> <span>Send me home buying tips and news from CrowdtoLive® by Bayuti. Unsubscribe any time.</span></label>
+   <button class="k-btn" type="submit">Email me the kit &rarr;</button>
+  </form>
+ </div>
+</div>
+
+<script>
+(function(){
+  var KIT_URL='https://crowdtolive.bayuti.com/readiness-kit';
+  function cio(){ return window.cioanalytics || null; }
+  function track(ev,p){ p=p||{}; try{ var c=cio(); if(c&&c.track) c.track(ev,p); }catch(e){} try{ if(typeof gtag==='function') gtag('event',ev,p); }catch(e){} try{ if(typeof clarity==='function') clarity('event',ev); }catch(e){} }
+  function got(){ try{ return localStorage.getItem('ctl-kit-requested')==='1'; }catch(e){ return false; } }
+  function utm(k){ try{ return new URLSearchParams(location.search).get(k)||''; }catch(e){ return ''; } }
+
+  [].forEach.call(document.querySelectorAll('form[data-ctl-kit]'),function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=f.first_name.value.trim(), email=f.email.value.trim(), err=f.querySelector('.k-err');
+      if(!name){ err.textContent='Please add your first name.'; f.first_name.focus(); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Please check your email address.'; f.email.focus(); return; }
+      err.textContent='';
+      var city=f.dataset.city||'manchester', src=f.dataset.source||'form';
+      try{ var c=cio(); if(c&&c.identify) c.identify(email.toLowerCase(),{email:email.toLowerCase(),first_name:name,city_slug:city,marketing_consent:!!f.consent.checked,last_utm_source:utm('utm_source'),last_utm_content:utm('utm_content')}); }catch(x){}
+      track('readiness_kit_requested',{source:src,city_slug:city,page:location.pathname});
+      if(src==='exit_offer') track('exit_offer_accepted',{city_slug:city});
+      try{ localStorage.setItem('ctl-kit-requested','1'); }catch(x){}
+      f.innerHTML='<div class="k-done" role="status"><span style="font-size:40px">&#128203;</span><b>It\'s on its way.</b>Check your inbox in a minute or two.<br><a href="'+KIT_URL+'">Open the kit now</a></div>';
+    });
+  });
+
+  var modal=document.getElementById('ctl-kit-modal'); if(!modal) return;
+  var last=null;
+  function open(){
+    if(got()) return;
+    try{ if(sessionStorage.getItem('ctl-kit-exit')==='1') return; sessionStorage.setItem('ctl-kit-exit','1'); }catch(e){}
+    last=document.activeElement; modal.hidden=false; modal.classList.add('open');
+    var i=modal.querySelector('input'); if(i) i.focus();
+    track('exit_offer_shown',{city_slug:(modal.querySelector('form')||{}).dataset?modal.querySelector('form').dataset.city:'',page:location.pathname});
+  }
+  function close(){ modal.classList.remove('open'); modal.hidden=true; if(last&&last.focus) last.focus(); }
+  modal.addEventListener('click',function(e){ if(e.target===modal||e.target.hasAttribute('data-kit-close')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) close(); });
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget&&e.clientY<=0) open(); });
+  if(window.matchMedia&&matchMedia('(pointer:coarse)').matches) setTimeout(open,40000);
+  window.ctlKitOffer={open:function(){ try{sessionStorage.removeItem('ctl-kit-exit')}catch(e){} open(); }};
+})();
+</script>
+</body>
+</html>

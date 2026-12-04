@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Readiness Kit: 12 things, then you're ready | CrowdtoLive® by Bayuti</title>
+<meta name="description" content="The CrowdtoLive® Readiness Kit: twelve things to tick off so you can move fast when you find the home.">
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#000F96;--green:#2BE08F;--deep:#00A569;--bg:#F0F1FA;--ink:#1A1A2E;--muted:#585C7A;--line:#DADDF0;--pink:#FF5FA2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:var(--navy)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.brand{font-weight:900;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.3px;font-size:18px;color:#fff;text-decoration:none}
+.brand span{color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:700 15px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.btn.g{background:var(--green);color:var(--navy)}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn:focus-visible,.item input:focus-visible+label{outline:3px solid var(--pink);outline-offset:2px}
+.hero{background:var(--navy);background-image:radial-gradient(90% 120% at 100% 100%,#3D5BFF 0%,var(--navy) 60%);color:#fff;padding:26px 0 56px}
+.tag{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-1px;margin:16px 0 12px}
+h1 em{font-style:normal;color:var(--green)}
+.hero p{color:#C9CEFF;font-size:18px;max-width:620px;margin:0 0 22px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.stripe{height:6px;background:linear-gradient(90deg,var(--green),#3D5BFF)}
+.progress{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:-34px 0 26px;position:relative;box-shadow:0 10px 30px rgba(0,15,150,.08)}
+.progress b{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:22px;color:var(--navy)}
+.bar{height:10px;border-radius:99px;background:#E4E6F3;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--green));transition:width .3s}
+.progress small{display:block;color:var(--muted);margin-top:8px}
+section.grp{margin:0 0 26px}
+.grp h2{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:22px;color:var(--navy);margin:0 0 4px;letter-spacing:-.3px}
+.grp>p{margin:0 0 12px;color:var(--muted)}
+.item{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.item input{position:absolute;opacity:0;width:1px;height:1px}
+.item label{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 18px;cursor:pointer;align-items:start}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid #B9BCD6;display:grid;place-items:center;font-weight:900;color:#fff;font-size:16px;background:#fff}
+.n{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.t{font-weight:700;font-size:17px;display:block;margin:1px 0 3px}
+.d{color:var(--muted);font-size:15px;display:block}
+.item input:checked+label .box{background:var(--deep);border-color:var(--deep)}
+.item input:checked+label .box::after{content:"✓"}
+.item input:checked+label .t{text-decoration:line-through;text-decoration-color:rgba(0,165,105,.6)}
+.item input:checked+label{background:#F3FCF7}
+.cta{background:var(--navy);color:#fff;border-radius:22px;padding:28px 26px;margin:34px 0}
+.cta h2{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:28px;line-height:1.1;margin:0 0 10px}
+.cta h2 em{font-style:normal;color:var(--green)}
+.cta p{color:#C9CEFF;margin:0 0 18px}
+.stores{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stores img{height:44px;display:block}
+.note{font-size:14px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+footer{background:var(--navy);color:#C9CEFF;font-size:12.5px;line-height:1.6;padding:26px 0;margin-top:34px}
+footer a{color:#fff}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12.5px}
+  .top .btn,.hero .acts,.progress,.cta .stores,.no-print{display:none!important}
+  .hero{padding:10px 0 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1{font-size:30px}
+  .item{break-inside:avoid;margin:0 0 6px}
+  .item label{padding:9px 12px}
+  .grp{break-inside:avoid-page}
+  .cta,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="https://crowdtolive.bayuti.com/">CrowdtoLive<span>®</span> by Bayuti</a><button class="btn w" type="button" data-print>Download as PDF</button></div></header>
+
+<div class="hero"><div class="wrap">
+<span class="tag">The Readiness Kit</span>
+<h1>Twelve things. <em>Then you're ready.</em></h1>
+<p>When you find the home, things move fast. Tick these off now and you won't lose it to paperwork. Most people get through them in a couple of weekends.</p>
+<div class="acts"><a class="btn g" href="#start">Start ticking</a><button class="btn o" type="button" data-print>Download as PDF</button></div>
+</div></div>
+<div class="stripe"></div>
+
+<main class="wrap" id="start">
+<div class="progress" aria-live="polite"><b id="done">0 of 12</b> ticked<div class="bar"><i id="fill"></i></div><small>Your ticks stay on this device, so you can come back any time.</small></div>
+
+<section class="grp" aria-labelledby="g1">
+<h2 id="g1">Your money</h2>
+<p>What we look at first: your home deposit and your income.</p>
+<div class="item"><input type="checkbox" id="k1" data-k="1"><label for="k1"><span class="box" aria-hidden="true"></span><span><span class="n">1</span><span class="t">Your home deposit, in one place</span><span class="d">At least 5% of the home's price, in an account in your name. Keep it in one account so it's easy to show.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k2" data-k="2"><label for="k2"><span class="box" aria-hidden="true"></span><span><span class="n">2</span><span class="t">Three months of bank statements</span><span class="d">For the account that holds your home deposit and the one your pay goes into. Download them as PDFs.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k3" data-k="3"><label for="k3"><span class="box" aria-hidden="true"></span><span><span class="n">3</span><span class="t">Where your home deposit comes from</span><span class="d">Statements that show it building up. If family helped, a signed letter saying it's a gift, not a loan.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k4" data-k="4"><label for="k4"><span class="box" aria-hidden="true"></span><span><span class="n">4</span><span class="t">Proof of your income</span><span class="d">Your last three payslips, or two years of accounts if you're self employed. Your rent is never more than 40% of your household income before tax.</span></span></label></div>
+</section>
+
+<section class="grp" aria-labelledby="g2">
+<h2 id="g2">Your credit file</h2>
+<p>There's no credit check for your Bayuti Score. When you apply for a home, there is. Start these early.</p>
+<div class="item"><input type="checkbox" id="k5" data-k="5"><label for="k5"><span class="box" aria-hidden="true"></span><span><span class="n">5</span><span class="t">On the electoral roll</span><span class="d">Register at your current address on the gov.uk register to vote page. It takes five minutes.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k6" data-k="6"><label for="k6"><span class="box" aria-hidden="true"></span><span><span class="n">6</span><span class="t">Your credit file, checked</span><span class="d">Check it for free with a credit reference agency, and ask them to fix any mistakes. Fixes can take a few weeks.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k7" data-k="7"><label for="k7"><span class="box" aria-hidden="true"></span><span><span class="n">7</span><span class="t">Bills on time, no new credit</span><span class="d">Pay every bill on time, every month. Hold off on new cards, loans or car finance in the months before you apply.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k8" data-k="8"><label for="k8"><span class="box" aria-hidden="true"></span><span><span class="n">8</span><span class="t">A list of what you pay each month</span><span class="d">Loans, cards, car finance, buy now pay later, phone contracts. One list, with the monthly amount for each.</span></span></label></div>
+</section>
+
+<section class="grp" aria-labelledby="g3">
+<h2 id="g3">You and who's buying with you</h2>
+<p>The documents that prove who you are, and the plan that says what you can do.</p>
+<div class="item"><input type="checkbox" id="k9" data-k="9"><label for="k9"><span class="box" aria-hidden="true"></span><span><span class="n">9</span><span class="t">Photo ID, in date</span><span class="d">Your passport or driving licence. Check the expiry date now, because renewals take weeks.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k10" data-k="10"><label for="k10"><span class="box" aria-hidden="true"></span><span><span class="n">10</span><span class="t">Proof of address</span><span class="d">A bill or council tax letter from the last three months, with your name and current address.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k11" data-k="11"><label for="k11"><span class="box" aria-hidden="true"></span><span><span class="n">11</span><span class="t">Everyone buying with you, ready too</span><span class="d">Up to four people can buy together, and all their income counts. Each person needs the same documents as you.</span></span></label></div>
+<div class="item"><input type="checkbox" id="k12" data-k="12"><label for="k12"><span class="box" aria-hidden="true"></span><span><span class="n">12</span><span class="t">Your Bayuti Score, done</span><span class="d">Five questions in the app. It shows your budget and how close you are, so you only look at homes that fit.</span></span></label></div>
+</section>
+
+<div class="cta">
+<h2>Ticked them all? <em>You're ready to move.</em></h2>
+<p>Get your Bayuti Score in the app. It turns this list into your budget and your date, and our team calls you when you're ready.</p>
+<div class="stores">
+<a href="https://apps.apple.com/gb/app/id6739215991" data-store="ios"><img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/app-store-badge.png" alt="Download on the App Store"></a>
+<a href="https://play.google.com/store/apps/details?id=com.workable.bayuti" data-store="android"><img src="https://7221343.fs1.hubspotusercontent-na1.net/hubfs/7221343/Logos/googleplay-badge-01-getit.width-1440.png" alt="Get it on Google Play"></a>
+</div>
+</div>
+
+<p class="note">This kit is general information, not personal advice. When you apply for a specific home there are checks on you and on the home, and we may ask for more. Read the full picture in <a href="manchester-guide.html">The Bayuti home buying guide</a>.</p>
+</main>
+
+<footer><div class="wrap">Own together. Owe no one.<br>CrowdtoLive® by Bayuti. Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039). Companies House 10347767. Registered office: 809 Salisbury House, 29 Finsbury Circus, London EC2M 7AQ. Certified Shariah compliant by Islamic Finance Advisory, certificate 2578875-01.</div></footer>
+
+<script>
+(function(){
+  var KEY='ctl-readiness-kit';
+  function track(ev,p){
+    p=p||{};
+    try{ if(window.cioanalytics&&cioanalytics.track) cioanalytics.track(ev,p); }catch(e){}
+    try{ if(typeof window.gtag==='function') gtag('event',ev,p); }catch(e){}
+    try{ if(typeof window.clarity==='function') clarity('event',ev); }catch(e){}
+  }
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
+  var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+  function paint(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('done').textContent=n+' of 12';
+    document.getElementById('fill').style.width=(n/12*100)+'%';
+    return n;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.dataset.k];
+    b.addEventListener('change',function(){
+      state[b.dataset.k]=b.checked?1:0;
+      try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+      var n=paint();
+      if(b.checked) track('kit_item_ticked',{item:+b.dataset.k,ticked:n});
+      if(n===12) track('kit_completed',{});
+    });
+  });
+  paint();
+  track('kit_viewed',{page:'readiness-kit'});
+  [].forEach.call(document.querySelectorAll('[data-print]'),function(btn){
+    btn.addEventListener('click',function(){ track('kit_downloaded',{}); window.print(); });
+  });
+  [].forEach.call(document.querySelectorAll('[data-store]'),function(a){
+    a.addEventListener('click',function(){ track('app_store_clicked',{store:a.dataset.store,page:'readiness-kit'}); });
+  });
+})();
+</script>
+</body>
+</html>
