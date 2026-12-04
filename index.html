@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CrowdtoLive Funnel Tree</title>
+<title>CrowdtoLive® Funnel Tree</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -989,7 +989,7 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 })();
 </script></head>
 <body>
-<div id="boot" style="padding:28px 20px;font:600 16px/1.5 system-ui,sans-serif;color:#1A1A2E">Loading the CrowdtoLive board…</div>
+<div id="boot" style="padding:28px 20px;font:600 16px/1.5 system-ui,sans-serif;color:#1A1A2E">Loading the CrowdtoLive® board…</div>
 <div id="bootErr" hidden style="margin:16px;padding:16px 18px;border:2px solid #C8371E;border-radius:12px;background:#FFF4F2;font:15px/1.5 system-ui,sans-serif;color:#1A1A2E"><b>The board hit a problem on this device.</b><br>Please send Fofee a screenshot of this box.<pre id="bootErrTxt" style="white-space:pre-wrap;font-size:12px;margin:8px 0 0"></pre></div>
 <script>(function(){var shown=0;function show(m){var b=document.getElementById('bootErr'),t=document.getElementById('bootErrTxt');if(!b)return;b.hidden=false;if(shown<4){t.textContent+=m+'\n';shown++;}t.textContent=t.textContent;}
 window.addEventListener('error',function(e){if(e.target&&e.target!==window){if(e.target.tagName==='SCRIPT')show('Could not load: '+e.target.src);return;}show((e.message||'Error')+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''));},true);
@@ -997,7 +997,7 @@ window.addEventListener('unhandledrejection',function(e){show('Promise: '+(e.rea
 window.__bootUA=navigator.userAgent;})();</script>
 <header>
   <div class="top">
-    <h1>CrowdtoLive Funnel Tree</h1>
+    <h1>CrowdtoLive® Funnel Tree</h1>
     <p class="lede">Build board: what we build, who builds it, what we expect. Goal ladder and the other tabs: the strategy map.</p>
   </div>
   <div class="views" id="views" role="toolbar" aria-label="Choose a view"></div>
@@ -4543,7 +4543,7 @@ function viewMix(){
    <ul class="bb-rules"><li>At most one email a day per person, across every flow.</li><li>Every email has exactly one push.</li><li>SMS only for calls, KYC help and webinars; at most 3 SMS per person per flow.</li><li>A person is in one email flow at a time (webinar reminders excepted).</li><li>When we test the medium (for example SMS instead of email for one step), we change nothing else in that step.</li></ul></section>`;
 }
 function dailyReport(){
-  const since = Date.now() - 864e5; const lines = ['CrowdtoLive build board · daily report · ' + new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}), ''];
+  const since = Date.now() - 864e5; const lines = ['CrowdtoLive® build board · daily report · ' + new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}), ''];
   FLOWS.forEach(F=>{ const bl = blocksOf(F,true); lines.push(F.name.toUpperCase());
     const done = []; bl.forEach(b=>checksOf(b).forEach(c=>{ const x = ST.checks[b.id]&&ST.checks[b.id][c]; if(x&&x.v&&new Date(x.at).getTime()>since) done.push(`  ✓ ${b.id} ${b.t}: ${c} (${who(x.by)})`); }));
     lines.push('Done since yesterday:'); lines.push(...(done.length?done:['  Nothing ticked']));
@@ -4670,7 +4670,7 @@ function render(){
   const curV = ST.view==='open' && ST.mine ? 'mine' : ST.view;
   const ac = alertCount(F) + changesAsked().length;
   const body = ST.view==='live'?viewLive(F):ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
-  const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
+  const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive® open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
   wrap.innerHTML = soloTop + `<div class="bb-bar">
     <div class="bb-seg" role="tablist" aria-label="Flow">${FLOWS.map(f=>`<button type="button" role="tab" aria-selected="${f.id===ST.flow}" data-flow="${f.id}">${esc(f.name)}</button>`).join('')}</div>
     <div class="bb-seg bb-main5" role="tablist" aria-label="View" ${ST.solo?'hidden':''}>${mainV.map(([v,l])=>`<button type="button" role="tab" aria-selected="${v===curV}" data-view="${v}">${l}</button>`).join('')}<label class="sr" for="bb-more">More views</label><select id="bb-more" class="bb-more${moreV.some(([v])=>v===curV)?' on':''}"><option value="">More ▾</option>${moreV.map(([v,l])=>`<option value="${v}"${v===curV?' selected':''}>${esc(l)}</option>`).join('')}</select></div>
@@ -4737,7 +4737,7 @@ function adPreview(b){
   if(b.platform==='tiktok' && a.videos) h = a.videos.map(v=>`<p class="ad-vn">${esc(v.name)}</p><div class="ad-tt"><div class="ad-ttv"><b>${esc(v.bigline)}</b><span>${esc(v.smallline)}</span><div class="ad-ttc"><b>${esc(a.handle)}</b><p>${esc(v.caption)}</p><em>Learn more</em></div><ul><li>♥</li><li>💬</li><li>↗</li></ul></div></div><p class="ad-vis">${esc(v.length)} · <code>utm_content=${esc(v.link.split('utm_content=')[1])}</code></p><div class="bb-matrix"><table><thead><tr><th>Time</th><th>Voice</th><th>On screen</th></tr></thead><tbody>${v.script.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')}</tbody></table></div>`).join('');
   if(b.platform==='linkedin12') h = `<div class="li-grid">${a.posts.map(p=>`<div class="li-post"><div class="li-h"><i>${p.who==='Anouar'?'AA':'B'}</i><div><b>${p.who==='Anouar'?'Anouar Adham':'Bayuti'}</b><span>Post ${p.n} of 12 · ${esc(p.theme)}</span></div></div><p class="li-hook">${esc(p.hook)}</p><p class="ad-pt">${nl(p.body)}</p><p class="li-u">💬 First comment: <code>utm_content=${esc(p.link.split('utm_content=')[1])}</code></p></div>`).join('')}</div>`;
   if(b.platform==='trade') h = `<div class="li-grid">${a.pieces.map(p=>`<div class="tp-card"><p class="ad-prk">${esc(p.outlet)} · ${esc(p.format)}</p><h4>${esc(p.headline)}</h4><p>${esc(p.angle)}</p><p class="li-u"><code>utm_content=${esc(p.link.split('utm_content=')[1])}</code></p></div>`).join('')}</div>`;
-  if(b.platform==='reddit') h = `<ul class="rd-rules">${a.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${a.answers.map(r=>`<div class="rd"><p class="rd-s">${esc(r.sub)}</p><p class="rd-q">${esc(r.q)}</p><div class="rd-a"><span>CrowdtoLive account · I work at CrowdtoLive by Bayuti</span><p>${esc(r.a)}</p></div><p class="li-u">${r.linkOk?`<code>utm_content=${esc(r.link.split('utm_content=')[1])}</code>`:'No link: self promotion not allowed here'}</p></div>`).join('')}`;
+  if(b.platform==='reddit') h = `<ul class="rd-rules">${a.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${a.answers.map(r=>`<div class="rd"><p class="rd-s">${esc(r.sub)}</p><p class="rd-q">${esc(r.q)}</p><div class="rd-a"><span>CrowdtoLive® account · I work at CrowdtoLive® by Bayuti</span><p>${esc(r.a)}</p></div><p class="li-u">${r.linkOk?`<code>utm_content=${esc(r.link.split('utm_content=')[1])}</code>`:'No link: self promotion not allowed here'}</p></div>`).join('')}`;
   if(b.platform==='event') h = `<div class="ad-ev"><p>CrowdtoLive® by Bayuti · Manchester</p><h4>${esc(a.headline)}</h4><ul>${a.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="ad-qr">QR</div></div><p class="ad-vis">${esc(a.qr)}</p>`;
   return `<h5>The creative</h5>${h}<button type="button" class="btn" data-copyad="${b.id}">Copy the ad copy</button>`;
 }
@@ -4930,7 +4930,7 @@ function wayItems(b){
   else if(b.platform==='google') items.push(['Search ad', `<div class="az-fields wide">${(a.headlines||[]).map((h,i)=>ef(bid,`ad~headlines~${i}`,`Headline ${i+1} (${(h||'').length} of 30)`,'line')).join('')}${(a.descriptions||[]).map((h,i)=>ef(bid,`ad~descriptions~${i}`,`Description ${i+1} (${(h||'').length} of 90)`,'area')).join('')}</div>`]);
   else if(b.platform==='linkedin12') (a.posts||[]).forEach((p,i)=>items.push(['Post '+p.n+' · '+p.who, `<div class="az-fields wide">${liPhotos(p, i)}${ef(bid,`ad~posts~${i}~photo`,'Photos: paste a Google Drive or image link (one per line)','area')}${ef(bid,`ad~posts~${i}~hook`,'First line','line')}${ef(bid,`ad~posts~${i}~body`,'The post','area')}<p class="az-utm">${gl('UTM')}: <code>${esc(p.link.split('utm_content=')[1])}</code> <button type="button" class="lnk" data-copytxt="${esc(p.link)}">Copy link</button></p></div>`]));
   else if(b.platform==='trade') (a.pieces||[]).forEach((p,i)=>items.push([p.outlet, `<div class="az-fields wide">${ef(bid,`ad~pieces~${i}~headline`,'Headline','line')}${ef(bid,`ad~pieces~${i}~angle`,'The angle','area')}<p class="az-utm">${gl('UTM')}: <code>${esc(p.link.split('utm_content=')[1])}</code> <button type="button" class="lnk" data-copytxt="${esc(p.link)}">Copy link</button></p></div>`]));
-  else if(b.platform==='reddit') (a.answers||[]).forEach((r,i)=>items.push([r.sub, `<div class="az-fields wide"><p class="az-q">“${esc(r.q)}”</p>${ef(bid,`ad~answers~${i}~a`,'Our answer, from the CrowdtoLive account (always says "I work at CrowdtoLive by Bayuti")','area')}<p class="az-utm">${r.linkOk?`${gl('UTM')}: <code>${esc(r.link.split('utm_content=')[1])}</code> <button type="button" class="lnk" data-copytxt="${esc(r.link)}">Copy link</button>`:'No link here: this subreddit bans self promotion.'}</p></div>`]));
+  else if(b.platform==='reddit') (a.answers||[]).forEach((r,i)=>items.push([r.sub, `<div class="az-fields wide"><p class="az-q">“${esc(r.q)}”</p>${ef(bid,`ad~answers~${i}~a`,'Our answer, from the CrowdtoLive® account (always says "I work at CrowdtoLive® by Bayuti")','area')}<p class="az-utm">${r.linkOk?`${gl('UTM')}: <code>${esc(r.link.split('utm_content=')[1])}</code> <button type="button" class="lnk" data-copytxt="${esc(r.link)}">Copy link</button>`:'No link here: this subreddit bans self promotion.'}</p></div>`]));
   else if(b.platform==='pr') items.push(['Press release', `<div class="az-fields wide">${ef(bid,'ad~headline','Headline','line')}${ef(bid,'ad~quote','Anouar\'s quote','area')}</div>`]);
   else if(b.platform==='event') items.push(['Flyer', `<div class="az-fields wide">${ef(bid,'ad~headline','Headline','line')}</div>`]);
   else if(b.msg) items.push(['The email', `<div class="az-fields wide">${ef('EMAIL-'+b.msg,'subject','Subject line','line')}${ef('EMAIL-'+b.msg,'preview','Preview text','line')}${ef('EMAIL-'+b.msg,'h','Big headline (*stars* make words green)','line')}<button type="button" class="btn ghost" data-full="${b.msg}">Open the full email</button></div>`]);
@@ -5336,7 +5336,7 @@ function digestText(){
   const fmt = d => d ? new Date(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}) : 'no date';
   const late = rows.filter(r=>r.st==='overdue'), wk = rows.filter(r=>r.st!=='overdue' && dn(r.due)<=7), clash = rows.filter(r=>r.d.late.length);
   const byOwner = {}; wk.forEach(r=>{ (byOwner[r.b.owner]=byOwner[r.b.owner]||[]).push(r); });
-  let out = 'CrowdtoLive open tasks · '+new Date(today).toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'\n'+rows.length+' open · '+late.length+' overdue · '+wk.length+' due in 7 days · '+clash.length+' dates clash\n';
+  let out = 'CrowdtoLive® open tasks · '+new Date(today).toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'\n'+rows.length+' open · '+late.length+' overdue · '+wk.length+' due in 7 days · '+clash.length+' dates clash\n';
   if(late.length) out += '\nOVERDUE\n'+late.map(r=>'• '+r.b.id+' '+r.b.t+' ('+r.b.owner+', was due '+fmt(r.due)+')').join('\n')+'\n';
   out += '\nDUE IN THE NEXT 7 DAYS\n'+Object.keys(byOwner).sort().map(o=>o+'\n'+byOwner[o].sort((a,c)=>a.due<c.due?-1:1).map(r=>'  • '+fmt(r.due)+': '+r.b.id+' '+r.b.t+(r.d.open.length?' (waits on '+r.d.open.map(x=>x.id).join(', ')+')':'')).join('\n')).join('\n')+'\n';
   if(clash.length) out += '\nDATES THAT CLASH (move one of them)\n'+clash.map(r=>'• '+r.b.id+' due '+fmt(r.due)+', but '+r.d.late.map(x=>x.id+' is due '+fmt(dueOf(x))).join(', ')).join('\n')+'\n';
@@ -5391,7 +5391,7 @@ function viewOpen(F){
   const byWeek = wk.map((_,i)=>rows.filter(r=>wi(r.due)===i || (i===0 && wi(r.due)<0)));
   const cal = `<div class="ot-cal">${wk.map((s,i)=>`<div class="ot-wk${i===0?' now':''}"><p>${i===0?'This week':'w/c '+s.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}<b>${byWeek[i].length}</b></p>${byWeek[i].slice(0,40).map(r=>`<button type="button" class="ot-pill st-${r.st}${r.d.late.length?' risk':''}" data-open="${r.b.id}" title="${esc(r.b.t)} · ${esc(r.b.owner)} · due ${esc(r.due||'')}">${r.d.late.length?'⚠ ':r.d.open.length?'⛓ ':''}${r.b.id}</button>`).join('')}</div>`).join('')}</div>`;
   return `<section class="bb-sec"><div class="bb-sh"><h3>${ST.mine && ST.owner ? "My tasks · "+esc(ST.owner) : "Open tasks"}</h3><p>Everything not finished, in the order it has to happen: each task has a step number, and a task can only start when the tasks it waits on are done. Stage 1 can start now; stage 2 starts when its stage 1 tasks are done, and so on. ⛓ waits on something unfinished. ⚠ waits on something due after it, so the date can't hold.</p></div>
-   <div class="ot-share"><button type="button" class="btn" data-copytxt="${BOARD_URL}">Copy the board link</button><a class="bb-teams" href="https://teams.microsoft.com/share?href=${encodeURIComponent(BOARD_URL)}&msgText=${encodeURIComponent('CrowdtoLive open tasks: due dates, what waits on what, and testing. Open the link in Chrome or Edge, then click Open tasks at the top.\n'+cnt.risk+' dates clash, '+cnt.overdue+' overdue.')}&preview=true" target="_blank" rel="noopener">Share in Teams</a><button type="button" class="btn" data-digest="1">Copy a summary for Teams</button>${ST.solo?'':`<button type="button" class="btn" data-solo="1">Open tasks full screen</button>`}</div>
+   <div class="ot-share"><button type="button" class="btn" data-copytxt="${BOARD_URL}">Copy the board link</button><a class="bb-teams" href="https://teams.microsoft.com/share?href=${encodeURIComponent(BOARD_URL)}&msgText=${encodeURIComponent('CrowdtoLive® open tasks: due dates, what waits on what, and testing. Open the link in Chrome or Edge, then click Open tasks at the top.\n'+cnt.risk+' dates clash, '+cnt.overdue+' overdue.')}&preview=true" target="_blank" rel="noopener">Share in Teams</a><button type="button" class="btn" data-digest="1">Copy a summary for Teams</button>${ST.solo?'':`<button type="button" class="btn" data-solo="1">Open tasks full screen</button>`}</div>
    <div class="ot-scope" role="group" aria-label="Which tasks"><button type="button" class="ot-chip${(ST.openScope||'journey')==='journey'?' on':''}" data-oscope="journey">Journey map · ${CITYN} only <b>${blocksOf(F,true).filter(b=>journeyIds().has(b.id)&&!isComplete(b)).length}</b></button><button type="button" class="ot-chip${ST.openScope==='all'?' on':''}" data-oscope="all">Everything in the flow <b>${blocksOf(F,true).filter(b=>!isComplete(b)).length}</b></button></div>
    <div class="ot-chips">${chip('all','All open')}${chip('overdue','Overdue')}${chip('week','Due in 7 days')}${chip('blocked','Waiting on something')}${chip('risk','Dates clash')}${chip('test','Testing pending (Ridhima)')}</div>
    ${(()=>{ const names = [...new Set(blocksOf(F,true).filter(inScope).map(b=>{ const n = nextStep(b); return n && n.who; }).filter(Boolean))].sort();
@@ -5970,7 +5970,7 @@ function personReminder(name){
   const mine = blocksOf(F,true).filter(b=>typeof inScope!=='function'||inScope(b)).filter(b=>{ const n = nextStep(b); return n && n.who===name && !tickBlocked(b,n.c); }).map(b=>({b, d:dueOf(b), n:nextStep(b)})).sort((a,c)=>(a.d||'9')<(c.d||'9')?-1:1);
   const late = mine.filter(x=>x.d && x.d<today), soon = mine.filter(x=>x.d && x.d>=today && (new Date(x.d)-new Date(today))/864e5<=7);
   const pick = late.concat(soon).slice(0,8);
-  return {count: mine.length, late: late.length, soon: soon.length, msg: `Hi ${name}, your CrowdtoLive tasks: ${late.length} overdue, ${soon.length} due in the next 7 days.\n`+pick.map(x=>`• ${x.b.id} ${x.b.t}: ${tickLabel(x.b,x.n.c)}${x.d?' (due '+fmtDate(x.d)+')':''}`).join('\n')+(mine.length>pick.length?`\n…and ${mine.length-pick.length} more.`:'')+`\nYour list: ${location.origin+location.pathname}#build (pick your name in Everyone, then Open tasks)`};
+  return {count: mine.length, late: late.length, soon: soon.length, msg: `Hi ${name}, your CrowdtoLive® tasks: ${late.length} overdue, ${soon.length} due in the next 7 days.\n`+pick.map(x=>`• ${x.b.id} ${x.b.t}: ${tickLabel(x.b,x.n.c)}${x.d?' (due '+fmtDate(x.d)+')':''}`).join('\n')+(mine.length>pick.length?`\n…and ${mine.length-pick.length} more.`:'')+`\nYour list: ${location.origin+location.pathname}#build (pick your name in Everyone, then Open tasks)`};
 }
 async function saveEmails(map){ ST.people = ST.people||{}; ST.people.emails = map; render(); if(ST.db){ await ST.db.doc('people/emails').set(map).catch(()=>alertBox('Could not save the emails. Try again.')); } }
 /* ---------- Anouar approved: hand it to SJ ---------- */
