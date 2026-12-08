@@ -4240,14 +4240,15 @@ const LOOP_SPEC = [
   m2:['Monthly progress','Your home deposit this month','See how close you are'], exit:'home deposit target reached', goal:'Ready, then Goal 4'}
 ];
 const LOOPB = [], LOOP_J = [];
+const LOOP_DUE = {1:'2026-12-11',4:'2026-12-11',7:'2026-12-14',5:'2026-12-15',2:'2026-12-17',3:'2026-12-17',6:'2026-12-17',8:'2026-12-21'};
 LOOP_SPEC.forEach(L=>{
   const p = 'LP'+L.n+'-', auto = 'LOOP '+L.n+' · '+L.name;
   const tp = JSON.stringify(Object.assign({email:'test+loop'+L.n+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester'}, L.test));
-  const T = LB(p+'T','event','Trigger · '+L.trig, {q:null, when:'Starts the moment the event fires', also:'Omar (event)', what:'Automation “'+auto+'”. Trigger: '+L.trig+'. Filter: '+L.filter+'.', track:[L.trig, 'Customer.io trigger', L.trig==='purchase_fell_through'?'Sales in HubSpot, synced by Omar':'Already sent', 'Customer.io Activity shows the event on a test person'], testPerson:tp, loop:L.n});
-  const M1 = LB(p+'M1','email',L.m1[0], {when:'The same day the trigger fires', what:'Subject: '+L.m1[1]+' · Push: '+L.m1[2], nudge:0, reg:L.reg, loop:L.n});
-  const W = LB(p+'W','process','Wait '+L.wait+', then check', {when:L.wait+' after '+p+'M1', what:'Time delay '+L.wait+', then a True or False branch: has '+L.exit+' happened?', loop:L.n});
-  const M2 = LB(p+'M2', L.m2[2]==='(SMS)'?'sms':'email', L.m2[0], {when:'After the wait, if they haven’t moved', what:(L.m2[2]==='(SMS)'?L.m2[1]:'Subject: '+L.m2[1]+' · Push: '+L.m2[2]), nudge:1, reg:L.reg, loop:L.n});
-  const X = LB(p+'X','event','Exit · '+L.exit, {when:'Any time they do it', what:'Exit condition: '+L.exit+'. Then: '+L.goal+'.', track:[L.exit, 'Customer.io exit condition and conversion goal', 'Fofee', 'The test person leaves the loop as soon as it happens'], loop:L.n});
+  const T = LB(p+'T','event','Trigger · '+L.trig, {due:LOOP_DUE[L.n], q:null, when:'Starts the moment the event fires', also:'Omar (event)', what:'Automation “'+auto+'”. Trigger: '+L.trig+'. Filter: '+L.filter+'.', track:[L.trig, 'Customer.io trigger', L.trig==='purchase_fell_through'?'Sales in HubSpot, synced by Omar':'Already sent', 'Customer.io Activity shows the event on a test person'], testPerson:tp, loop:L.n});
+  const M1 = LB(p+'M1','email',L.m1[0], {due:LOOP_DUE[L.n], when:'The same day the trigger fires', what:'Subject: '+L.m1[1]+' · Push: '+L.m1[2], nudge:0, reg:L.reg, loop:L.n});
+  const W = LB(p+'W','process','Wait '+L.wait+', then check', {due:LOOP_DUE[L.n], when:L.wait+' after '+p+'M1', what:'Time delay '+L.wait+', then a True or False branch: has '+L.exit+' happened?', loop:L.n});
+  const M2 = LB(p+'M2', L.m2[2]==='(SMS)'?'sms':'email', L.m2[0], {due:LOOP_DUE[L.n], when:'After the wait, if they haven’t moved', what:(L.m2[2]==='(SMS)'?L.m2[1]:'Subject: '+L.m2[1]+' · Push: '+L.m2[2]), nudge:1, reg:L.reg, loop:L.n});
+  const X = LB(p+'X','event','Exit · '+L.exit, {due:LOOP_DUE[L.n], when:'Any time they do it', what:'Exit condition: '+L.exit+'. Then: '+L.goal+'.', track:[L.exit, 'Customer.io exit condition and conversion goal', 'Fofee', 'The test person leaves the loop as soon as it happens'], loop:L.n});
   [T,M1,W,M2,X].forEach(b=>LOOPB.push(b));
   CIO_EXPLAIN[p+'T'] = {why:'Each loop is its own Automation, so people who drop get the right next step and nobody gets two flows at once.',
     steps:['Fofee: Customer.io, Automations, Create automation, name it “'+auto+'”.',
@@ -4273,12 +4274,13 @@ const SITB = [], SIT_J = {};
     const Q = (S.c||[]).find(x=>x.k==='q') || null, Yb = Q && Q.c[0], Nb = Q && Q.c[1];
     const swaps = Object.entries(S.d||{}).map(([a,b])=>a+': '+(Array.isArray(b)?b.join(' · '):b)).join(' | ');
     const tp = JSON.stringify({email:'test+'+v+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester', situation:v, quick_score:60});
-    const A = LB(p+'S','data','Spot them · situation = '+v, {what:'Customer.io attribute situation = "'+v+'", set from the Bayuti Score answers or the one click “What best describes you?” in Day 1.', track:['situation_set', 'Score page, Day 1 email click, app', 'Omar', 'The attribute shows on the test person'], testPerson:tp, sit:sid});
-    const C = LB(p+'C','email','What changes: '+S.t, {what:swaps, when:'Every email and push in the city journey', sit:sid});
-    const D = LB(p+'Q','process', Q?Q.t:'Do they carry on as normal?', {what:'True or False branch on the situation path.', sit:sid});
-    const Y1 = LB(p+'Y','email','Yes: '+((Yb&&Yb.s)||'carry on'), {what:'Then: '+(tgt(Yb&&Yb.c)||'carry on in the city journey'), sit:sid});
-    const N1 = LB(p+'N','email','No: '+((Nb&&Nb.s)||'nudge'), {what:'Then: '+(tgt(Nb&&Nb.c)||'a nudge, then back into the city journey'), nudge:1, sit:sid});
-    const J = LB(p+'J','process','Back into the city journey', {what:'They carry on through the City flows journey with these swaps, up to keys and the app.', sit:sid});
+    const SD = k < 6 ? '2026-12-16' : '2026-12-18';
+    const A = LB(p+'S','data','Spot them · situation = '+v, {due:SD, what:'Customer.io attribute situation = "'+v+'", set from the Bayuti Score answers or the one click “What best describes you?” in Day 1.', track:['situation_set', 'Score page, Day 1 email click, app', 'Omar', 'The attribute shows on the test person'], testPerson:tp, sit:sid});
+    const C = LB(p+'C','email','What changes: '+S.t, {due:SD, what:swaps, when:'Every email and push in the city journey', sit:sid});
+    const D = LB(p+'Q','process', Q?Q.t:'Do they carry on as normal?', {due:SD, what:'True or False branch on the situation path.', sit:sid});
+    const Y1 = LB(p+'Y','email','Yes: '+((Yb&&Yb.s)||'carry on'), {due:SD, what:'Then: '+(tgt(Yb&&Yb.c)||'carry on in the city journey'), sit:sid});
+    const N1 = LB(p+'N','email','No: '+((Nb&&Nb.s)||'nudge'), {due:SD, what:'Then: '+(tgt(Nb&&Nb.c)||'a nudge, then back into the city journey'), nudge:1, sit:sid});
+    const J = LB(p+'J','process','Back into the city journey', {due:SD, what:'They carry on through the City flows journey with these swaps, up to keys and the app.', sit:sid});
     [A,C,D,Y1,N1,J].forEach(b=>SITB.push(b));
     CIO_EXPLAIN[p+'S'] = {why:'One attribute decides which words every email uses, so we build one journey and it fits all twelve situations.',
       steps:['Omar: the score page and the Day 1 “What best describes you?” click set situation = "'+v+'" on the person in Customer.io.',
@@ -5786,7 +5788,8 @@ const DEV_GROUPS = [
  ['track','Tracking and the Control panel','So we can see every visit, form and email, from ads to the app.'],
  ['mcr','Manchester pages not live yet','The HTML is ready on the board. Paste into a blank WordPress page, set the slug, check the form fires.'],
  ['app','The app','Links and events the app team connects.'],
- ['city','The other cities, London first','Copies of the Manchester pages with each city\u2019s numbers. The devs paste and connect; the copy comes from the City copy tab.']];
+ ['cio','Loops and situations: the data they need','Runs alongside the pages. Each loop and situation in Customer.io waits for one of these events or attributes.'],
+ ['city','The other cities, Bradford first','Copies of the Manchester pages with each city\u2019s numbers. The devs paste and connect; the copy comes from the City copy tab.']];
 // [id, group, task, done means, owner, deadline ISO, page file or link]
 const DEV_TASKS = [
  ['DEV-01','web','Fix the Almost there page','/manchester/almost-there: time says 18:00 (not 19:00), no WhatsApp promise, the correct risk warning, countdown runs to 9 Dec 18:00, CrowdtoLive® with the ®.','Omar','2026-12-08T16:00','lp/manchester-almost-there.html'],
@@ -5796,24 +5799,28 @@ const DEV_TASKS = [
  ['DEV-05','web','Put the calendar file online','Upload webinar.ics to the site and send back the public link, so "Add to my calendar" in HB-WB3 works.','Omar','2026-12-08T17:00',''],
  ['DEV-06','web','Test the webinar flow end to end','Sign up with a test email: the thank you email HB-WB3 arrives within 5 minutes with the Zoom link.','Omar','2026-12-09T12:00',''],
  ['DEV-07','track','Customer.io tracking on crowdtolive.bayuti.com','Customer.io snippet plus ctl-cio-tracking.js in the site header. A visit shows as a page view in Customer.io with its source (organic, paid, press).','Omar','2026-12-10T17:00',''],
- ['DEV-08','track','Customer.io tracking on bayuti.com','Same snippet and script on bayuti.com, so a visitor is the same person across both sites.','IT','2026-12-11T17:00',''],
- ['DEV-09','track','crowdtolive.com points to crowdtolive.bayuti.com','A 301 redirect that keeps the UTMs on the link.','IT','2026-12-11T17:00',''],
+ ['DEV-08','track','Customer.io tracking on bayuti.com','Same snippet and script on bayuti.com, so a visitor is the same person across both sites.','IT','2026-12-14T17:00',''],
+ ['DEV-09','track','crowdtolive.com points to crowdtolive.bayuti.com','A 301 redirect that keeps the UTMs on the link.','IT','2026-12-14T17:00',''],
  ['DEV-10','track','Board store update (Code v6)','Paste Code v6 into the Apps Script, deploy a new version, run setupLive once, add CIO_APP_KEY. The Control panel tab starts showing numbers.','Omar','2026-12-10T12:00',''],
  ['DEV-11','track','Customer.io reporting webhook','In Customer.io, a reporting webhook to the store URL with the token. Sends, opens and clicks show on the Control panel.','Omar','2026-12-10T17:00',''],
  ['DEV-12','track','CrowdtoLive® on the live site','Every mention on crowdtolive.bayuti.com reads CrowdtoLive® (logo, titles, footer).','Omar','2026-12-10T17:00',''],
- ['DEV-13','mcr','Ready now page','Live at /manchester/ready. Form sends its event to Customer.io.','Omar','2026-12-10T17:00','lp/manchester-ready.html'],
- ['DEV-14','mcr','Needs a plan page','Live at /manchester/plan (the Bayuti home buying guide offer).','Omar','2026-12-10T17:00','lp/manchester-plan.html'],
- ['DEV-15','mcr','Wants the numbers page','Live at /manchester with the calculator embedded.','Omar','2026-12-10T17:00','lp/manchester-calculator-page.html'],
- ['DEV-16','mcr','The calculator','Live at /manchester/calculator. Results form sends calculator_results_requested.','Omar','2026-12-10T17:00','lp/calculator.html'],
- ['DEV-17','mcr','The Bayuti home buying guide','Live at /manchester/guide. Form sends guide_requested.','Omar','2026-12-10T17:00','lp/manchester-guide.html'],
- ['DEV-18','mcr','The Readiness Kit and its form','Live at /readiness-kit, plus the request form with the exit offer. Form sends readiness_kit_requested.','Omar','2026-12-11T17:00','lp/readiness-kit-offer.html'],
- ['DEV-19','app','Deep link for Download the app','One OneLink (AppsFlyer) that opens the store on the right phone and keeps the UTMs. Send the link so APP-E1 buttons can use it.','App team','2026-12-11T17:00',''],
- ['DEV-20','app','App events into Customer.io','signed_up, bayuti_score_completed and property_submitted arrive in Customer.io for the same person.','App team','2026-12-14T17:00',''],
- ['DEV-21','app','Download prompts','The app download prompt on the score page, email and push (APP-D1).','Omar','2026-12-14T17:00',''],
- ['DEV-22','city','London pages','The full Manchester set at /london: /london (numbers page), /ready, /almost-there, /plan, /calculator, /guide, /webinar. Config city = london, London numbers, every form sends city_slug = london.','Omar','2026-12-14T17:00',''],
- ['DEV-23','city','Bradford pages','/bradford set, once the Bradford copy is approved.','Omar','2026-12-14T17:00',''],
- ['DEV-24','city','Birmingham and Leicester pages','The same set for both.','Omar','2026-12-15T12:00',''],
- ['DEV-25','city','Every other city','Tower Hamlets, Newham, Luton, Nottingham, Blackburn, Liverpool, Coventry: the same set, copied from Manchester.','Omar','2026-12-15T17:00','']];
+ ['DEV-13','mcr','Ready now page','Live at /manchester/ready. Form sends its event to Customer.io.','Omar','2026-12-11T17:00','lp/manchester-ready.html'],
+ ['DEV-14','mcr','Needs a plan page','Live at /manchester/plan (the Bayuti home buying guide offer).','Omar','2026-12-11T17:00','lp/manchester-plan.html'],
+ ['DEV-15','mcr','Wants the numbers page','Live at /manchester with the calculator embedded.','Omar','2026-12-11T17:00','lp/manchester-calculator-page.html'],
+ ['DEV-16','mcr','The calculator','Live at /manchester/calculator. Results form sends calculator_results_requested.','Omar','2026-12-11T17:00','lp/calculator.html'],
+ ['DEV-17','mcr','The Bayuti home buying guide','Live at /manchester/guide. Form sends guide_requested.','Omar','2026-12-11T17:00','lp/manchester-guide.html'],
+ ['DEV-18','mcr','The Readiness Kit and its form','Live at /readiness-kit, plus the request form with the exit offer. Form sends readiness_kit_requested.','Omar','2026-12-14T17:00','lp/readiness-kit-offer.html'],
+ ['DEV-19','app','Deep link for Download the app','One OneLink (AppsFlyer) that opens the store on the right phone and keeps the UTMs. Send the link so APP-E1 buttons can use it.','App team','2026-12-14T17:00',''],
+ ['DEV-20','app','App events into Customer.io','signed_up, bayuti_score_completed and property_submitted arrive in Customer.io for the same person.','App team','2026-12-16T17:00',''],
+ ['DEV-21','app','Download prompts','The app download prompt on the score page, email and push (APP-D1).','Omar','2026-12-17T17:00',''],
+ ['DEV-23','city','Bradford pages (next city)','The full Manchester set at /bradford: /bradford, /ready, /almost-there, /plan, /calculator, /guide, /webinar. Config city = bradford, Bradford numbers, every form sends city_slug = bradford. Copy approved by Mon 14 Dec.','Omar','2026-12-16T17:00',''],
+ ['DEV-22','city','London pages','The full Manchester set at /london: /london (numbers page), /ready, /almost-there, /plan, /calculator, /guide, /webinar. Config city = london, London numbers, every form sends city_slug = london.','Omar','2026-12-18T17:00',''],
+ ['DEV-24','city','Birmingham and Leicester pages','The same set for both.','Omar','2026-12-21T17:00',''],
+ ['DEV-26','cio','situation attribute on every lead','The score page and the Day 1 “What best describes you?” click set situation (rent, refused, faith, self_employed, joint, building, ready, credit, family, parents, new_to_uk, investor) on the person in Customer.io.','Omar','2026-12-11T17:00',''],
+ ['DEV-27','cio','Call events from HubSpot to Customer.io','call_booked, call_completed and call_no_show (with no_show_count) arrive in Customer.io for the same person when sales logs them in HubSpot.','Omar','2026-12-14T17:00',''],
+ ['DEV-28','cio','Home and application events from HubSpot','property_rejected, application_declined and purchase_fell_through (new) arrive in Customer.io when sales sets them in HubSpot.','Omar','2026-12-15T17:00',''],
+ ['DEV-29','cio','last_goal and invest_opt_in attributes','last_goal updates each time a person reaches a goal; invest_opt_in is set when they opt in to growing a home deposit. Used by loops 7 and 8.','Omar','2026-12-16T17:00',''],
+ ['DEV-25','city','Every other city','Tower Hamlets, Newham, Luton, Nottingham, Blackburn, Liverpool, Coventry: the same set, copied from Manchester.','Omar','2026-12-22T17:00','']];
 const DEV_WHEN = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5); };
 function devDue(iso, s){ if(s==='done') return ['ok','Done']; const h = (new Date(iso).getTime()-Date.now())/36e5; if(h<0) return ['late','Late']; if(h<24) return ['soon','Due today']; if(h<72) return ['near','Due soon']; return ['far','']; }
 function devChase(){
@@ -5830,7 +5837,7 @@ function viewDevs(tabs){
       return `<li class="ct-row dv-${k} st-${s==='done'?'live':s==='blocked'?'sj':s==='doing'||s==='check'?'writing':'todo'}"><span class="ct-n">${esc(t[0].slice(4))}</span><div class="ct-main"><b>${esc(t[2])}</b> <code>${esc(t[0])}</code><small>${esc(t[3])}</small><small class="dv-meta"><span class="dv-due dv-${k}">${dl?dl+' · ':''}${esc(DEV_WHEN(t[5]))}</span> · ${esc(t[4])}${cs.by?` · ${esc(DEV_ST.find(x=>x[0]===s)[1])} by ${esc(String(cs.by).replace(/^n:/,''))} ${ago(cs.at)}`:''}</small></div>
         <div class="ct-act">${link?`<a class="btn sm ghost" href="${esc(link)}" target="_blank" rel="noopener">Open the page ↗</a>`:''}<select data-citys="dev|${t[0]}" aria-label="Status of ${esc(t[2])}">${DEV_ST.map(([v,l])=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`).join('')}</select></div></li>`; }).join('');
     return `<section class="ct-grp"><div class="ct-gh"><h4>${label} <span>${n}/${its.length} done</span></h4><div class="ct-bar"><i style="width:${Math.round(100*n/its.length)}%"></i></div></div><p class="ct-lead">${lead}</p><ol class="ct-list">${rows}</ol></section>`; }).join('');
-  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Devs · everything done by Tue 15 Dec</h3><p>Only what the developers need to connect: pages, forms, links and tracking. No new builds. Ridhima chases these every morning and evening; each one has a deadline and a "done means".</p></div>
+  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Devs · everything done by Tue 22 Dec</h3><p>Two tracks at once: the pages (Bradford next) and the data the loops and situations need. Only connecting, no new builds. Ridhima chases these every morning and evening; each one has a deadline and a "done means".</p></div>
    <div class="ct-head"><h3>Dev tasks</h3><span>Owner Omar unless it says IT or the app team. Chased by Ridhima.</span></div>
    <div class="ct-nums"><span><b class="dv-late">${late}</b>late</span><span><b>${today}</b>due today</span><span><b>${dn}/${all.length}</b>done and tested</span><span class="ct-angle"><b>For Ridhima</b><button type="button" class="btn sm" id="dv-chase">Copy today's chase message</button></span></div>
    ${groups}<p class="ct-shared">Done means tested on the live site, not just deployed. If something is blocked, set it to Blocked and say why in the chase thread.</p></section>`;
@@ -6511,7 +6518,7 @@ function inst(def){ return {def, uid: uid++, open:false, kids:null}; }
 function openInst(i){ if(!i.kids) i.kids = (i.def.c||[]).map(x => inst(resolve(x))); i.open = true; }
 const hasKids = def => (def.c||[]).length > 0;
 
-const VIEWS = [['build','Build board','B:'],['cities','City flows','B:'],['situations','Situations','B:'],['loops','Loops','B:'],['devs','Devs · this week','B:'],['citycopy','City copy','B:'],['control','Control panel','B:'],['tracking','Tracking board','B:']];
+const VIEWS = [['build','Build board','B:'],['cities','City flows','B:'],['situations','Situations','B:'],['loops','Loops','B:'],['devs','Devs · two weeks','B:'],['citycopy','City copy','B:'],['control','Control panel','B:'],['tracking','Tracking board','B:']];
 const JUMP = [['Goals',[['g0','Goal 0 · Arrive'],['g1','Goal 1 · Known lead'],['g2','Goal 2 · Engaged'],['g3','Goal 3 · Full score'],['g4','Goal 4 · Sales conversation'],['g5','Goal 5 · Home approved'],['g6','Goal 6 · Application'],['g7','Goal 7 · Keys'],['g8','Goal 8 · Owning'],['g9','Goal 9 · Advocate']]],
  ['Flows',[['f1','Flow 1 Nurture'],['f2','Flow 2 Webinar'],['f3','Flow 3 Home sent'],['f3c','Flow 3 Call'],['f4','Flow 4 Retargeting'],['f5','Flow 5 Score'],['f6','Flow 6 Quiet'],['f7','Flow 7 Staircasing'],['f8','Flow 8 Investing'],['f9','Flow 9 Dividends'],['f10','Flow 10 Reviews'],['f11','Flow 11 Finder'],['f12','Flow 12 Kit'],['fh','Flow 13 Can\'t find a home'],['wp','Web push only'],['app','Application']]],
  ['Pages',[['pg-home','bayuti.com'],['pg-lp','Story landing page'],['pg-guides','GEO guides'],['pg-city','City pages'],['pg-faq','FAQs'],['pg-kit','Readiness Kit'],['pg-finder','Finder'],['pg-web','Webinar page']]],
