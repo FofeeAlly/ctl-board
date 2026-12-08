@@ -906,6 +906,25 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .cp-feed{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;font-size:12.5px}.cp-feed li{padding:4px 0;border-bottom:1px solid #EEF0F5}
 .cp-k{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:#EEF0FB}.cp-k.k-cio{background:#FDF0D5}.cp-k.k-app{background:#DFF5E8}
 .cp-how li{margin:4px 0}
+
+.ct-nums{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.ct-nums span{background:#fff;border:1px solid #DADDF0;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#585C7A}.ct-nums b{display:block;font-size:18px;color:#000F96}.ct-nums .ct-angle{flex:1;min-width:220px}.ct-nums .ct-angle b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8A8FB0}
+.ct-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.ct-tab{font:inherit;cursor:pointer;border:1.5px solid #DADDF0;background:#fff;color:#1A1A2E;border-radius:12px;padding:8px 14px;text-align:left;font-weight:700}
+.ct-tab small{display:block;font-weight:500;font-size:11.5px;color:#585C7A}
+.ct-tab.on{background:#000F96;border-color:#000F96;color:#fff}.ct-tab.on small{color:#C9CEFF}
+.ct-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 8px}.ct-head h3{margin:0;color:#000F96;font-size:24px}.ct-head span{color:#585C7A;font-size:13px}
+.ct-grp{background:#fff;border:1px solid #DADDF0;border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.ct-gh{display:flex;align-items:center;gap:14px}.ct-gh h4{margin:0;font-size:16px;color:#000F96;white-space:nowrap}.ct-gh h4 span{font-size:12px;color:#585C7A;font-weight:600;margin-left:6px}
+.ct-bar{flex:1;height:8px;border-radius:99px;background:#EEF0F8;overflow:hidden}.ct-bar i{display:block;height:100%;background:#00A569}
+.ct-lead{margin:6px 0 10px;color:#585C7A;font-size:13px}
+.ct-list{list-style:none;margin:0;padding:0}
+.ct-row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-top:1px solid #EEF0F8;border-left:5px solid #DADDF0;border-radius:6px;margin:0 0 4px}
+.ct-row.st-writing{border-left-color:#3D5BFF}.ct-row.st-anouar,.ct-row.st-sj{border-left-color:#E08A00}.ct-row.st-approved{border-left-color:#2BE08F}.ct-row.st-live{border-left-color:#00A569;background:#F3FCF7}
+.ct-n{width:24px;height:24px;border-radius:50%;background:#000F96;color:#2BE08F;font-weight:800;font-size:12px;display:grid;place-items:center}
+.ct-main b{font-size:14.5px}.ct-main code{font-size:11px;background:#EEF0FB;border-radius:4px;padding:1px 5px;margin-left:4px}.ct-main small{display:block;color:#585C7A;font-size:12.5px;margin-top:2px}.ct-main .ct-by{color:#8A8FB0}
+.ct-act{display:flex;gap:8px;align-items:center}.ct-act select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1.5px solid #DADDF0;background:#fff}
+@media(max-width:700px){.ct-row{grid-template-columns:24px 1fr}.ct-act{grid-column:2}}
+.ct-shared{color:#585C7A;font-size:13px;background:#F1F2FB;border-radius:12px;padding:12px 14px}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -4261,7 +4280,7 @@ function applyReassign(){
 }
 async function connect(){
   applyReassign();
-  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box') && location.hash!=='#tracking' && location.hash!=='#control'){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
+  try{ const fr = new URLSearchParams(location.search).get('for'); if(fr==='SJ'||fr==='Anouar'||fr==='Fofee'){ ST.view = 'approve'; ST.apFor = fr; if(!location.hash) location.hash = 'build'; } else if(HOSTED && meName() && !new URLSearchParams(location.search).get('box') && location.hash!=='#tracking' && location.hash!=='#control' && location.hash!=='#citycopy'){ const hv = homeView(); if(hv==='approve'){ ST.view = 'approve'; ST.apFor = meName(); } else if(hv==='tests'){ ST.view = 'tests'; } else { ST.view = 'open'; ST.mine = 1; ST.owner = TEAM_ALL().includes(meName()) ? meName() : ''; } } }catch(e){}
   try{ const bx = new URLSearchParams(location.search).get('box'); if(bx){ ST.open = bx; const f = FLOWS.find(F=>blocksOf(F,true).some(b=>b.id===bx)); if(f) ST.flow = f.id; if(!['journey','mcr','build','open','copy','approve'].includes(ST.view)) ST.view = 'build'; if(!location.hash) location.hash = 'build'; } }catch(e){}
   document.addEventListener('click', e=>{ const r = document.getElementById('bb-qres'); if(r && !e.target.closest('.bb-search')) r.hidden = true; });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ const r = document.getElementById('bb-qres'); if(r) r.hidden = true; } });
@@ -4280,6 +4299,7 @@ async function connect(){
     db.collection('edits').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.edits=o; applyEdits(); render(); }, ()=>{});
     db.collection('reviews').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.reviews=o; noticeReviews(o); render(); }, ()=>{});
     db.collection('trk').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.trk=o; render(); }, ()=>{});
+    db.collection('city').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.city=o; if(ST.view==='city') render(); }, ()=>{});
     db.collection('live').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); const k = JSON.stringify(o); if(k===ST.liveK) return; ST.liveK = k; ST.live=o; if(ST.view==='live') render(); }, ()=>{});
     db.collection('tests').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.tests=o; render(); }, ()=>{});
     db.collection('people').onSnapshot(s=>{ const o={}; s.docs.forEach(d=>{ o[d.id]=d.data(); }); ST.people=o; render(); }, ()=>{});
@@ -4663,13 +4683,13 @@ function render(){
   const sc = {m: mainEl?mainEl.scrollTop:0, s: sideEl?sideEl.scrollTop:0, j: jw?jw.scrollLeft:0, open: ST._lastOpen};
   const status = ST.live ? (ST.stale ? 'Shared ticks can\'t be reached yet; showing what we have.' : (ST.canWrite ? 'Everything you tick, type or approve is shared with everyone on this link, with your name.' : 'You can look; ask Fofee for edit access to tick or approve.')) : 'Ticks are kept on this device only (sign in to share them).';
   const allOwners = [...new Set(FLOWS.flatMap(f=>blocksOf(f,true).map(b=>b.owner)))];
-  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['track','Tracking board'],['live','Control panel']]);
+  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['track','Tracking board'],['live','Control panel'],['city','City copy']]);
   const apLab = 'Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'');
-  const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map'],['live','Control panel']]:[]);
+  const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map'],['city','City copy'],['live','Control panel']]:[]);
   const moreV = views.filter(([v])=>!mainV.some(m=>m[0]===v)).map(([v,l])=>[v, v==='open'?'All open tasks':l]);
   const curV = ST.view==='open' && ST.mine ? 'mine' : ST.view;
   const ac = alertCount(F) + changesAsked().length;
-  const body = ST.view==='live'?viewLive(F):ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
+  const body = ST.view==='city'?viewCities(F):ST.view==='live'?viewLive(F):ST.view==='track'?viewTrack(F):ST.view==='report'?viewReport(F):ST.view==='tests'?viewTests(F):ST.view==='copy'?viewCopy(F):ST.view==='dev'?viewDev(F):ST.view==='az'?viewAZ(F):ST.view==='approve'?viewApprove(F):ST.view==='numbers'?viewNumbers():ST.view==='words'?viewWords():ST.view==='mcr'?viewMcr(F):ST.view==='journey'?viewJourneyFull(F):ST.view==='build'?viewBuild(F):ST.view==='analytics'?viewAnalytics(F):ST.view==='alerts'?viewAlerts(F):ST.view==='open'?viewOpen(F):viewMix();
   const soloTop = ST.solo ? `<div class="solo-top"><h2>CrowdtoLive® open tasks<span>Live: every date, tick and approval changes here and on the full board at the same moment.</span></h2><div class="sp"></div><button type="button" class="btn" data-solo="0">Open the full board</button></div>` : '';
   wrap.innerHTML = soloTop + `<div class="bb-bar">
     <div class="bb-seg" role="tablist" aria-label="Flow">${FLOWS.map(f=>`<button type="button" role="tab" aria-selected="${f.id===ST.flow}" data-flow="${f.id}">${esc(f.name)}</button>`).join('')}</div>
@@ -5602,6 +5622,69 @@ function trkRows(){
 }
 const trkS = r => r.st.s || 'none';
 function trkRoll(list){ if(!list.length) return 'none'; if(list.some(x=>x==='broken')) return 'broken'; if(list.every(x=>x==='ok')) return 'ok'; if(list.every(x=>x!=='none')) return 'setup'; return list.some(x=>x!=='none') ? 'part' : 'none'; }
+/* ===== 8 Dec: Cities tab. One tab per city with every piece of city copy, in priority order. ===== */
+const CT_CITIES = [['manchester','Manchester','MCR'],['bradford','Bradford','BRD'],['birmingham','Birmingham','BHM'],['leicester','Leicester','LEI'],['tower-hamlets','Tower Hamlets','TWH'],['newham','Newham','NWM'],['luton','Luton','LTN'],['nottingham','Nottingham','NTM'],['blackburn','Blackburn','BLB'],['liverpool','Liverpool','LIV'],['coventry','Coventry','COV']];
+const CITY_GROUPS = [['today','Today','Everything else uses these, so they come first.'],['week','This week','The pages people land on, the ads that send them there, the flows that follow up.'],['later','Next two weeks','Organic, press and community. These need the city pages live to link to.']];
+const CITY_ITEMS = [
+ ['numbers','today','City numbers','','Average rent, a typical first home, 5% home deposit, ten years of rent (ONS). Every other piece uses them.'],
+ ['em','today','Email invite','MCR-EM','"{City}, how many more birthdays in a rented flat?" Grab your seat to /{slug}/webinar. HubSpot and Customer.io versions.'],
+ ['page','today','City page','LP-R','crowdtolive.bayuti.com/{slug}: headline, numbers, FAQ, CrowdtoLive® with the ®.'],
+ ['webinar','today','Webinar page','HB-WB2','/{slug}/webinar is live, says 18:00, and has {City} chosen in the city list.'],
+ ['qs','today','Bayuti Score on the city page','MCR-QS','City preset to {City}, so every lead lands with city_slug = {slug}.'],
+ ['seg','today','Customer.io segments','','{CODE} · All leads (city_slug = {slug}) and {CODE} · Email invite.'],
+ ['lpr','week','Landing page · Ready now','LP-R','{City} numbers, homes in budget, download the app.'],
+ ['lpa','week','Landing page · Almost there','LP-A','The webinar and the Readiness Kit.'],
+ ['lpp','week','Landing page · Needs a plan','LP-P','The guide, {City} edition.'],
+ ['lpc','week','Landing page · Wants the numbers','LP-C','The calculator with {City} defaults.'],
+ ['ctas','week','The four buttons','CTA-1','Download the app, Join the {City} webinar, Email me the guide, Get the calculator.'],
+ ['meta','week','Meta ads · four stories','MCR-META','{City} numbers and places in the visuals and text.'],
+ ['tik','week','TikTok · three videos','MCR-TIK','New voiceover lines and on screen numbers.'],
+ ['goo','week','Google search','MCR-GOO','Keywords and ad text with "{City}".'],
+ ['rt','week','Retargeting · trust, then decide','MCR-RT','For {City} visitors who left without an email.'],
+ ['guide','week','The Bayuti home buying guide, {City} edition','GUIDE-MCR','Chapter 1 numbers, examples, costs.'],
+ ['gd1','week','Guide email 1 · Your {City} guide is here','GD-1',''],
+ ['gd2','week','Guide email 2 · Now see where you stand','GD-2',''],
+ ['gd3','week','Guide email 3 · Chapter two is in your pocket','GD-3',''],
+ ['calc','week','Calculator page','CALC-1','{City} defaults.'],
+ ['ce1','week','Calculator email 1 · Your {City} numbers, as promised','CALC-E1',''],
+ ['ce2','week','Calculator email 2 · Your numbers are better in the app','CALC-E2',''],
+ ['evg','week','Evergreen','EVG','One {City} email a month for quiet leads.'],
+ ['li','later','LinkedIn · the 12 post series','MCR-LI','Tue, Wed, Thu at 08:00 for four weeks.'],
+ ['pr','later','PR · the ten years of rent story','MCR-PR','Pitch to {City} press under embargo.'],
+ ['trade','later','Trade press · six pieces','MCR-TRADE',''],
+ ['red','later','Reddit · five honest answers','MCR-RED','Live {City} threads only, from the CrowdtoLive® account.'],
+ ['evt','later','Community evening · "Bring your questions"','MCR-EVT','Venue to confirm.'],
+ ['wb5','later','After the webinar · attended','HB-WB5','Link to the {City} guide.'],
+ ['wb6','later','After the webinar · no show','HB-WB6','Needs the next session date.'],
+ ['v7','later','Webinar video · 3 questions we\'ll answer live','HB-V7','A {City} cut if the questions differ.']];
+const CITY_ST = [['todo','To do'],['writing','Writing'],['anouar','With Anouar'],['sj','With SJ'],['approved','Approved'],['live','Live']];
+const CITY_SHARED = 'Shared, reused as it is: the app nudges (APP-E1 to APP-N11), the how to videos, Submit a property, the Readiness Kit, sales and home to keys emails (HB-E14, HB-E15, HB-E17), SMS reminders.';
+const cityFill = (t, c) => String(t||'').replace(/\{City\}/g, c[1]).replace(/\{slug\}/g, c[0]).replace(/\{CODE\}/g, c[2]);
+const cityId = (c, it) => it[3] ? (c[2]==='MCR' ? it[3] : it[3].replace(/^MCR/, c[2]).replace(/-MCR$/, '-'+c[2]).replace(/^(LP|CTA|GD|CALC|EVG|HB)/, m => c[2]+' '+m)) : c[2]+' '+it[0];
+function cityState(slug, key){ return (((ST.city||{})[slug]||{}).items||{})[key] || {}; }
+async function saveCity(slug, key, s){
+  const doc = Object.assign({}, (ST.city||{})[slug]||{}); doc.items = Object.assign({}, doc.items||{});
+  doc.items[key] = {s, by: ST.me||meName()||'', at: new Date().toISOString()};
+  ST.city = ST.city||{}; ST.city[slug] = doc; render();
+  if(ST.db){ await ST.db.doc('city/'+slug).set(doc).catch(()=>alertBox('Could not save that. Try again.')); } else localSave();
+}
+function viewCities(F){
+  const slug = ST.citySel || 'bradford', c = CT_CITIES.find(x=>x[0]===slug) || CT_CITIES[1];
+  const done = (sl, keys) => keys.filter(k=>cityState(sl,k).s==='live').length;
+  const tabs = CT_CITIES.map(x=>{ const n = done(x[0], CITY_ITEMS.map(i=>i[0])); return `<button type="button" class="ct-tab${x[0]===c[0]?' on':''}" data-citysel="${x[0]}" aria-pressed="${x[0]===c[0]}">${esc(x[1])}<small>${n}/${CITY_ITEMS.length} live</small></button>`; }).join('');
+  const groups = CITY_GROUPS.map(([g,label,lead])=>{
+    const its = CITY_ITEMS.filter(i=>i[1]===g), n = done(c[0], its.map(i=>i[0]));
+    const rows = its.map((it, i)=>{ const st = cityState(c[0], it[0]), s = st.s||'todo', from = it[3];
+      return `<li class="ct-row st-${s}"><span class="ct-n">${i+1}</span><div class="ct-main"><b>${esc(cityFill(it[2], c))}</b> <code>${esc(cityId(c, it))}</code>${it[4]?`<small>${esc(cityFill(it[4], c))}</small>`:''}${st.by?`<small class="ct-by">${esc(CITY_ST.find(x=>x[0]===s)[1])} · ${esc(String(st.by).replace(/^n:/,''))} · ${ago(st.at)}</small>`:''}</div>
+        <div class="ct-act">${from && typeof findBlock==='function' && findBlock(from) ? `<button type="button" class="btn sm ghost" data-open="${esc(from)}">${c[2]==='MCR'?'Open task':'Manchester version'}</button>` : ''}<select data-citys="${c[0]}|${it[0]}" aria-label="Status of ${esc(cityFill(it[2], c))}">${CITY_ST.map(([k,l])=>`<option value="${k}"${k===s?' selected':''}>${l}</option>`).join('')}</select></div></li>`; }).join('');
+    return `<section class="ct-grp"><div class="ct-gh"><h4>${label} <span>${n}/${its.length} live</span></h4><div class="ct-bar"><i style="width:${Math.round(100*n/its.length)}%"></i></div></div><p class="ct-lead">${lead}</p><ol class="ct-list">${rows}</ol></section>`; }).join('');
+  return `<section class="bb-sec ct"><div class="bb-sh"><h3>City copy</h3><p>Every piece of city copy, one tab per city, in priority order. Change the status as each piece moves; everyone sees it. Manchester is the original; every other city is made from it.</p></div>
+   <div class="ct-tabs" role="tablist" aria-label="City">${tabs}</div>
+   <div class="ct-head"><h3>${esc(c[1])}</h3><span>crowdtolive.bayuti.com/${esc(c[0])} · board IDs start with ${esc(c[2])}</span></div>${(()=>{ const d = (typeof CITIES!=='undefined' && Array.isArray(CITIES)) ? CITIES.find(x=>x[0]===c[0]) : null; if(!d) return ''; const gbp = n => '£'+Math.round(n).toLocaleString('en-GB'); return `<div class="ct-nums"><span><b>${gbp(d[2])}</b>a typical first home</span><span><b>${gbp(d[3])}</b>rent a month</span><span><b>${gbp(d[2]*0.05)}</b>5% home deposit</span><span><b>${gbp(d[3]*120)}</b>ten years of rent</span><span class="ct-angle"><b>Angle</b>${esc(d[6]||'')}</span></div>`; })()}
+   ${groups}<p class="ct-shared">${esc(CITY_SHARED)}</p></section>`;
+}
+document.addEventListener('change', e=>{ const t = e.target; if(t && t.dataset && t.dataset.citys){ const [sl, k] = t.dataset.citys.split('|'); saveCity(sl, k, t.value); } });
+
 async function saveTrk(bid, patch){
   const cur = Object.assign({}, (ST.trk||{})[bid]||{}, patch, {by: ST.me||'local', at: new Date().toISOString()});
   ST.trk = ST.trk||{}; ST.trk[bid] = cur; render();
@@ -6006,6 +6089,7 @@ function onClick(e){
   if(t.dataset.zgo!=null){ if(ST.zb){ ST.zb.src = ST.zb.set[+t.dataset.zgo][0]; zoomBox(); } return; }
   if(t.dataset.zclose){ ST.zb = null; zoomBox(); if(ST.zoomFrom && document.body.contains(ST.zoomFrom)) ST.zoomFrom.focus(); return; }
   if(t.dataset.clside!=null){ ST.clSide = t.dataset.clside || null; render(); if(ST.clSide) setTimeout(()=>{ const x = document.querySelector('.cs .cs-x'); if(x) x.focus(); }, 30); return; }
+  if(t.dataset.citysel){ ST.citySel = t.dataset.citysel; render(); return; }
   if(t.dataset.cpsel){ ST.cpSel = ST.cpSel===t.dataset.cpsel ? '' : t.dataset.cpsel; render(); if(ST.cpSel){ const d = document.querySelector('.cp-det'); if(d) d.scrollIntoView({block:'nearest'}); } return; }
   if(t.dataset.cpf){ ST.cpF = t.dataset.cpf; render(); return; }
   if(t.dataset.trkf){ ST.trkF = t.dataset.trkf; render(); return; }
@@ -6137,7 +6221,7 @@ window.BuildBoard = {
   show(h){
     const wrap = document.getElementById('buildwrap');
     ST.flow = h==='build-inv' ? 'inv' : 'hb';
-    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; } if(h==='control'){ ST.view = 'live'; ST.mine = 0; }
+    const wasSolo = ST.solo; ST.solo = h==='tasks'; if(ST.solo) ST.view='open'; else if(wasSolo) ST.view='journey'; if(h==='tracking'){ ST.view = 'track'; ST.mine = 0; } if(h==='control'){ ST.view = 'live'; ST.mine = 0; } if(h==='citycopy'){ ST.view = 'city'; ST.mine = 0; }
     if(!wired){ wired = true; wrap.addEventListener('click', onClick); wrap.addEventListener('wheel', e=>{ if(!(e.ctrlKey||e.metaKey) || !e.target.closest('.jr-wrap')) return; e.preventDefault(); setZoom(Math.max(0.3, Math.min(1.5, (ST.zoom||1) * (e.deltaY<0?1.08:0.93)))); }, {passive:false}); wrap.addEventListener('input', onInput); wrap.addEventListener('change', onChange); wrap.addEventListener('submit', onSubmit); document.addEventListener('keydown', onKey); window.addEventListener('resize', ()=>{ if(ST.view==='journey'||ST.view==='mcr') drawLinks(); }); connect(); }
     render();
   },
@@ -6168,7 +6252,7 @@ function inst(def){ return {def, uid: uid++, open:false, kids:null}; }
 function openInst(i){ if(!i.kids) i.kids = (i.def.c||[]).map(x => inst(resolve(x))); i.open = true; }
 const hasKids = def => (def.c||[]).length > 0;
 
-const VIEWS = [['build','Build board','B:'],['map','Goal ladder','root'],['cities','City flows','cities'],['situations','Situations','sits'],['loops','Back and forth','loops'],['triggers','Triggers','T:triggers'],['nudges','Nudges','T:nudges'],['touch','Touchpoints','T:touch'],['homehunt','Can\'t find a home','fh'],['safety','Safety nets','sys'],['added','Points added','added'],['counts','Counts per flow','T:counts'],['tracking','Tracking board','B:'],['control','Control panel','B:']];
+const VIEWS = [['build','Build board','B:'],['map','Goal ladder','root'],['cities','City flows','cities'],['situations','Situations','sits'],['loops','Back and forth','loops'],['triggers','Triggers','T:triggers'],['nudges','Nudges','T:nudges'],['touch','Touchpoints','T:touch'],['homehunt','Can\'t find a home','fh'],['safety','Safety nets','sys'],['added','Points added','added'],['counts','Counts per flow','T:counts'],['tracking','Tracking board','B:'],['control','Control panel','B:'],['citycopy','City copy','B:']];
 const JUMP = [['Goals',[['g0','Goal 0 · Arrive'],['g1','Goal 1 · Known lead'],['g2','Goal 2 · Engaged'],['g3','Goal 3 · Full score'],['g4','Goal 4 · Sales conversation'],['g5','Goal 5 · Home approved'],['g6','Goal 6 · Application'],['g7','Goal 7 · Keys'],['g8','Goal 8 · Owning'],['g9','Goal 9 · Advocate']]],
  ['Flows',[['f1','Flow 1 Nurture'],['f2','Flow 2 Webinar'],['f3','Flow 3 Home sent'],['f3c','Flow 3 Call'],['f4','Flow 4 Retargeting'],['f5','Flow 5 Score'],['f6','Flow 6 Quiet'],['f7','Flow 7 Staircasing'],['f8','Flow 8 Investing'],['f9','Flow 9 Dividends'],['f10','Flow 10 Reviews'],['f11','Flow 11 Finder'],['f12','Flow 12 Kit'],['fh','Flow 13 Can\'t find a home'],['wp','Web push only'],['app','Application']]],
  ['Pages',[['pg-home','bayuti.com'],['pg-lp','Story landing page'],['pg-guides','GEO guides'],['pg-city','City pages'],['pg-faq','FAQs'],['pg-kit','Readiness Kit'],['pg-finder','Finder'],['pg-web','Webinar page']]],
