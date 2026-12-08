@@ -5794,9 +5794,9 @@ const DEV_GROUPS = [
 const DEV_TASKS = [
  ['DEV-01','web','Fix the Almost there page','/manchester/almost-there: time says 18:00 (not 19:00), no WhatsApp promise, the correct risk warning, countdown runs to 9 Dec 18:00, CrowdtoLive® with the ®.','Omar','2026-12-08T16:00','lp/manchester-almost-there.html'],
  ['DEV-02','web','Webinar forms send webinar_registered to Customer.io','Manchester and Leicester webinar forms: one test sign up shows in Customer.io Activity with email, first_name, city_slug and the event webinar_registered.','Omar','2026-12-08T17:00',''],
- ['DEV-03','web','city_slug is right on every form','A Leicester sign up arrives as leicester, a Manchester one as manchester. Today one row came through with the wrong city.','Omar','2026-12-08T17:00',''],
+ ['DEV-03','web','city_slug is right on every form','A Leicester sign up arrives as leicester, a Manchester one as manchester. One test row came through with the wrong city.','Omar','2026-12-08T17:00',''],
  ['DEV-04','web','Tell us where the Leicester form goes','One line back: HubSpot, Customer.io or WordPress, and who gets the sign ups.','Omar','2026-12-08T13:00','https://crowdtolive.bayuti.com/leicester/webinar'],
- ['DEV-05','web','Put the calendar file online','Upload webinar.ics to the site and send back the public link, so "Add to my calendar" in HB-WB3 works.','Omar','2026-12-08T17:00',''],
+ ['DEV-05','web','Put the calendar file online','Upload webinar.ics to the site and share the public link, so "Add to my calendar" in HB-WB3 works.','Omar','2026-12-08T17:00',''],
  ['DEV-06','web','Test the webinar flow end to end','Sign up with a test email: the thank you email HB-WB3 arrives within 5 minutes with the Zoom link.','Omar','2026-12-09T12:00',''],
  ['DEV-07','track','Customer.io tracking on crowdtolive.bayuti.com','Customer.io snippet plus ctl-cio-tracking.js in the site header. A visit shows as a page view in Customer.io with its source (organic, paid, press).','Omar','2026-12-10T17:00',''],
  ['DEV-08','track','Customer.io tracking on bayuti.com','Same snippet and script on bayuti.com, so a visitor is the same person across both sites.','IT','2026-12-14T17:00',''],
@@ -5810,7 +5810,7 @@ const DEV_TASKS = [
  ['DEV-16','mcr','The calculator','Live at /manchester/calculator. Results form sends calculator_results_requested.','Omar','2026-12-11T17:00','lp/calculator.html'],
  ['DEV-17','mcr','The Bayuti home buying guide','Live at /manchester/guide. Form sends guide_requested.','Omar','2026-12-11T17:00','lp/manchester-guide.html'],
  ['DEV-18','mcr','The Readiness Kit and its form','Live at /readiness-kit, plus the request form with the exit offer. Form sends readiness_kit_requested.','Omar','2026-12-14T17:00','lp/readiness-kit-offer.html'],
- ['DEV-19','app','Deep link for Download the app','One OneLink (AppsFlyer) that opens the store on the right phone and keeps the UTMs. Send the link so APP-E1 buttons can use it.','App team','2026-12-14T17:00',''],
+ ['DEV-19','app','Deep link for Download the app','One OneLink (AppsFlyer) that opens the store on the right phone and keeps the UTMs. Share the link so APP-E1 buttons can use it.','App team','2026-12-14T17:00',''],
  ['DEV-20','app','App events into Customer.io','signed_up, bayuti_score_completed and property_submitted arrive in Customer.io for the same person.','App team','2026-12-16T17:00',''],
  ['DEV-21','app','Download prompts','The app download prompt on the score page, email and push (APP-D1).','Omar','2026-12-17T17:00',''],
  ['DEV-23','city','Bradford pages (next city)','The full Manchester set at /bradford: /bradford, /ready, /almost-there, /plan, /calculator, /guide, /webinar. Config city = bradford, Bradford numbers, every form sends city_slug = bradford. Copy approved by Mon 14 Dec.','Omar','2026-12-16T17:00',''],
@@ -5825,7 +5825,7 @@ const DEV_WHEN = iso => { const d = new Date(iso); return d.toLocaleDateString('
 function devDue(iso, s){ if(s==='done') return ['ok','Done']; const h = (new Date(iso).getTime()-Date.now())/36e5; if(h<0) return ['late','Late']; if(h<24) return ['soon','Due today']; if(h<72) return ['near','Due soon']; return ['far','']; }
 function devChase(){
   const open = DEV_TASKS.filter(t=> (cityState('dev',t[0]).s||'todo')!=='done').sort((a,b)=>a[5].localeCompare(b[5]));
-  const lines = open.map(t=>{ const s = cityState('dev',t[0]).s||'todo', d = devDue(t[5], s)[1]; return `${d==='Late'?'🔴':d==='Due today'?'🟠':'⚪'} ${t[0]} ${t[2]} (${t[4]}) due ${DEV_WHEN(t[5])} · ${DEV_ST.find(x=>x[0]===s)[1]}`; });
+  const lines = open.map(t=>{ const s = cityState('dev',t[0]).s||'todo', d = devDue(t[5], s)[1]; return `${d==='Late'?'🔴':d==='Due today'?'🟠':'⚪'} ${t[0]} ${t[2]} due ${DEV_WHEN(t[5])} · ${DEV_ST.find(x=>x[0]===s)[1]}`; });
   return `Dev check in, ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}\n\n${lines.join('\n')}\n\nPlease reply with the status of each one. Full list: https://fofeeally.github.io/ctl-board/#devs`;
 }
 function viewDevs(tabs){
@@ -5834,12 +5834,12 @@ function viewDevs(tabs){
   const groups = DEV_GROUPS.map(([g,label,lead])=>{
     const its = all.filter(t=>t[1]===g), n = its.filter(t=>st(t)==='done').length;
     const rows = its.map(t=>{ const s = st(t), cs = cityState('dev',t[0]), [k,dl] = devDue(t[5], s), link = t[6] ? (t[6].startsWith('http') ? t[6] : 'https://fofeeally.github.io/ctl-board/' + t[6]) : '';
-      return `<li class="ct-row dv-${k} st-${s==='done'?'live':s==='blocked'?'sj':s==='doing'||s==='check'?'writing':'todo'}"><span class="ct-n">${esc(t[0].slice(4))}</span><div class="ct-main"><b>${esc(t[2])}</b> <code>${esc(t[0])}</code><small>${esc(t[3])}</small><small class="dv-meta"><span class="dv-due dv-${k}">${dl?dl+' · ':''}${esc(DEV_WHEN(t[5]))}</span> · ${esc(t[4])}${cs.by?` · ${esc(DEV_ST.find(x=>x[0]===s)[1])} by ${esc(String(cs.by).replace(/^n:/,''))} ${ago(cs.at)}`:''}</small></div>
+      return `<li class="ct-row dv-${k} st-${s==='done'?'live':s==='blocked'?'sj':s==='doing'||s==='check'?'writing':'todo'}"><span class="ct-n">${esc(t[0].slice(4))}</span><div class="ct-main"><b>${esc(t[2])}</b> <code>${esc(t[0])}</code><small>${esc(t[3])}</small><small class="dv-meta"><span class="dv-due dv-${k}">${dl?dl+' · ':''}${esc(DEV_WHEN(t[5]))}</span>${cs.by?` · ${esc(DEV_ST.find(x=>x[0]===s)[1])} ${ago(cs.at)}`:''}</small></div>
         <div class="ct-act">${link?`<a class="btn sm ghost" href="${esc(link)}" target="_blank" rel="noopener">Open the page ↗</a>`:''}<select data-citys="dev|${t[0]}" aria-label="Status of ${esc(t[2])}">${DEV_ST.map(([v,l])=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`).join('')}</select></div></li>`; }).join('');
     return `<section class="ct-grp"><div class="ct-gh"><h4>${label} <span>${n}/${its.length} done</span></h4><div class="ct-bar"><i style="width:${Math.round(100*n/its.length)}%"></i></div></div><p class="ct-lead">${lead}</p><ol class="ct-list">${rows}</ol></section>`; }).join('');
-  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Devs · everything done by Tue 22 Dec</h3><p>Two tracks at once: the pages (Bradford next) and the data the loops and situations need. Only connecting, no new builds. Ridhima chases these every morning and evening; each one has a deadline and a "done means".</p></div>
-   <div class="ct-head"><h3>Dev tasks</h3><span>Owner Omar unless it says IT or the app team. Chased by Ridhima.</span></div>
-   <div class="ct-nums"><span><b class="dv-late">${late}</b>late</span><span><b>${today}</b>due today</span><span><b>${dn}/${all.length}</b>done and tested</span><span class="ct-angle"><b>For Ridhima</b><button type="button" class="btn sm" id="dv-chase">Copy today's chase message</button></span></div>
+  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Devs · everything done by Tue 22 Dec</h3><p>Two tracks at once: the pages (Bradford next) and the data the loops and situations need. Only connecting, no new builds. Checked every morning and evening; each one has a deadline and a "done means".</p></div>
+   <div class="ct-head"><h3>Dev tasks</h3><span>Each task has a deadline and a “done means”.</span></div>
+   <div class="ct-nums"><span><b class="dv-late">${late}</b>late</span><span><b>${today}</b>due today</span><span><b>${dn}/${all.length}</b>done and tested</span><span class="ct-angle"><b>Daily check</b><button type="button" class="btn sm" id="dv-chase">Copy today's chase message</button></span></div>
    ${groups}<p class="ct-shared">Done means tested on the live site, not just deployed. If something is blocked, set it to Blocked and say why in the chase thread.</p></section>`;
 }
 
