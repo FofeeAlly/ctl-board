@@ -3918,11 +3918,11 @@ const HBD_EXPLAIN = {
  'HB-D1': {
   why:'Every message we send depends on two things: who the person is, and what they said yes to. If the consent ticks are not in both HubSpot and Customer.io, one tool can email or text someone who never agreed. That is a compliance problem, and it also means the two tools disagree about who we can contact.',
   steps:[
-   'Omar: on every form (Quick Score, webinar, guide, calculator), call Customer.io identify with the email as the person id, and send first_name, marketing_consent and sms_consent with it.',
-   'Omar: send the same form to HubSpot, so the contact is created or updated with firstname, phone and the subscription status.',
-   'Fofee: add a new HubSpot property sms_consent (yes or no). Add a separate, unticked SMS box on the forms. SMS only goes to people who ticked it.',
-   'Omar: web_push_opt_in lives in Customer.io only. Set it when the person accepts the browser permission.',
-   'Omar: an unsubscribe in either tool must reach the other within 15 minutes (HubSpot subscription status and Customer.io unsubscribed).'],
+   'on every form (Quick Score, webinar, guide, calculator), call Customer.io identify with the email as the person id, and send first_name, marketing_consent and sms_consent with it.',
+   'send the same form to HubSpot, so the contact is created or updated with firstname, phone and the subscription status.',
+   'add a new HubSpot property sms_consent (yes or no). Add a separate, unticked SMS box on the forms. SMS only goes to people who ticked it.',
+   'web_push_opt_in lives in Customer.io only. Set it when the person accepts the browser permission.',
+   'an unsubscribe in either tool must reach the other within 15 minutes (HubSpot subscription status and Customer.io unsubscribed).'],
   test:['Submit the Quick Score 3 times with test emails: marketing yes and SMS no; both yes; both no.','Check each test person in HubSpot and in Customer.io: the fields match.','Unsubscribe one test person in Customer.io. Within 15 minutes, HubSpot shows them as unsubscribed.'],
   done:'Every new home buyer has email, first name and both consent fields filled in HubSpot and Customer.io, and the two tools agree.',
   watch:['Never pre-tick a consent box.','Mobile is optional: never block the form if it is empty.','Keep the proof of consent (date and which form) on the contact.']
@@ -3930,11 +3930,11 @@ const HBD_EXPLAIN = {
  'HB-D2': {
   why:'The emails, the score page and sales all use the person\'s own answers: their home deposit, their city, when they want to buy. If the answers only end up in a segment, no email can quote them and sales cannot see them.',
   steps:[
-   'Omar: every Quick Score answer becomes a Customer.io person attribute and a HubSpot property, using the names in the table below.',
-   'Omar: fire one quick_score_completed event with all the answers inside it.',
-   'Omar: city comes from a dropdown only, and is also sent as city_slug (for example manchester) so links and pages can use it.',
-   'Omar: one rule sets home_deposit_status in Customer.io and deposit_status in HubSpot: Deposit ready if the home deposit is at least 10% of the city price, Partial if it is less, No deposit yet if it is zero.',
-   'Omar: quick_score and quick_score_band are worked out on the page and sent with the event.'],
+   'every Quick Score answer becomes a Customer.io person attribute and a HubSpot property, using the names in the table below.',
+   'fire one quick_score_completed event with all the answers inside it.',
+   'city comes from a dropdown only, and is also sent as city_slug (for example manchester) so links and pages can use it.',
+   'one rule sets home_deposit_status in Customer.io and deposit_status in HubSpot: Deposit ready if the home deposit is at least 10% of the city price, Partial if it is less, No deposit yet if it is zero.',
+   'quick_score and quick_score_band are worked out on the page and sent with the event.'],
   test:['Run 3 test people through the Quick Score: 3 different cities and 3 different home deposit amounts.','Every field in the table is filled for all 3, in both tools.','Preview HB-E1 for each test person: the email shows their own numbers and city.'],
   done:'No blank fields on test contacts, and every email preview shows real values instead of the default words.',
   watch:['Send numbers as numbers (15000), not text ("£15,000").','The city dropdown values must match the city_slug list exactly.','The home deposit rule lives in one place only, so HubSpot and Customer.io can never disagree.']
@@ -3942,11 +3942,11 @@ const HBD_EXPLAIN = {
  'HB-D3': {
   why:'The 3 Nov audit found primary_lead_source blank on every contact checked, so today we cannot say which ad brings home buyers or what a lead costs. First touch is kept forever; last touch updates each visit. Together they give cost per lead and cost per call for every ad.',
   steps:[
-   'Omar: on the first visit, the page reads utm_source, utm_medium, utm_campaign and utm_content from the link and keeps them as first touch. The new landing pages already do this.',
-   'Omar: on every form, send first_utm_* and last_utm_* to Customer.io, and as hidden fields to HubSpot.',
-   'Fofee: map utm_source to primary_lead_source. Add the missing options to the HubSpot dropdown: linkedin, referral, webinar, ai_answer, event.',
-   'Omar: first_ad_id is the utm_content of the first visit (every ad on this board has its own).',
-   'Omar: first_landing_page is the first page they saw.'],
+   'on the first visit, the page reads utm_source, utm_medium, utm_campaign and utm_content from the link and keeps them as first touch. The new landing pages already do this.',
+   'on every form, send first_utm_* and last_utm_* to Customer.io, and as hidden fields to HubSpot.',
+   'map utm_source to primary_lead_source. Add the missing options to the HubSpot dropdown: linkedin, referral, webinar, ai_answer, event.',
+   'first_ad_id is the utm_content of the first visit (every ad on this board has its own).',
+   'first_landing_page is the first page they saw.'],
   test:['Open a landing page with a test link from any "Copy link" button on this board and submit the form. Both tools show the source.','Come back with a different link and submit again: first touch stays the same, last touch changes.'],
   done:'primary_lead_source is no longer blank on new contacts, and we can count leads per ad.',
   watch:['Never overwrite first touch.','app_install_source is empty in HubSpot today, so people who sign up in the app need their own source (store links with a campaign tag). See the app boxes.']
@@ -3954,9 +3954,9 @@ const HBD_EXPLAIN = {
  'HB-D4': {
   why:'Sales need to know who is warm. Points add up from what people do. highest_goal is the furthest step a person has reached (0 to 9). Together they decide who sales calls first and which email comes next.',
   steps:[
-   'Fofee: in Customer.io, add points on each event: simulator 10, home submitted 25, call 25, explainer 5, FAQ 3, trust page 3, Kit item 2, email click 2.',
-   'Fofee: set highest_goal to the goal number when a goal is reached, only if it is higher than the current one.',
-   'Omar: sync engagement_score and highest_goal to HubSpot on change (or at least daily).',
+   'in Customer.io, add points on each event: simulator 10, home submitted 25, call 25, explainer 5, FAQ 3, trust page 3, Kit item 2, email click 2.',
+   'set highest_goal to the goal number when a goal is reached, only if it is higher than the current one.',
+   'sync engagement_score and highest_goal to HubSpot on change (or at least daily).',
    'Alex: add a HubSpot view for sales sorted by engagement_score, highest first.'],
   test:['A test person clicks an email and opens the FAQ: their points go up by 5.','The test person reaches goal 3: highest_goal shows 3, and it does not drop when they do something smaller later.'],
   done:'Both numbers show on test contacts in HubSpot, and sales can sort by them.',
@@ -3965,10 +3965,10 @@ const HBD_EXPLAIN = {
  'HB-D5': {
   why:'The Quick Score is a two minute first look. The full Bayuti Score is the real readiness check, and its band decides which path the person goes down: Ready, Nearly ready or Not ready.',
   steps:[
-   'Omar: work out the score on the score page or in the app.',
-   'Omar: send bayuti_score_completed with the score and band to Customer.io and HubSpot.',
-   'Omar: write bayuti_score, bayuti_band and bayuti_score_date to both tools.',
-   'Fofee: one rule turns the band into home_buyer_funnel_stage in HubSpot.',
+   'work out the score on the score page or in the app.',
+   'send bayuti_score_completed with the score and band to Customer.io and HubSpot.',
+   'write bayuti_score, bayuti_band and bayuti_score_date to both tools.',
+   'one rule turns the band into home_buyer_funnel_stage in HubSpot.',
    'Ridhima: get product to confirm the real band rules. Until then the bands are placeholders (Ready 75+, Nearly ready 50 to 74, Not ready under 50).'],
   test:['Three test people, one per band.','Each one starts the right path in Customer.io, and the band shows in HubSpot.'],
   done:'Band lands in both tools and starts the right path for all three test people.',
@@ -3978,10 +3978,10 @@ const HBD_EXPLAIN = {
   why:'When someone books or has a call, the automatic emails must stop, otherwise they get "book a call" emails after speaking to us. And sales outcomes tell us why people drop out.',
   steps:[
    'Alex: every booking uses the HubSpot meeting link (success-bayuti), so it creates a meeting on the contact.',
-   'Fofee: a HubSpot workflow sends a webhook to Customer.io when a meeting is booked (call_booked).',
+   'a HubSpot workflow sends a webhook to Customer.io when a meeting is booked (call_booked).',
    'Alex: after each call, sales pick the outcome from a dropdown: completed, no show or no answer (call_outcome). If lost, pick lost_reason: price, area, timing, partner, not ready, other.',
-   'Fofee: the outcome is sent to Customer.io as call_completed or call_no_show.',
-   'Fofee: in Customer.io, call_booked exits Flow 1; call_no_show starts the rebook nudge.'],
+   'the outcome is sent to Customer.io as call_completed or call_no_show.',
+   'in Customer.io, call_booked exits Flow 1; call_no_show starts the rebook nudge.'],
   test:['Book a test call: Flow 1 emails stop within 5 minutes.','Mark the test call as a no show: the rebook email arrives.'],
   done:'Booking a test call stops Flow 1 within 5 minutes, and every outcome lands in Customer.io.',
   watch:['Sales must log the outcome the same day, or the person gets stuck.','Calls booked any other way (phone, WhatsApp) must still be logged as a meeting.']
@@ -3989,11 +3989,11 @@ const HBD_EXPLAIN = {
  'HB-D7': {
   why:'These five problems came out of the 3 Nov audit of 904 home buyer contacts. Each one breaks something downstream: emails with the wrong city, no lead source, or ads Meta cannot learn from.',
   steps:[
-   'Omar: replace the free text city field with a dropdown on every form, using the same city list as city_slug.',
-   'Fofee: map primary_lead_source from the UTMs (see HB-D3).',
-   'Omar: set deposit_status and home_buyer_funnel_stage from one rule, so they stop disagreeing.',
-   'Omar: add the Lead event to the Meta Pixel on form submit (today it only sends PageView).',
-   'Omar: switch off HubSpot tracking on staging, so test visits stop counting.'],
+   'replace the free text city field with a dropdown on every form, using the same city list as city_slug.',
+   'map primary_lead_source from the UTMs (see HB-D3).',
+   'set deposit_status and home_buyer_funnel_stage from one rule, so they stop disagreeing.',
+   'add the Lead event to the Meta Pixel on form submit (today it only sends PageView).',
+   'switch off HubSpot tracking on staging, so test visits stop counting.'],
   test:['One week after the fixes, check 50 new contacts: city from the list, lead source filled, deposit status and stage agree.','In Meta Events Manager, a test form submit shows a Lead event.'],
   done:'All five fixed and the 50 contact check is clean.',
   watch:['Old contacts keep their free text city until cleaned: list the worst ones for Omar to tidy.']
@@ -4001,12 +4001,12 @@ const HBD_EXPLAIN = {
  'HB-D8': {
   why:'Two tools sending marketing means people get the same message twice, unsubscribes that only work in one place, and HubSpot marketing contacts we pay for. From now on Customer.io sends every marketing message; HubSpot is the CRM only.',
   steps:[
-   'Fofee: in HubSpot, go to Automation, then Workflows. Switch off every workflow that sends a marketing email or adds people to a marketing list. Keep the ones that only send webhooks to Customer.io or create sales tasks.',
-   'Fofee: Marketing, then Email: unschedule every scheduled email and newsletter.',
-   'Fofee: Marketing, then Forms: on every form, set the follow up email to none (the Quick Score form only stores the lead).',
-   'Fofee: any HubSpot list used for sending gets rebuilt as a data driven segment in Customer.io (for example the 904 home buyer leads).',
-   'Fofee: once Customer.io is sending, set contacts to non marketing in HubSpot so we stop paying for marketing contacts.',
-   'Fofee: unsubscribes stay in step both ways (see HB-D1), so someone who unsubscribes in Customer.io is never emailed from anywhere.'],
+   'in HubSpot, go to Automation, then Workflows. Switch off every workflow that sends a marketing email or adds people to a marketing list. Keep the ones that only send webhooks to Customer.io or create sales tasks.',
+   'Marketing, then Email: unschedule every scheduled email and newsletter.',
+   'Marketing, then Forms: on every form, set the follow up email to none (the Quick Score form only stores the lead).',
+   'any HubSpot list used for sending gets rebuilt as a data driven segment in Customer.io (for example the 904 home buyer leads).',
+   'once Customer.io is sending, set contacts to non marketing in HubSpot so we stop paying for marketing contacts.',
+   'unsubscribes stay in step both ways (see HB-D1), so someone who unsubscribes in Customer.io is never emailed from anywhere.'],
   test:['For a test home buyer, every message in their HubSpot timeline after go live comes from Customer.io, none from HubSpot.','Submit the Quick Score: no HubSpot follow up email arrives.'],
   done:'No HubSpot workflow, form or scheduled email sends marketing, and the switch off dates are in the comments.',
   watch:['Switch workflows off, never delete them, so they can come back if needed.','Do not switch off webhook workflows: they feed Customer.io (calls, stages, keys).']
@@ -4014,11 +4014,11 @@ const HBD_EXPLAIN = {
  'HB-D9': {
   why:'The grow lane follows people inside the app: checks, bank, first investment, monthly plan. From HubSpot today: 29 KYC verified, 32 appropriateness tests done, SCA false for everyone, 11 bank accounts added, 8 invested, and recurring_mandate empty. Most of these steps are not tracked as events yet, so we cannot nudge people at the right moment.',
   steps:[
-   'Omar: app_installed comes from AppsFlyer only (the app tracking code), never also from Firebase or the backend, so installs are not counted twice.',
-   'Omar: the backend sends every other event to Customer.io and HubSpot (never from the app itself, because money events must be trusted): grow_plan_chosen, kyc_passed, investment_completed, mandate_created, dividend_paid, auto_reinvest_on, target_reached.',
-   'Fofee: create the new properties in HubSpot: home_deposit_target, plan_monthly_amount, auto_reinvest_on, plan_progress_pct.',
-   'Omar: plan_progress_pct is worked out monthly by the backend.',
-   'Omar: check why SCA shows false for everyone in HubSpot, and fill recurring_mandate_active from Mangopay (it is empty today).'],
+   'app_installed comes from AppsFlyer only (the app tracking code), never also from Firebase or the backend, so installs are not counted twice.',
+   'the backend sends every other event to Customer.io and HubSpot (never from the app itself, because money events must be trusted): grow_plan_chosen, kyc_passed, investment_completed, mandate_created, dividend_paid, auto_reinvest_on, target_reached.',
+   'create the new properties in HubSpot: home_deposit_target, plan_monthly_amount, auto_reinvest_on, plan_progress_pct.',
+   'plan_progress_pct is worked out monthly by the backend.',
+   'check why SCA shows false for everyone in HubSpot, and fill recurring_mandate_active from Mangopay (it is empty today).'],
   test:['One test person goes through every step in the app; each event shows in Customer.io and HubSpot within 15 minutes.'],
   done:'Every step in the table fires for the test person, and the counts in HubSpot start moving.',
   watch:['Money events only come from the backend.','Keep the risk warning on every grow lane message (SJ).']
@@ -4028,7 +4028,7 @@ const HBD_EXPLAIN = {
   steps:[
    'Alex: every home submitted creates a deal in the home buyer pipeline.',
    'Alex: sales record the review outcome and a reason code (property_review_outcome).',
-   'Fofee: a HubSpot workflow sends stage_changed to Customer.io each time the deal moves stage, and keys_collected at Completion.',
+   'a HubSpot workflow sends stage_changed to Customer.io each time the deal moves stage, and keys_collected at Completion.',
    'Alex: share_owned_pct is filled at completion.'],
   test:['Move a test deal through every stage: one email per stage arrives, and keys_collected fires at Completion.'],
   done:'A test deal moving through the pipeline sends one email per stage.',
@@ -4041,12 +4041,12 @@ const CIO_EXPLAIN = {
  'MCR-CIO': {
   why:'This is where every Manchester lead lands, whichever way they came in. If this box is wrong, every email after it goes to the wrong people or not at all.',
   steps:[
-   'Fofee: in Customer.io, go to People and check a test lead shows city = Manchester, city_slug = manchester, all Quick Score answers, first_utm_* and first_ad_id (these come from HB-D1 to HB-D3).',
-   'Fofee: Segments, then Create segment, then Data driven. Name it "MCR · All leads". Rule: city_slug equals manchester AND quick_score exists.',
-   'Fofee: make one segment per way in, each the rule above plus first_utm_source equals meta, tiktok, google, customerio (email invite), pr, linkedin, event, webinar. Name them "MCR · Meta" and so on.',
-   'Fofee: Campaigns, then C1 Flow 1 Nurture. Trigger: event quick_score_completed. Filter: city_slug exists. This starts HB-E1.',
-   'Omar: a webhook action at the top of C1 sends the person to HubSpot (create or update contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle stage lead).',
-   'Fofee: Integrations, then Meta and TikTok audience sync: add "MCR · All leads" as an exclusion audience on the Manchester ads, so we stop paying to show ads to people we already have.'],
+   'in Customer.io, go to People and check a test lead shows city = Manchester, city_slug = manchester, all Quick Score answers, first_utm_* and first_ad_id (these come from HB-D1 to HB-D3).',
+   'Segments, then Create segment, then Data driven. Name it "MCR · All leads". Rule: city_slug equals manchester AND quick_score exists.',
+   'make one segment per way in, each the rule above plus first_utm_source equals meta, tiktok, google, customerio (email invite), pr, linkedin, event, webinar. Name them "MCR · Meta" and so on.',
+   'Campaigns, then C1 Flow 1 Nurture. Trigger: event quick_score_completed. Filter: city_slug exists. This starts HB-E1.',
+   'a webhook action at the top of C1 sends the person to HubSpot (create or update contact, which_city = Manchester, primary_lead_source from the UTM, lifecycle stage lead).',
+   'Integrations, then Meta and TikTok audience sync: add "MCR · All leads" as an exclusion audience on the Manchester ads, so we stop paying to show ads to people we already have.'],
   test:['Take the Quick Score as a test person through a Meta test link.','Within 15 minutes: they are in "MCR · All leads" and "MCR · Meta", HB-E1 is in their Activity log, and HubSpot has the contact with Manchester and source meta.'],
   done:'The Manchester segment counts match HubSpot within 1%, and every test person got HB-E1.',
   watch:['Never build segments on free text city: use city_slug only.','Data driven segments update on their own; manual segments do not. Use data driven.']
@@ -4054,10 +4054,10 @@ const CIO_EXPLAIN = {
  'HB-M2': {
   why:'One master email layout means a new email takes an hour, not a day, and every email looks the same and carries the same footer, unsubscribe link and risk warning.',
   steps:[
-   'Fofee: Content, then Layouts, then New layout. Build the frame once: logo, body area, footer with the company line ("Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039)") and the unsubscribe link.',
-   'Fofee: Content, then Snippets: make one snippet per block (hero, big number, steps, FAQ, quote, video, button, risk warning).',
-   'Fofee: each email on the board uses this layout and drops in the blocks its card lists.',
-   'Fofee: the words come from Copy library snippets (for example {{snippets.HB_E1_subject}}), never typed into the email.'],
+   'Content, then Layouts, then New layout. Build the frame once: logo, body area, footer with the company line ("Bayuti is a trading name of Elite Capital and Management Services Limited, regulated by the FCA (FRN 822039)") and the unsubscribe link.',
+   'Content, then Snippets: make one snippet per block (hero, big number, steps, FAQ, quote, video, button, risk warning).',
+   'each email on the board uses this layout and drops in the blocks its card lists.',
+   'the words come from Copy library snippets (for example {{snippets.HB_E1_subject}}), never typed into the email.'],
   test:['Send one test email built from the layout to Gmail, Outlook and an iPhone: it reads well on all three.','The unsubscribe link works and the footer shows.'],
   done:'The layout and blocks are set up, and HB-E1 is built from them.',
   watch:['Dark mode: check the logo and buttons on a phone in dark mode.','Keep the risk warning block in every email that mentions investing.']
@@ -4065,10 +4065,10 @@ const CIO_EXPLAIN = {
  'HB-M3': {
   why:'Emails and pages quote each city\'s numbers (rent, price, ten years of rent, 10% home deposit). Keeping them in one Customer.io Collection means one monthly update changes every email at once.',
   steps:[
-   'Fofee: Data and Integrations, then Collections, then New collection. Name it cities.',
-   'Fofee: one row per city, columns: city_slug, city, avg_rent, ftb_price, ten_years_rent, home_deposit_10pct, ons_month.',
-   'Fofee: in emails, read a value with {% assign c = collections.cities | where: "city_slug", customer.city_slug | first %} then {{ c.ten_years_rent }}.',
-   'Fofee: set a monthly calendar reminder for the ONS release and update the rows the same day.'],
+   'Data and Integrations, then Collections, then New collection. Name it cities.',
+   'one row per city, columns: city_slug, city, avg_rent, ftb_price, ten_years_rent, home_deposit_10pct, ons_month.',
+   'in emails, read a value with {% assign c = collections.cities | where: "city_slug", customer.city_slug | first %} then {{ c.ten_years_rent }}.',
+   'set a monthly calendar reminder for the ONS release and update the rows the same day.'],
   test:['Preview HB-E5 for a Manchester test person: the numbers match the Manchester row.','Change one number in the collection and preview again: the email changes.'],
   done:'All 11 cities are in the collection with this month\'s ONS figures.',
   watch:['Always show the ONS month in the email footnote.','Numbers as numbers, without the £ sign; the email adds the £.']
@@ -4077,9 +4077,9 @@ const CIO_EXPLAIN = {
   why:'Web push reaches people who do not open emails. Each email has one push partner with its own short words.',
   steps:[
    'Naveed: confirm the web push tool and connect it to Customer.io (Channels, then Push).',
-   'Omar: add the opt in prompt on the landing pages and score page, after the first useful moment (never on first load). Set web_push_opt_in = true when accepted.',
-   'Fofee: in each email\'s campaign, add a Push action straight after the email, sent only if web_push_opt_in is true. Title {{snippets.<ID>_push_title}}, message {{snippets.<ID>_push_body}} (IDs are in the Copy library).',
-   'Fofee: every push link carries utm_medium=push and the email\'s utm_content.'],
+   'add the opt in prompt on the landing pages and score page, after the first useful moment (never on first load). Set web_push_opt_in = true when accepted.',
+   'in each email\'s campaign, add a Push action straight after the email, sent only if web_push_opt_in is true. Title {{snippets.<ID>_push_title}}, message {{snippets.<ID>_push_body}} (IDs are in the Copy library).',
+   'every push link carries utm_medium=push and the email\'s utm_content.'],
   test:['Opt in on a test browser, run a test person through HB-E1: the push arrives and the click shows as push_clicked in Customer.io.'],
   done:'Push pairs live for every email, with click events arriving.',
   watch:['Push titles 50 characters, messages 120.','Same quiet hours as email: 08:00 to 20:00 UK time.']
@@ -4087,10 +4087,10 @@ const CIO_EXPLAIN = {
  'HB-S1': {
   why:'SMS is only for reminders that stop no shows: calls and webinars. Nothing else goes by SMS.',
   steps:[
-   'Fofee: Channels, then SMS (Twilio): check the sender name Bayuti and the STOP handling are on.',
-   'Fofee: in C5 (calls) add two SMS actions: 1 day before and 1 hour before the call time; in C9 (webinar) one SMS 1 hour before.',
-   'Fofee: each SMS sends only if sms_consent is true (see HB-D1).',
-   'Fofee: the words come from the Copy library (Push and SMS lines).'],
+   'Channels, then SMS (Twilio): check the sender name Bayuti and the STOP handling are on.',
+   'in C5 (calls) add two SMS actions: 1 day before and 1 hour before the call time; in C9 (webinar) one SMS 1 hour before.',
+   'each SMS sends only if sms_consent is true (see HB-D1).',
+   'the words come from the Copy library (Push and SMS lines).'],
   test:['Book a test call for tomorrow with a test phone that has sms_consent: both reminders arrive.','Reply STOP: the next SMS does not send, and HubSpot shows the opt out.'],
   done:'Reminders arrive for calls and webinars, and STOP works.',
   watch:['Never send marketing by SMS.','Each SMS ends with "Reply STOP to opt out" and stays under 160 characters.']
@@ -4098,7 +4098,7 @@ const CIO_EXPLAIN = {
  'HB-T1': {
   why:'Omar and the team need the same picture of how Customer.io works, so events arrive with the right names and nobody breaks a campaign by renaming something.',
   steps:[
-   'Fofee: book one hour with Omar and Ridhima.',
+   'book one hour with Omar and Ridhima.',
    'Show: a person and their attributes; an event and its data; a segment; a campaign trigger, a wait, a branch and a goal.',
    'Show the event naming rule: object_action, past tense, lowercase with underscores (quick_score_completed, call_booked).',
    'Show how to check an event arrived: People, open the test person, Activity log.',
@@ -4110,10 +4110,10 @@ const CIO_EXPLAIN = {
  'HB-M6': {
   why:'Every email, nudge and number on this board depends on events arriving in Customer.io quickly and with the right names.',
   steps:[
-   'Omar: website: load the Customer.io JS through GTM on every page; identify on every form; track page events (page_viewed, lp_cta_clicked, quick_score_completed).',
-   'Omar: backend: send score, call and pipeline events server side with the Customer.io Track API.',
-   'Omar: HubSpot sync both ways for consent, owner, stage and call outcomes (HubSpot workflow webhooks into Customer.io; Customer.io webhooks back to HubSpot).',
-   'Omar: keep one written list of every event and its data (shared with APP-EV).',
+   'website: load the Customer.io JS through GTM on every page; identify on every form; track page events (page_viewed, lp_cta_clicked, quick_score_completed).',
+   'backend: send score, call and pipeline events server side with the Customer.io Track API.',
+   'HubSpot sync both ways for consent, owner, stage and call outcomes (HubSpot workflow webhooks into Customer.io; Customer.io webhooks back to HubSpot).',
+   'keep one written list of every event and its data (shared with APP-EV).',
    'Ridhima: plan it in the sprint and check it against the list each day before go live.'],
   test:['Three seed people go through the flow each day: every event shows in Customer.io within 15 minutes.'],
   done:'99% of events arrive within 15 minutes for a full week.',
@@ -4122,11 +4122,11 @@ const CIO_EXPLAIN = {
  'APP-EV': {
   why:'The app nudges, the "Ready to invest" count and the grow lane all need the app to tell Customer.io what each person did.',
   steps:[
-   'Omar: add the Customer.io mobile SDK to the app, and identify the person with the same id as the website (their email).',
-   'Omar: app_installed comes from AppsFlyer only (the app tracking code), forwarded to Customer.io and HubSpot. Firebase and the backend must not send it, so installs are counted once.',
-   'Omar: send each other event in the list, once, at the moment it happens: app_opened, registration_completed, bayuti_score_completed, property_submitted, property_approved, call_booked, aip_sent, kyc_passed, keys_collected.',
-   'Omar: money events (wallet, bank, investment, mandate, dividend) come from the backend, never from the phone.',
-   'Omar: register the device for push so the app nudges can reach it.',
+   'add the Customer.io mobile SDK to the app, and identify the person with the same id as the website (their email).',
+   'app_installed comes from AppsFlyer only (the app tracking code), forwarded to Customer.io and HubSpot. Firebase and the backend must not send it, so installs are counted once.',
+   'send each other event in the list, once, at the moment it happens: app_opened, registration_completed, bayuti_score_completed, property_submitted, property_approved, call_booked, aip_sent, kyc_passed, keys_collected.',
+   'money events (wallet, bank, investment, mandate, dividend) come from the backend, never from the phone.',
+   'register the device for push so the app nudges can reach it.',
    'Ridhima: check every event against the list on a test phone before go live.'],
   test:['On a test phone, go through the app: each event shows once in the test person\'s Activity log.'],
   done:'Each event is seen once in the Customer.io log for a test person.',
@@ -4175,9 +4175,9 @@ function cioGuide(b){
   else if(ch==='push') steps.push(`Fofee: add a Push action: title {{snippets.${sid}_title}}, message {{snippets.${sid}_body}}, button opens the right screen in the app (deep link from Omar).`);
   else steps.push(`Fofee: add an Email action using the master template (HB-M2), with the ${b.id} lines from the Copy library as snippets.`);
   steps.push(`Fofee: every link carries utm_source=customerio, utm_medium=${ch==='in_app'?'in_app':ch}, utm_campaign=${camp.split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g,'')}, utm_content=${b.id.toLowerCase()}.`);
-  steps.push(goal ? `Fofee: set the conversion goal to ${goal.replace(/^Goal:\s*/i,'')} within 7 days.` : 'Fofee: set the conversion goal to the next step this message asks for (the button).');
-  steps.push('Fofee: exit rule: the person leaves this campaign when call_booked happens or they unsubscribe.');
-  if(E && E.reg) steps.push('Fofee: this message talks about investing: include the risk warning block from the master template.');
+  steps.push(goal ? `Fofee: set the conversion goal to ${goal.replace(/^Goal:\s*/i,'')} within 7 days.` : 'set the conversion goal to the next step this message asks for (the button).');
+  steps.push('exit rule: the person leaves this campaign when call_booked happens or they unsubscribe.');
+  if(E && E.reg) steps.push('this message talks about investing: include the risk warning block from the master template.');
   const test = [
     `Send a test to yourself from the message editor: no {{ }} showing, every customer field has a default, links carry the UTMs.`,
     `Run a seed person through the trigger (${evs[0]||'the event in "When"'}): the message shows in their Activity log at the right time${onlyIf?', and does NOT send for a seed person who already did it':''}.`,
@@ -4216,7 +4216,7 @@ const TRACK_TO_OMAR = ['MCR-QS','APP-S1','APP-G1','APP-H1','RTI','HB-D1','HB-D2'
 
 /* ================= LOOPS AND SITUATIONS AS FULL JOURNEYS (8 Dec) ================= */
 const LCK = ['Built in Customer.io','Tested','Live'];
-const LB = (id, type, t, o) => B(id, type, t, Object.assign({owner:'Fofee', checks:LCK, due:'2026-12-15'}, o));
+const LB = (id, type, t, o) => B(id, type, t, Object.assign({owner:'Team', tester:'Tester', checks:LCK, due:'2026-12-15'}, o));
 const LOOP_SPEC = [
  {n:1, name:'Not ready, then ready', route:'Goal 3 → monthly plan → Goal 3', trig:'quick_score_completed', filter:'quick_score is less than 50', test:{quick_score:42, situation:'build'},
   m1:['Your plan to get ready','{{customer.first_name}}, here’s your plan to get ready','Your plan is ready: see what moves your score'], wait:'30 days',
@@ -4224,7 +4224,7 @@ const LOOP_SPEC = [
  {n:2, name:'Home rejected, new home sent', route:'Goal 5 → Finder → Goal 5', trig:'property_rejected', filter:'none', test:{quick_score:68},
   m1:['This one doesn’t fit (HB-E14)','This one doesn’t fit. Here’s what would.','Your home review is back: see what would fit'], wait:'3 days',
   m2:['Homes that fit your numbers','Homes that fit your numbers','New homes in your budget, picked for you'], exit:'property_submitted', goal:'Back to Goal 5 with a new home'},
- {n:3, name:'Home falls through after the application', route:'Goal 7 → Finder → Goal 5', trig:'purchase_fell_through', filter:'none (new event: sales sets it in HubSpot)', test:{quick_score:72},
+ {n:3, name:'Home falls through after the application', route:'Goal 7 → Finder → Goal 5', trig:'purchase_fell_through', filter:'none (new event: sales sets it in the admin panel)', test:{quick_score:72},
   m1:['We’re sorry, here’s what happens next','We’re sorry. Here’s what happens next.','Your application is kept. Here’s the next step'], wait:'3 days',
   m2:['Homes that fit your numbers','Homes that fit your numbers','New homes in your budget, picked for you'], exit:'property_submitted', goal:'Back to Goal 5, application kept'},
  {n:4, name:'No call after the score', route:'Goal 3 → Flow 1 Day 7 → Goal 4', trig:'quick_score_completed', filter:'quick_score is 50 or more, and no call_booked after 3 days', test:{quick_score:61},
@@ -4248,18 +4248,18 @@ const LOOP_DUE = {1:'2026-12-11',4:'2026-12-11',7:'2026-12-14',5:'2026-12-15',2:
 LOOP_SPEC.forEach(L=>{
   const p = 'LP'+L.n+'-', auto = 'LOOP '+L.n+' · '+L.name;
   const tp = JSON.stringify(Object.assign({email:'test+loop'+L.n+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester'}, L.test));
-  const T = LB(p+'T','event','Trigger · '+L.trig, {due:LOOP_DUE[L.n], q:null, when:'Starts the moment the event fires', also:'Omar (event)', what:'Automation “'+auto+'”. Trigger: '+L.trig+'. Filter: '+L.filter+'.', track:[L.trig, 'Customer.io trigger', L.trig==='purchase_fell_through'?'Sales in HubSpot, synced by Omar':'Already sent', 'Customer.io Activity shows the event on a test person'], testPerson:tp, loop:L.n});
+  const T = LB(p+'T','event','Trigger · '+L.trig, {due:LOOP_DUE[L.n], q:null, when:'Starts the moment the event fires', what:'Automation “'+auto+'”. Trigger: '+L.trig+'. Filter: '+L.filter+'.', track:[L.trig, 'Customer.io trigger', L.trig==='purchase_fell_through'?'Sales in the admin panel, sent by the backend':'Already sent', 'Customer.io Activity shows the event on a test person'], testPerson:tp, loop:L.n});
   const M1 = LB(p+'M1','email',L.m1[0], {due:LOOP_DUE[L.n], when:'The same day the trigger fires', what:'Subject: '+L.m1[1]+' · Push: '+L.m1[2], nudge:0, reg:L.reg, loop:L.n});
   const W = LB(p+'W','process','Wait '+L.wait+', then check', {due:LOOP_DUE[L.n], when:L.wait+' after '+p+'M1', what:'Time delay '+L.wait+', then a True or False branch: has '+L.exit+' happened?', loop:L.n});
   const M2 = LB(p+'M2', L.m2[2]==='(SMS)'?'sms':'email', L.m2[0], {due:LOOP_DUE[L.n], when:'After the wait, if they haven’t moved', what:(L.m2[2]==='(SMS)'?L.m2[1]:'Subject: '+L.m2[1]+' · Push: '+L.m2[2]), nudge:1, reg:L.reg, loop:L.n});
   const X = LB(p+'X','event','Exit · '+L.exit, {due:LOOP_DUE[L.n], when:'Any time they do it', what:'Exit condition: '+L.exit+'. Then: '+L.goal+'.', track:[L.exit, 'Customer.io exit condition and conversion goal', 'Fofee', 'The test person leaves the loop as soon as it happens'], loop:L.n});
   [T,M1,W,M2,X].forEach(b=>LOOPB.push(b));
   CIO_EXPLAIN[p+'T'] = {why:'Each loop is its own Automation, so people who drop get the right next step and nobody gets two flows at once.',
-    steps:['Fofee: Customer.io, Automations, Create automation, name it “'+auto+'”.',
-      'Fofee: trigger: '+(L.trig.startsWith('segment')?'Segment, '+L.trig.replace('segment: ',''):'Event, '+L.trig)+'. Filter: '+L.filter+'.',
-      'Fofee: add '+p+'M1 (email + push), then a Time delay of '+L.wait+', then a True or False branch: '+L.exit+'. False goes to '+p+'M2.',
-      'Fofee: Settings: exit condition '+L.exit+'; conversion goal '+L.exit+' within 30 days; frequency: once per person per 30 days.',
-      'Fofee: to copy for another city, Duplicate the automation and change nothing: city comes from {{customer.city}}.'],
+    steps:['Customer.io, Automations, Create automation, name it “'+auto+'”.',
+      'trigger: '+(L.trig.startsWith('segment')?'Segment, '+L.trig.replace('segment: ',''):'Event, '+L.trig)+'. Filter: '+L.filter+'.',
+      'add '+p+'M1 (email + push), then a Time delay of '+L.wait+', then a True or False branch: '+L.exit+'. False goes to '+p+'M2.',
+      'Settings: exit condition '+L.exit+'; conversion goal '+L.exit+' within 30 days; frequency: once per person per 30 days.',
+      'to copy for another city, Duplicate the automation and change nothing: city comes from {{customer.city}}.'],
     test:['Copy the test person below (button “Copy test person”), add them in Customer.io People, then send the event '+L.trig+' from their profile.','Within 5 minutes '+p+'M1 shows in their Activity. Use the automation’s “Skip delay” to jump the wait and check '+p+'M2.','Send '+L.exit.split(' ')[0]+' and check they leave the loop.'],
     done:'A test person goes in, gets both messages, and leaves on the exit event.', watch:['Never let a person sit in two loops: add “not in another loop” to every filter.'].concat(L.reg?['Regulated: the risk banner goes before anything about investing; SJ approves the copy first.']:[])};
   LOOP_J.push({lane:'loop', name:auto, sub:L.route+' · Customer.io Automation', stages:[
@@ -4276,7 +4276,7 @@ const SITB = [], SIT_J = {};
   Object.keys(SIT_SLUG).forEach((sid, k)=>{
     const S = ix[sid]; if(!S) return; const v = SIT_SLUG[sid], p = 'SIT'+(k+1)+'-';
     const Q = (S.c||[]).find(x=>x.k==='q') || null, Yb = Q && Q.c[0], Nb = Q && Q.c[1];
-    const swaps = Object.entries(S.d||{}).map(([a,b])=>a+': '+(Array.isArray(b)?b.join(' · '):b)).join(' | ');
+    const swaps = Object.entries(S.d||{}).filter(([a,b])=>!/hubspot/i.test(a+' '+b)).map(([a,b])=>a+': '+(Array.isArray(b)?b.join(' · '):b)).join(' | ');
     const tp = JSON.stringify({email:'test+'+v+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester', situation:v, quick_score:60});
     const SD = k < 6 ? '2026-12-16' : '2026-12-18';
     const A = LB(p+'S','data','Spot them · situation = '+v, {due:SD, what:'Customer.io attribute situation = "'+v+'", set from the Bayuti Score answers or the one click “What best describes you?” in Day 1.', track:['situation_set', 'Score page, Day 1 email click, app', 'Omar', 'The attribute shows on the test person'], testPerson:tp, sit:sid});
@@ -4287,10 +4287,10 @@ const SITB = [], SIT_J = {};
     const J = LB(p+'J','process','Back into the city journey', {due:SD, what:'They carry on through the City flows journey with these swaps, up to keys and the app.', sit:sid});
     [A,C,D,Y1,N1,J].forEach(b=>SITB.push(b));
     CIO_EXPLAIN[p+'S'] = {why:'One attribute decides which words every email uses, so we build one journey and it fits all twelve situations.',
-      steps:['Omar: the score page and the Day 1 “What best describes you?” click set situation = "'+v+'" on the person in Customer.io.',
-        'Fofee: Segments, Create segment, Data driven: “SIT · '+S.t+'”, rule situation equals '+v+'.',
-        'Fofee: in each email, wrap the swapped block in {% if customer.situation == "'+v+'" %} … {% endif %} so one email covers every situation.',
-        'Fofee: the decision ('+(Q?Q.t:'')+') is a True or False branch inside Flow 1, on the segment above.',
+      steps:['the score page and the Day 1 “What best describes you?” click set situation = "'+v+'" on the person in Customer.io.',
+        'Segments, Create segment, Data driven: “SIT · '+S.t+'”, rule situation equals '+v+'.',
+        'in each email, wrap the swapped block in {% if customer.situation == "'+v+'" %} … {% endif %} so one email covers every situation.',
+        'the decision ('+(Q?Q.t:'')+') is a True or False branch inside Flow 1, on the segment above.',
         'To copy for a city: nothing to do. Situation and city are separate attributes, so every city gets every situation.'],
       test:['Copy the test person below, add them in Customer.io People, then send quick_score_completed from their profile.','Preview Day 0, Day 1 and Day 5 as this person: the '+v+' swaps show.','Change situation to rent on the same person: the default words come back.'],
       done:'The '+v+' test person sees the swapped words in every email, and the yes and no branches route as on this map.', watch:['Only one situation per person: if more than one fits, use the priority order (turned down, buying together, self employed, credit, then the rest).']};
@@ -4348,7 +4348,7 @@ const tickWho = (b,c) => TEST_TICKS.includes(c) ? (b.tester||'Ridhima') : APPROV
 const tickLabel = (b,c) => APPROVERS[c] ? c : `${c} · ${tickWho(b,c)}`;
 const tickBlocked = (b,c) => { const cs = checksOf(b), i = cs.indexOf(c); if(i<=0 || isDone(b,c)) return ''; const miss = cs.slice(0,i).filter(x=>!isDone(b,x)); return miss.length ? miss[0] : ''; };
 const WITHAN = new Map();
-const checksOf = b => withAn(checksOf0(b), isVideoTask(b), isNoTest(b));
+const checksOf = b => (b && (b.loop||b.sit)) ? b.checks : withAn(checksOf0(b), isVideoTask(b), isNoTest(b));
 const checksOf0 = b => b.checks || ((b.id.startsWith('INV-') && TYPE[b.type].set==='copy') || b.type==='email' ? ['Built','Tracking live','Anouar approved','SJ approved','Live'] : CHECKSETS[TYPE[b.type].set]);
 const isDone = (b,c) => !!(ST.checks[b.id] && ST.checks[b.id][c] && ST.checks[b.id][c].v);
 const doneCount = b => checksOf(b).filter(c=>isDone(b,c)).length;
@@ -5793,13 +5793,14 @@ const DEV_GROUPS = [
  ['mcr','Manchester pages not live yet','The HTML is ready on the board. Paste into a blank WordPress page, set the slug, check the form fires.'],
  ['app','The app','Links and events the app team connects.'],
  ['cio','Loops and situations: the data they need','Runs alongside the pages. Each loop and situation in Customer.io waits for one of these events or attributes.'],
- ['city','The other cities, Bradford first','Copies of the Manchester pages with each city\u2019s numbers. The devs paste and connect; the copy comes from the City copy tab.']];
+ ['bradford','Bradford · next city','Copy approved, then the pages in three batches, then one end to end test.'],
+ ['london','London','The same five steps, two days behind Bradford.'],
+ ['birmingham','Birmingham','The same five steps, two days behind London. Other cities come after 22 Dec.']];
 // [id, group, task, done means, owner, deadline ISO, page file or link]
 const DEV_TASKS = [
  ['DEV-01','web','Fix the Almost there page','/manchester/almost-there: time says 18:00 (not 19:00), no WhatsApp promise, the correct risk warning, countdown runs to 9 Dec 18:00, CrowdtoLive® with the ®.','Omar','2026-12-08T16:00','lp/manchester-almost-there.html'],
- ['DEV-02','web','Webinar forms send webinar_registered to Customer.io','Manchester and Leicester webinar forms: one test sign up shows in Customer.io Activity with email, first_name, city_slug and the event webinar_registered.','Omar','2026-12-08T17:00',''],
- ['DEV-03','web','city_slug is right on every form','A Leicester sign up arrives as leicester, a Manchester one as manchester. One test row came through with the wrong city.','Omar','2026-12-08T17:00',''],
- ['DEV-04','web','Tell us where the Leicester form goes','One line back: HubSpot, Customer.io or WordPress, and who gets the sign ups.','Omar','2026-12-08T13:00','https://crowdtolive.bayuti.com/leicester/webinar'],
+ ['DEV-02','web','Webinar form sends webinar_registered to Customer.io','Manchester webinar form: one test sign up shows in Customer.io Activity with email, first_name, city_slug and the event webinar_registered.','Omar','2026-12-08T17:00',''],
+ ['DEV-03','web','city_slug is right on every form','A Manchester sign up arrives as manchester, a Bradford one as bradford. One test row came through with the wrong city.','Omar','2026-12-08T17:00',''],
  ['DEV-05','web','Put the calendar file online','Upload webinar.ics to the site and share the public link, so "Add to my calendar" in HB-WB3 works.','Omar','2026-12-08T17:00',''],
  ['DEV-06','web','Test the webinar flow end to end','Sign up with a test email: the thank you email HB-WB3 arrives within 5 minutes with the Zoom link.','Omar','2026-12-08T20:00',''],
  ['DEV-07','track','Customer.io tracking on crowdtolive.bayuti.com','Customer.io snippet plus ctl-cio-tracking.js in the site header. A visit shows as a page view in Customer.io with its source (organic, paid, press).','Omar','2026-12-10T17:00',''],
@@ -5817,14 +5818,26 @@ const DEV_TASKS = [
  ['DEV-19','app','Deep link for Download the app','One OneLink (AppsFlyer) that opens the store on the right phone and keeps the UTMs. Share the link so APP-E1 buttons can use it.','App team','2026-12-14T17:00',''],
  ['DEV-20','app','App events into Customer.io','signed_up, bayuti_score_completed and property_submitted arrive in Customer.io for the same person.','App team','2026-12-16T17:00',''],
  ['DEV-21','app','Download prompts','The app download prompt on the score page, email and push (APP-D1).','Omar','2026-12-17T17:00',''],
- ['DEV-23','city','Bradford pages (next city)','The full Manchester set at /bradford: /bradford, /ready, /almost-there, /plan, /calculator, /guide, /webinar. Config city = bradford, Bradford numbers, every form sends city_slug = bradford. Copy approved by Mon 14 Dec.','Omar','2026-12-16T17:00',''],
- ['DEV-22','city','London pages','The full Manchester set at /london: /london (numbers page), /ready, /almost-there, /plan, /calculator, /guide, /webinar. Config city = london, London numbers, every form sends city_slug = london.','Omar','2026-12-18T17:00',''],
- ['DEV-24','city','Birmingham and Leicester pages','The same set for both.','Omar','2026-12-21T17:00',''],
  ['DEV-26','cio','situation attribute on every lead','The score page and the Day 1 “What best describes you?” click set situation (rent, refused, faith, self_employed, joint, building, ready, credit, family, parents, new_to_uk, investor) on the person in Customer.io.','Omar','2026-12-11T17:00',''],
- ['DEV-27','cio','Call events from HubSpot to Customer.io','call_booked, call_completed and call_no_show (with no_show_count) arrive in Customer.io for the same person when sales logs them in HubSpot.','Omar','2026-12-14T17:00',''],
- ['DEV-28','cio','Home and application events from HubSpot','property_rejected, application_declined and purchase_fell_through (new) arrive in Customer.io when sales sets them in HubSpot.','Omar','2026-12-15T17:00',''],
+ ['DEV-27','cio','Call events from the admin panel to Customer.io','call_booked, call_completed and call_no_show (with no_show_count) arrive in Customer.io for the same person when sales records them in the Bayuti admin panel.','Omar','2026-12-14T17:00',''],
+ ['DEV-28','cio','Home and application events from the admin panel','property_rejected, application_declined and purchase_fell_through (new) arrive in Customer.io when sales sets them in the Bayuti admin panel.','Omar','2026-12-15T17:00',''],
  ['DEV-29','cio','last_goal and invest_opt_in attributes','last_goal updates each time a person reaches a goal; invest_opt_in is set when they opt in to growing a home deposit. Used by loops 7 and 8.','Omar','2026-12-16T17:00',''],
- ['DEV-25','city','Every other city','Tower Hamlets, Newham, Luton, Nottingham, Blackburn, Liverpool, Coventry: the same set, copied from Manchester.','Omar','2026-12-22T17:00','']];
+ ['BRD-1','bradford','Bradford copy approved','The Bradford tab in City copy shows every Today and This week piece as Approved. Pages can\u2019t start before this.','Marketing','2026-12-11T17:00',''],
+ ['BRD-2','bradford','Bradford numbers page and calculator','/bradford and /bradford/calculator live, CALC_DEFAULTS set to Bradford (rent 739, price 167000, dep 8350), calculator_used and calculator_results_requested show city_slug = bradford.','Omar','2026-12-14T17:00','lp/manchester-calculator-page.html'],
+ ['BRD-3','bradford','Bradford Ready, Almost there and Plan pages','/bradford/ready, /bradford/almost-there and /bradford/plan live with city = bradford; each form sends its event with city_slug = bradford.','Omar','2026-12-15T17:00','lp/manchester-ready.html'],
+ ['BRD-4','bradford','Bradford guide and webinar pages','/bradford/guide (with Bradford numbers in chapters 1 and 4) and /bradford/webinar live; webinar_registered and guide_viewed show city_slug = bradford.','Omar','2026-12-16T12:00','lp/manchester-guide.html'],
+ ['BRD-5','bradford','Bradford end to end test','A test person goes through all 7 Bradford pages: every event in Customer.io says bradford, no page says Manchester, every button and form works on a phone.','Omar','2026-12-16T17:00',''],
+ ['LDN-1','london','London copy approved','The London tab in City copy shows every Today and This week piece as Approved. Pages can\u2019t start before this.','Marketing','2026-12-15T17:00',''],
+ ['LDN-2','london','London numbers page and calculator','/london and /london/calculator live, CALC_DEFAULTS set to London (rent 2332, price 472000, dep 23600), calculator_used and calculator_results_requested show city_slug = london.','Omar','2026-12-16T17:00','lp/manchester-calculator-page.html'],
+ ['LDN-3','london','London Ready, Almost there and Plan pages','/london/ready, /london/almost-there and /london/plan live with city = london; each form sends its event with city_slug = london.','Omar','2026-12-17T17:00','lp/manchester-ready.html'],
+ ['LDN-4','london','London guide and webinar pages','/london/guide (with London numbers in chapters 1 and 4) and /london/webinar live; webinar_registered and guide_viewed show city_slug = london.','Omar','2026-12-18T12:00','lp/manchester-guide.html'],
+ ['LDN-5','london','London end to end test','A test person goes through all 7 London pages: every event in Customer.io says london, no page says Manchester, every button and form works on a phone.','Omar','2026-12-18T17:00',''],
+ ['BHM-1','birmingham','Birmingham copy approved','The Birmingham tab in City copy shows every Today and This week piece as Approved. Pages can\u2019t start before this.','Marketing','2026-12-17T17:00',''],
+ ['BHM-2','birmingham','Birmingham numbers page and calculator','/birmingham and /birmingham/calculator live, CALC_DEFAULTS set to Birmingham (rent 1106, price 213000, dep 10650), calculator_used and calculator_results_requested show city_slug = birmingham.','Omar','2026-12-18T17:00','lp/manchester-calculator-page.html'],
+ ['BHM-3','birmingham','Birmingham Ready, Almost there and Plan pages','/birmingham/ready, /birmingham/almost-there and /birmingham/plan live with city = birmingham; each form sends its event with city_slug = birmingham.','Omar','2026-12-21T17:00','lp/manchester-ready.html'],
+ ['BHM-4','birmingham','Birmingham guide and webinar pages','/birmingham/guide (with Birmingham numbers in chapters 1 and 4) and /birmingham/webinar live; webinar_registered and guide_viewed show city_slug = birmingham.','Omar','2026-12-22T12:00','lp/manchester-guide.html'],
+ ['BHM-5','birmingham','Birmingham end to end test','A test person goes through all 7 Birmingham pages: every event in Customer.io says birmingham, no page says Manchester, every button and form works on a phone.','Omar','2026-12-22T17:00','']
+];
 const DEV_RULES = [
  'Always use the latest file from the board (the “Open the page” button). Never edit copy: if the words look wrong, ask, don’t fix.',
  'Every page is a blank template WordPress page on crowdtolive.bayuti.com: paste the HTML, set the address, publish.',
@@ -5855,9 +5868,8 @@ const CITY_STEPS = (city, slug, nums) => ({steps:[
  watch:['The most common mistake is a page that still says manchester in the settings block: every lead then goes to the wrong city.']});
 const DEV_STEPS = {
  'DEV-01':{steps:['Open the live page crowdtolive.bayuti.com/manchester/almost-there in WordPress.','Replace the whole page HTML with the latest file from the board (manchester-almost-there.html). It already has all of the fixes below.','If you edit by hand instead: time says 18:00 everywhere (not 19:00); delete any WhatsApp promise; the footer risk wording is copied exactly from the board file; the countdown setting session = 2026-12-09T18:00:00Z; CrowdtoLive® with the ®.','Publish.'],test:['Open the page on a phone: 18:00 shows, the countdown is counting down to Wednesday 18:00, no WhatsApp line.','Press “Book my seat”: the form opens and sends.'],watch:['Clear the WordPress cache after publishing, or people still see 19:00.']},
- 'DEV-02':{steps:['First, today: put the Customer.io snippet in the crowdtolive.bayuti.com site header (DEV-07 steps 1 and 2). The slot is empty, so nothing can fire until it\u2019s there. The tracking script can follow on Thursday.','Open the Manchester webinar form (crowdtolive.bayuti.com/manchester/webinar) and the Leicester one.','On submit, call Customer.io identify first with: email, first_name, city (Manchester or Leicester), city_slug (manchester or leicester), first_utm_source, first_utm_campaign.','Then send the event webinar_registered with: city_slug, session = 2026-12-09T18:00, source = the page address.','Keep the existing thank you message or redirect as it is.'],test:['Sign up on each page with a test email and ?utm_source=test.','Customer.io, People, the test email: attributes set, and webinar_registered in Activity within 1 minute.','The thank you email HB-WB3 arrives (once the automation is switched on).'],watch:['identify must come before track, or the event lands on an anonymous person and no email is sent.','Event name exactly webinar_registered, all lower case.']},
+ 'DEV-02':{steps:['First, today: put the Customer.io snippet in the crowdtolive.bayuti.com site header (DEV-07 steps 1 and 2). The slot is empty, so nothing can fire until it\u2019s there. The tracking script can follow on Thursday.','Open the Manchester webinar form (crowdtolive.bayuti.com/manchester/webinar).','On submit, call Customer.io identify first with: email, first_name, city (Manchester), city_slug (manchester), first_utm_source, first_utm_campaign.','Then send the event webinar_registered with: city_slug, session = 2026-12-09T18:00, source = the page address.','Keep the existing thank you message or redirect as it is.'],test:['Sign up with a test email and ?utm_source=test.','Customer.io, People, the test email: attributes set, and webinar_registered in Activity within 1 minute.','The thank you email HB-WB3 arrives (once the automation is switched on).'],watch:['identify must come before track, or the event lands on an anonymous person and no email is sent.','Event name exactly webinar_registered, all lower case.']},
  'DEV-03':{steps:['List every form on crowdtolive.bayuti.com (webinar pages, calculator, guide, Readiness Kit).','For each, check where city_slug comes from: the page settings, not the visitor’s typed city.','Fix any form that sends the wrong value or none.'],test:['Send one test from each form: Customer.io shows the right city_slug for that page.'],watch:['city_slug is always lower case with dashes: tower-hamlets, not Tower Hamlets.']},
- 'DEV-04':{steps:['Open crowdtolive.bayuti.com/leicester/webinar and inspect the form (or the WordPress form plugin).','Find where submissions go: HubSpot form, Customer.io, a WordPress plugin, or email.','Reply in the chase thread in one line: where it goes and who can see the sign ups.'],test:['Send one test sign up and confirm it arrives where you said.'],watch:[]},
  'DEV-05':{steps:['This is the link for the HB-WB3 email. The page\u2019s own “Add it to my calendar” button works once DEV-01 puts the board file live (it builds the file itself); the old live page has it as a dead link.','Download the calendar file: '+BASE+'webinar.ics','Upload it to WordPress, Media, Add new.','Copy the file’s public address and post it in the chase thread.'],test:['Open the address on an iPhone and on Android: it offers to add “Your Guide to Homebuying, live” on Wed 9 Dec at 18:00 with the Zoom link.'],watch:['Upload the file as it is; don’t rename it to .txt.']},
  'DEV-06':{steps:['Run tonight, as soon as DEV-01, 02, 03 and 05 are done, so there\u2019s a full day to fix anything before 18:00 tomorrow.','Sign up on /manchester/webinar with a new test email.','Wait 5 minutes and check the inbox.','Click the Zoom button in the email and the calendar link.'],test:['The thank you email arrives within 5 minutes, the Zoom link opens the registration, the calendar file adds the event at 18:00.'],watch:['If nothing arrives: check Customer.io Activity for the person first. No event = form problem (DEV-02); event but no email = automation not switched on.']},
  'DEV-07':{steps:['In Customer.io, Data Pipelines, Sources, JavaScript: copy the snippet (it has the write key).','WordPress, the site header (theme settings or a header plugin): paste the snippet before </head>.','Right after it, add the tracking script: download '+BASE+'ctl-cio-tracking.js, upload it to the site, and load it with <script src=".../ctl-cio-tracking.js" defer><\/script>.','If the site has a cookie banner, load both only after the visitor accepts analytics cookies.'],test:['Open crowdtolive.bayuti.com/?utm_source=test&utm_campaign=devtest. In Customer.io, Data Pipelines, the JavaScript source shows the page call with first_touch_source = test.','Open the site again from a Google search: the page call shows organic.'],watch:['Load the snippet once only: two snippets send every event twice.']},
@@ -5875,14 +5887,25 @@ const DEV_STEPS = {
  'DEV-19':{steps:['In AppsFlyer, OneLink, create one link for the Bayuti app: iPhone goes to App Store id6739215991, Android to com.workable.bayuti, desktop to bayuti.com.','Turn on passing the UTM parameters through (utm_source, utm_medium, utm_campaign, utm_content).','Post the link in the chase thread.'],test:['Open the link on an iPhone and an Android phone: each opens the right store. After install, AppsFlyer shows the test UTM.'],watch:['One link for everything; the UTMs change per email, the link doesn’t.']},
  'DEV-20':{steps:['In the app backend, send these to Customer.io for the logged in person (same email as the website): signed_up, bayuti_score_completed (with score and band), property_submitted.','Use the Customer.io Track API with the person’s email as the ID.'],test:['Sign up in the app with a test email, take the Bayuti Score, submit a property: all three events show on that person in Customer.io.'],watch:['Same ID as the website (email), or one person becomes two.']},
  'DEV-21':{steps:['Score page: add the download the app block (App Store and Google Play badges) under the result, using the DEV-19 link.','The email and push buttons use the same link; the email copy is already on the board (APP-E1).'],test:['Finish the score on a phone: the badge opens the right store.'],watch:[]},
- 'DEV-22':CITY_STEPS('London','london','city London, rent 2332, price 472000, dep 23600'),
- 'DEV-23':CITY_STEPS('Bradford','bradford','city Bradford, rent 739, price 167000, dep 8350'),
- 'DEV-24':{steps:['Same steps as Bradford (DEV-23), once for Birmingham (birmingham: rent 1106, price 213000) and once for Leicester (leicester: rent 1020, price 211000).','Leicester already has /leicester/webinar: keep it, only add the other 6 pages.'],test:['Same tests as Bradford, for both cities.'],watch:[]},
- 'DEV-25':{steps:['Same steps as Bradford (DEV-23), once per city: tower-hamlets, newham, luton, nottingham, blackburn, liverpool, coventry.','Each city’s numbers are on its tab in City flows.'],test:['Same tests, per city: every event shows that city’s city_slug.'],watch:['Do them one city at a time and test each before starting the next.']},
  'DEV-26':{steps:['On the score page, after the result, show “What best describes you?” with the 12 options (the list is in the Situations tab).','On click, call identify with situation = the value (rent, refused, faith, self_employed, joint, building, ready, credit, family, parents, new_to_uk, investor).','Do the same for the link click in the Day 1 email (a link with ?situation=value that the page reads and sends).'],test:['Pick “Buying with a partner” as a test person: Customer.io shows situation = joint on them.'],watch:['One value per person; a new click replaces the old one.']},
- 'DEV-27':{steps:['In HubSpot, when sales logs a meeting as booked, completed or no show, send it to Customer.io for the same email: call_booked, call_completed, call_no_show.','Keep a count on the person: no_show_count (add 1 on each no show).','Use a HubSpot workflow with a webhook to the Customer.io Track API.'],test:['Log a test meeting as a no show twice for a test contact: two call_no_show events and no_show_count = 2 in Customer.io.'],watch:[]},
- 'DEV-28':{steps:['Same as DEV-27, for three deal changes in HubSpot: property rejected, application declined, purchase fell through.','Send property_rejected, application_declined and purchase_fell_through to Customer.io for the same email.','purchase_fell_through is new: sales needs one new deal stage or property in HubSpot to set it.'],test:['Move a test deal through each change: each event shows in Customer.io.'],watch:[]},
- 'DEV-29':{steps:['Each time a person reaches a goal (score done, call done, home approved, application, keys), set last_goal on them in Customer.io (g3, g4, g5, g6, g7).','When a person opts in to growing a home deposit, set invest_opt_in = true.'],test:['Walk a test person to the score and a call: last_goal = g4.'],watch:[]}
+ 'DEV-27':{steps:['In the Bayuti admin panel, when sales records a call as booked, completed or no show, the backend sends it to Customer.io for the same email: call_booked, call_completed, call_no_show.','Keep a count on the person: no_show_count (add 1 on each no show).','Send from the backend with the Customer.io Track API, never from the app or the browser.'],test:['Record a test call as a no show twice for a test person: two call_no_show events and no_show_count = 2 in Customer.io.'],watch:['Use the person\u2019s email as the ID, the same as the website and the app.']},
+ 'DEV-28':{steps:['Same as DEV-27, for three changes sales makes in the admin panel: home rejected, application declined, purchase fell through.','The backend sends property_rejected, application_declined and purchase_fell_through to Customer.io for the same email.','purchase_fell_through is new: the admin panel needs one new status for it.'],test:['Set each status on a test case: each event shows in Customer.io.'],watch:[]},
+ 'DEV-29':{steps:['Each time a person reaches a goal (score done, call done, home approved, application, keys), set last_goal on them in Customer.io (g3, g4, g5, g6, g7).','When a person opts in to growing a home deposit, set invest_opt_in = true.'],test:['Walk a test person to the score and a call: last_goal = g4.'],watch:[]},
+ 'BRD-1':{steps:['Open the City copy tab, Bradford.','Every piece in Today and This week moves to Approved.','Tell the devs in the chase thread that Bradford is ready.'],test:['The Bradford tab shows Approved on every Today and This week row.'],watch:['If one piece is late, the pages that use it wait; the others can go ahead.']},
+ 'BRD-2':{steps:['Copy the latest manchester-calculator-page.html and calculator.html from the board.','In the settings, change city to bradford and CALC_DEFAULTS to rent 739, price 167000, dep 8350.','Change Manchester to Bradford in the visible text, using the approved copy from the City copy tab.','Publish at /bradford and /bradford/calculator (blank template, Custom HTML block).'],test:['Open /bradford?utm_source=test, move the sliders, send “Email me my numbers” with a test email.','In Customer.io: calculator_used and calculator_results_requested with city_slug = bradford.'],watch:['The sliders start from the city numbers: check they show Bradford\u2019s rent, not Manchester\u2019s.']},
+ 'BRD-3':{steps:['Copy the latest manchester-ready.html, manchester-almost-there.html and manchester-plan.html from the board.','In each settings block, change city to bradford. On Plan, guideUrl becomes crowdtolive.bayuti.com/bradford/guide.','Change Manchester to Bradford in the visible text, using the approved copy.','Publish at /bradford/ready, /bradford/almost-there and /bradford/plan.'],test:['Open each with ?utm_source=test, press every button, send each form with a test email.','In Customer.io every event says city_slug = bradford.'],watch:['Almost there has the webinar date in its settings: use the next Bradford session date, or the shared online session.']},
+ 'BRD-4':{steps:['Copy the latest manchester-guide.html and the webinar page from the board.','Change city to bradford; put the Bradford numbers in guide chapters 1 and 4.','Publish at /bradford/guide and /bradford/webinar.'],test:['Open the guide: Bradford numbers in chapters 1 and 4, Print / PDF works.','Sign up on the webinar page with a test email: webinar_registered with city_slug = bradford.'],watch:[]},
+ 'BRD-5':{steps:['Use a new test email and ?utm_source=test.','Visit all 7 Bradford pages, press every button, send every form.','Ctrl+F Manchester on every page.'],test:['Customer.io, the test person: every event says bradford, the first_touch_source is test.','No page shows Manchester. Everything works on a phone.'],watch:['Only now set the Bradford tasks to Done and tested.']},
+ 'LDN-1':{steps:['Open the City copy tab, London.','Every piece in Today and This week moves to Approved.','Tell the devs in the chase thread that London is ready.'],test:['The London tab shows Approved on every Today and This week row.'],watch:['If one piece is late, the pages that use it wait; the others can go ahead.']},
+ 'LDN-2':{steps:['Copy the latest manchester-calculator-page.html and calculator.html from the board.','In the settings, change city to london and CALC_DEFAULTS to rent 2332, price 472000, dep 23600.','Change Manchester to London in the visible text, using the approved copy from the City copy tab.','Publish at /london and /london/calculator (blank template, Custom HTML block).'],test:['Open /london?utm_source=test, move the sliders, send “Email me my numbers” with a test email.','In Customer.io: calculator_used and calculator_results_requested with city_slug = london.'],watch:['The sliders start from the city numbers: check they show London\u2019s rent, not Manchester\u2019s.']},
+ 'LDN-3':{steps:['Copy the latest manchester-ready.html, manchester-almost-there.html and manchester-plan.html from the board.','In each settings block, change city to london. On Plan, guideUrl becomes crowdtolive.bayuti.com/london/guide.','Change Manchester to London in the visible text, using the approved copy.','Publish at /london/ready, /london/almost-there and /london/plan.'],test:['Open each with ?utm_source=test, press every button, send each form with a test email.','In Customer.io every event says city_slug = london.'],watch:['Almost there has the webinar date in its settings: use the next London session date, or the shared online session.']},
+ 'LDN-4':{steps:['Copy the latest manchester-guide.html and the webinar page from the board.','Change city to london; put the London numbers in guide chapters 1 and 4.','Publish at /london/guide and /london/webinar.'],test:['Open the guide: London numbers in chapters 1 and 4, Print / PDF works.','Sign up on the webinar page with a test email: webinar_registered with city_slug = london.'],watch:[]},
+ 'LDN-5':{steps:['Use a new test email and ?utm_source=test.','Visit all 7 London pages, press every button, send every form.','Ctrl+F Manchester on every page.'],test:['Customer.io, the test person: every event says london, the first_touch_source is test.','No page shows Manchester. Everything works on a phone.'],watch:['Only now set the London tasks to Done and tested.']},
+ 'BHM-1':{steps:['Open the City copy tab, Birmingham.','Every piece in Today and This week moves to Approved.','Tell the devs in the chase thread that Birmingham is ready.'],test:['The Birmingham tab shows Approved on every Today and This week row.'],watch:['If one piece is late, the pages that use it wait; the others can go ahead.']},
+ 'BHM-2':{steps:['Copy the latest manchester-calculator-page.html and calculator.html from the board.','In the settings, change city to birmingham and CALC_DEFAULTS to rent 1106, price 213000, dep 10650.','Change Manchester to Birmingham in the visible text, using the approved copy from the City copy tab.','Publish at /birmingham and /birmingham/calculator (blank template, Custom HTML block).'],test:['Open /birmingham?utm_source=test, move the sliders, send “Email me my numbers” with a test email.','In Customer.io: calculator_used and calculator_results_requested with city_slug = birmingham.'],watch:['The sliders start from the city numbers: check they show Birmingham\u2019s rent, not Manchester\u2019s.']},
+ 'BHM-3':{steps:['Copy the latest manchester-ready.html, manchester-almost-there.html and manchester-plan.html from the board.','In each settings block, change city to birmingham. On Plan, guideUrl becomes crowdtolive.bayuti.com/birmingham/guide.','Change Manchester to Birmingham in the visible text, using the approved copy.','Publish at /birmingham/ready, /birmingham/almost-there and /birmingham/plan.'],test:['Open each with ?utm_source=test, press every button, send each form with a test email.','In Customer.io every event says city_slug = birmingham.'],watch:['Almost there has the webinar date in its settings: use the next Birmingham session date, or the shared online session.']},
+ 'BHM-4':{steps:['Copy the latest manchester-guide.html and the webinar page from the board.','Change city to birmingham; put the Birmingham numbers in guide chapters 1 and 4.','Publish at /birmingham/guide and /birmingham/webinar.'],test:['Open the guide: Birmingham numbers in chapters 1 and 4, Print / PDF works.','Sign up on the webinar page with a test email: webinar_registered with city_slug = birmingham.'],watch:[]},
+ 'BHM-5':{steps:['Use a new test email and ?utm_source=test.','Visit all 7 Birmingham pages, press every button, send every form.','Ctrl+F Manchester on every page.'],test:['Customer.io, the test person: every event says birmingham, the first_touch_source is test.','No page shows Manchester. Everything works on a phone.'],watch:['Only now set the Birmingham tasks to Done and tested.']}
 };
 const DEV_WHEN = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5); };
 function devDue(iso, s){ if(s==='done') return ['ok','Done']; const h = (new Date(iso).getTime()-Date.now())/36e5; if(h<0) return ['late','Late']; if(h<24) return ['soon','Due today']; if(h<72) return ['near','Due soon']; return ['far','']; }
@@ -5939,7 +5962,7 @@ function viewSitFlowOld(F){
   const id = ST.sfSel || CF_SITS[0], S = IX(id), grp = IX('sits');
   const tabs = CF_SITS.filter(x=>IX(x)).map(x=>`<button type="button" class="ct-tab${x===id?' on':''}" data-sfsel="${x}" aria-pressed="${x===id}">${esc(IX(x).t)}</button>`).join('');
   if(!S) return '';
-  const dd = Object.entries(S.d||{}).map(([k,v])=>`<div class="sf-c"><b>${esc(k)}</b><small>${esc(Array.isArray(v)?v.join(' · '):v)}</small></div>`).join('');
+  const dd = Object.entries(S.d||{}).filter(([a,b])=>!/hubspot/i.test(a+' '+b)).map(([k,v])=>`<div class="sf-c"><b>${esc(k)}</b><small>${esc(Array.isArray(v)?v.join(' · '):v)}</small></div>`).join('');
   const how = grp && grp.d ? grp.d['How we know'] : '', rule = grp && grp.d ? (grp.d['More than one']||'') : '';
   return `<section class="bb-sec ct"><div class="bb-sh"><h3>Situations</h3><p>One tab per situation, the full flow: how we spot them, what changes for them, every yes and no, and where they go next. Every situation runs inside the city journey (City flows tab); only the words and the order change.</p></div>
    <div class="ct-tabs sf-tabs" role="tablist" aria-label="Situation">${tabs}</div>
@@ -5956,10 +5979,10 @@ function viewSitFlowOld(F){
 const LOOP_CIO = [
  ['loop-nr','Event: quick_score_completed (the Bayuti Score)','score under 50 (band Not ready)','1. Monthly plan email + push the same day · 2. Wait 30 days · 3. Rescore email + push · 4. Repeat monthly','score 50 or more at a rescore','Back to Goal 3 with the new band'],
  ['f3no','Event: property_rejected','none','1. "This one doesn’t fit. Here’s what would." email + push the same day · 2. Wait 3 days · 3. Homes that fit your numbers (Finder) email + push','property_submitted','Back to Goal 5 with a new home'],
- ['f3find','Event: purchase_fell_through (new event, sales sets it in HubSpot)','application kept on file','1. Sorry, here’s what happens next, email + push the same day · 2. Wait 3 days · 3. Homes that fit your numbers email + push','property_submitted','Back to Goal 5, application kept'],
+ ['f3find','Event: purchase_fell_through (new event, sales sets it in the admin panel)','application kept on file','1. Sorry, here’s what happens next, email + push the same day · 2. Wait 3 days · 3. Homes that fit your numbers email + push','property_submitted','Back to Goal 5, application kept'],
  ['n-g3','Event: quick_score_completed','score 50 or more, and no call_booked after 3 days','1. Wait 3 days · 2. Flow 1 Day 7 email + push · 3. Wait 2 days · 4. SMS: book a call','call_booked','Goal 4: a sales call'],
  ['f3cns','Event: call_no_show','second no show (no_show_count 2 or more)','1. "Pick a new time" email + push the same day · 2. Wait 7 days · 3. Back into Flow 1 Day 7','call_booked','Goal 4 when they book again'],
- ['appchk','Event: application_declined','none','1. Call from sales first (HubSpot task) · 2. Next day: Not ready plan email + push · 3. Monthly rescore, as loop 1','score 50 or more at a rescore','Back to Goal 3'],
+ ['appchk','Event: application_declined','none','1. Call from sales first (admin panel task) · 2. Next day: Not ready plan email + push · 3. Monthly rescore, as loop 1','score 50 or more at a rescore','Back to Goal 3'],
  ['f6','Segment: no email click, page view or app session for 30 days','not already in another loop','1. Flow 6 re engagement emails over 3 weeks · 2. Any click returns them to the step they left (attribute last_goal)','any email click, page view or app session','Back where they left'],
  ['f8b','Event: quick_score_completed','band Nearly ready, and opted in to investing (regulated branch, risk banner first)','1. Opt in confirmation · 2. Monthly progress email + push · 3. Rescore when the home deposit target is reached','home deposit target reached','Ready, then Goal 4']];
 function viewLoopFlow(F){
@@ -5970,7 +5993,7 @@ function viewLoopFlow(F){
      <div class="lf-btns"><button type="button" class="btn" data-cpy="loop|${i}">Copy the Customer.io spec</button><button type="button" class="btn ghost" data-cpy="tp|LP${X.n}-T">Copy test person</button><button type="button" class="btn ghost" data-open="LP${X.n}-T">Open the trigger: build and test steps</button></div></div>` : `<div class="lf-btns"><button type="button" class="btn" data-cpy="loop|all">Copy the Customer.io spec for all 8</button></div>`;
   return `<section class="bb-sec ct"><div class="bb-sh"><h3>Loops</h3><p>The eight back and forth cases as full journeys, like the Manchester map. Each loop is one Customer.io Automation. Click any box for the build steps, the test steps, a test person to copy, and the ticks: built in Customer.io, tested, live.</p></div>
    <div class="ct-tabs sf-tabs" role="tablist" aria-label="Loop">${tabs}</div>
-   <div class="ct-nums"><span><b>${bl.length}</b>boxes</span><span><b>${built}/${bl.length}</b>built in Customer.io</span><span><b>${tested}/${bl.length}</b>tested</span><span class="ct-angle"><b>Tested by</b>Ridhima: open a box, copy the test person, follow the test steps, tick Tested</span></div>
+   <div class="ct-nums"><span><b>${bl.length}</b>boxes</span><span><b>${built}/${bl.length}</b>built in Customer.io</span><span><b>${tested}/${bl.length}</b>tested</span><span class="ct-angle"><b>How to test</b>Open a box, copy the test person, follow the test steps, tick Tested</span></div>
    ${box}</section>${viewJourney(F, all ? LOOP_J : [LOOP_J[i]], {loop:0})}`;
 }
 function viewSitFlow(F){
@@ -6106,7 +6129,7 @@ const CP_LAB = {live:'Firing', quiet:'Gone quiet', never:'Built, never fired', w
 function cpSetup(){
   const m = (ST.live||{}).meta||{}, fresh = (t, h) => t && Date.now()-new Date(t) < h*36e5;
   return [
-    ['Board takes in live data', fresh(m.roll, 1), m.roll ? 'Last added up '+ago(m.roll) : 'Omar: deploy Code v6, then run setupLive once.'],
+    ['Board takes in live data', fresh(m.roll, 1), m.roll ? 'Last added up '+ago(m.roll) : 'deploy Code v6, then run setupLive once.'],
     ['Landing pages send events', !!m.web, m.web ? 'Last hit '+ago(m.web) : 'Goes live when Omar publishes the updated landing pages.'],
     ['Customer.io sends email and push results', !!m.cio, m.cio ? 'Last hit '+ago(m.cio) : 'Customer.io: Reporting webhooks, paste the link from setupLive.'],
     ['App events arrive', !!m.app, m.app ? 'Last hit '+ago(m.app) : 'Customer.io Data Pipelines: add a webhook destination with the same link.'],
