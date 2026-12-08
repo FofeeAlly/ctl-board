@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CrowdtoLive by Bayuti//Manchester webinar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mcr-webinar-20261209@crowdtolive.bayuti.com
+DTSTAMP:20261203T163500Z
+SEQUENCE:1
+DTSTART:20261209T180000Z
+DTEND:20261209T184500Z
+SUMMARY:Manchester: your guide to homebuying (live on Zoom)
+DESCRIPTION:Join on Zoom: https://us06web.zoom.us/webinar/register/WN_ROP6n
+ KCLSaO4wjXJgWjiLg\n\n45 minutes\, free\, hosted by Anouar Adham. How co ow
+ ning works\, Manchester numbers\, a live Bayuti Score walk through and you
+ r questions answered.
+LOCATION:Zoom: https://us06web.zoom.us/webinar/register/WN_ROP6nKCLSaO4wjXJ
+ gWjiLg
+URL:https://us06web.zoom.us/webinar/register/WN_ROP6nKCLSaO4wjXJgWjiLg
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Starts in 1 hour
+END:VALARM
+END:VEVENT
+END:VCALENDAR
