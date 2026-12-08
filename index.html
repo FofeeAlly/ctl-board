@@ -928,6 +928,8 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .sf-y p,.sf-n p{margin:4px 0 6px}.sf-go{display:inline-block;margin:4px 0;font-weight:700;color:#000F96;text-decoration:none;background:#fff;border:1px solid #C9CEFF;border-radius:999px;padding:3px 10px;font-size:12.5px}
 .lf-cio{background:#000F96;color:#fff;border-radius:14px;padding:16px 18px;margin:12px 0 4px}.lf-cio h4{margin:0 0 10px;color:#2BE08F}
 .lf-cio dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px}.lf-cio dt{font-weight:800;color:#C9CEFF}.lf-cio dd{margin:0}.lf-cio small{color:#C9CEFF}
+.lf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.lf-btns .btn{background:#fff;color:#000F96;border:1.5px solid #000F96;border-radius:10px;padding:8px 14px;font-weight:700}.lf-btns .btn:not(.ghost){background:#000F96;color:#fff}.lf-cio .lf-btns .btn{background:#2BE08F;color:#000F96;border-color:#2BE08F}.lf-cio .lf-btns .btn.ghost{background:transparent;color:#fff;border-color:#C9CEFF}
+.tp-pre{background:#0B1030;color:#2BE08F;border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-all}
 .ct-tab.on{background:#000F96;border-color:#000F96;color:#fff}.ct-tab.on small{color:#C9CEFF}
 .ct-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 8px}.ct-head h3{margin:0;color:#000F96;font-size:24px}.ct-head span{color:#585C7A;font-size:13px}
 .ct-grp{background:#fff;border:1px solid #DADDF0;border-radius:16px;padding:14px 16px;margin:0 0 14px}
@@ -4208,6 +4210,96 @@ const TRACK_TO_OMAR = ['MCR-QS','APP-S1','APP-G1','APP-H1','RTI','HB-D1','HB-D2'
   meta.link = meta.links[0][1];
 })();
 
+/* ================= LOOPS AND SITUATIONS AS FULL JOURNEYS (8 Dec) ================= */
+const LCK = ['Built in Customer.io','Tested','Live'];
+const LB = (id, type, t, o) => B(id, type, t, Object.assign({owner:'Fofee', checks:LCK, due:'2026-12-15'}, o));
+const LOOP_SPEC = [
+ {n:1, name:'Not ready, then ready', route:'Goal 3 → monthly plan → Goal 3', trig:'quick_score_completed', filter:'quick_score is less than 50', test:{quick_score:42, situation:'build'},
+  m1:['Your plan to get ready','{{customer.first_name}}, here’s your plan to get ready','Your plan is ready: see what moves your score'], wait:'30 days',
+  m2:['Rescore: 30 days on','30 days on: take your Bayuti Score again','Two minutes: see if your band moved'], exit:'quick_score is 50 or more at a rescore', goal:'Back to Goal 3 with the new band'},
+ {n:2, name:'Home rejected, new home sent', route:'Goal 5 → Finder → Goal 5', trig:'property_rejected', filter:'none', test:{quick_score:68},
+  m1:['This one doesn’t fit (HB-E14)','This one doesn’t fit. Here’s what would.','Your home review is back: see what would fit'], wait:'3 days',
+  m2:['Homes that fit your numbers','Homes that fit your numbers','New homes in your budget, picked for you'], exit:'property_submitted', goal:'Back to Goal 5 with a new home'},
+ {n:3, name:'Home falls through after the application', route:'Goal 7 → Finder → Goal 5', trig:'purchase_fell_through', filter:'none (new event: sales sets it in HubSpot)', test:{quick_score:72},
+  m1:['We’re sorry, here’s what happens next','We’re sorry. Here’s what happens next.','Your application is kept. Here’s the next step'], wait:'3 days',
+  m2:['Homes that fit your numbers','Homes that fit your numbers','New homes in your budget, picked for you'], exit:'property_submitted', goal:'Back to Goal 5, application kept'},
+ {n:4, name:'No call after the score', route:'Goal 3 → Flow 1 Day 7 → Goal 4', trig:'quick_score_completed', filter:'quick_score is 50 or more, and no call_booked after 3 days', test:{quick_score:61},
+  m1:['Flow 1 Day 7: let’s talk','Your score is in. Let’s talk about your first home.','Book a free 20 minute call'], wait:'2 days',
+  m2:['SMS: book a call','SMS: Hi {{customer.first_name}}, your Bayuti Score is in. Book a free call: {link}','(SMS)'], exit:'call_booked', goal:'Goal 4: a sales call'},
+ {n:5, name:'Two call no shows', route:'Goal 4 → Flow 1 Day 7', trig:'call_no_show', filter:'no_show_count is 2 or more', test:{quick_score:64, no_show_count:2},
+  m1:['Pick a new time','We missed you. Pick a new time.','Two taps to book a new time'], wait:'7 days',
+  m2:['Flow 1 Day 7: let’s talk','Your score is in. Let’s talk about your first home.','Book a free 20 minute call'], exit:'call_booked', goal:'Goal 4 when they book again'},
+ {n:6, name:'Application declined', route:'Goal 6 → Not ready plan → Goal 3', trig:'application_declined', filter:'none', test:{quick_score:55},
+  m1:['What the decision means, and your plan','What the decision means, and your plan','Your plan to try again is ready'], wait:'30 days',
+  m2:['Rescore: 30 days on','30 days on: take your Bayuti Score again','Two minutes: see if your band moved'], exit:'quick_score is 50 or more at a rescore', goal:'Back to Goal 3'},
+ {n:7, name:'Gone quiet, then clicks', route:'Any goal → Flow 6 → back where they left', trig:'segment: no click, page view or app session for 30 days', filter:'not in another loop', test:{quick_score:58, last_goal:'g3'},
+  m1:['Still thinking about your own home?','Still thinking about your own home?','Ten years of rent, or a home of your own?'], wait:'7 days',
+  m2:['This month in your city','This month in {{customer.city}}: rent, homes, one number','What changed in {{customer.city}} this month'], exit:'any email click, page view or app session', goal:'Back where they left (last_goal)'},
+ {n:8, name:'Nearly ready grows a home deposit', route:'Goal 3 → investing → Ready → Goal 4', trig:'quick_score_completed', filter:'band Nearly ready AND invest_opt_in is true (regulated: risk banner first)', test:{quick_score:47, invest_opt_in:true}, reg:1,
+  m1:['You’re in: grow your home deposit','You’re in. Here’s how your home deposit grows.','Your monthly plan is set'], wait:'30 days',
+  m2:['Monthly progress','Your home deposit this month','See how close you are'], exit:'home deposit target reached', goal:'Ready, then Goal 4'}
+];
+const LOOPB = [], LOOP_J = [];
+LOOP_SPEC.forEach(L=>{
+  const p = 'LP'+L.n+'-', auto = 'LOOP '+L.n+' · '+L.name;
+  const tp = JSON.stringify(Object.assign({email:'test+loop'+L.n+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester'}, L.test));
+  const T = LB(p+'T','event','Trigger · '+L.trig, {q:null, when:'Starts the moment the event fires', also:'Omar (event)', what:'Automation “'+auto+'”. Trigger: '+L.trig+'. Filter: '+L.filter+'.', track:[L.trig, 'Customer.io trigger', L.trig==='purchase_fell_through'?'Sales in HubSpot, synced by Omar':'Already sent', 'Customer.io Activity shows the event on a test person'], testPerson:tp, loop:L.n});
+  const M1 = LB(p+'M1','email',L.m1[0], {when:'The same day the trigger fires', what:'Subject: '+L.m1[1]+' · Push: '+L.m1[2], nudge:0, reg:L.reg, loop:L.n});
+  const W = LB(p+'W','process','Wait '+L.wait+', then check', {when:L.wait+' after '+p+'M1', what:'Time delay '+L.wait+', then a True or False branch: has '+L.exit+' happened?', loop:L.n});
+  const M2 = LB(p+'M2', L.m2[2]==='(SMS)'?'sms':'email', L.m2[0], {when:'After the wait, if they haven’t moved', what:(L.m2[2]==='(SMS)'?L.m2[1]:'Subject: '+L.m2[1]+' · Push: '+L.m2[2]), nudge:1, reg:L.reg, loop:L.n});
+  const X = LB(p+'X','event','Exit · '+L.exit, {when:'Any time they do it', what:'Exit condition: '+L.exit+'. Then: '+L.goal+'.', track:[L.exit, 'Customer.io exit condition and conversion goal', 'Fofee', 'The test person leaves the loop as soon as it happens'], loop:L.n});
+  [T,M1,W,M2,X].forEach(b=>LOOPB.push(b));
+  CIO_EXPLAIN[p+'T'] = {why:'Each loop is its own Automation, so people who drop get the right next step and nobody gets two flows at once.',
+    steps:['Fofee: Customer.io, Automations, Create automation, name it “'+auto+'”.',
+      'Fofee: trigger: '+(L.trig.startsWith('segment')?'Segment, '+L.trig.replace('segment: ',''):'Event, '+L.trig)+'. Filter: '+L.filter+'.',
+      'Fofee: add '+p+'M1 (email + push), then a Time delay of '+L.wait+', then a True or False branch: '+L.exit+'. False goes to '+p+'M2.',
+      'Fofee: Settings: exit condition '+L.exit+'; conversion goal '+L.exit+' within 30 days; frequency: once per person per 30 days.',
+      'Fofee: to copy for another city, Duplicate the automation and change nothing: city comes from {{customer.city}}.'],
+    test:['Copy the test person below (button “Copy test person”), add them in Customer.io People, then send the event '+L.trig+' from their profile.','Within 5 minutes '+p+'M1 shows in their Activity. Use the automation’s “Skip delay” to jump the wait and check '+p+'M2.','Send '+L.exit.split(' ')[0]+' and check they leave the loop.'],
+    done:'A test person goes in, gets both messages, and leaves on the exit event.', watch:['Never let a person sit in two loops: add “not in another loop” to every filter.'].concat(L.reg?['Regulated: the risk banner goes before anything about investing; SJ approves the copy first.']:[])};
+  LOOP_J.push({lane:'loop', name:auto, sub:L.route+' · Customer.io Automation', stages:[
+    {t:'1 · They drop', q:'Did '+L.trig+' fire?', goal:'Enter the loop', cta:'Automation starts', n:[[p+'T','Fired',p+'M1','','']]},
+    {t:'2 · First message', q:'Did they act on it?', goal:L.goal, cta:L.m1[2], n:[[p+'M1','Did it',p+'X','Nothing in '+L.wait,p+'W']]},
+    {t:'3 · Wait and nudge', q:'Have they moved yet?', goal:L.goal, cta:L.m2[2]==='(SMS)'?'Book a call':L.m2[2], n:[[p+'W','Yes',p+'X','No',p+'M2'],[p+'M2','Did it',p+'X','Still no','f6']]},
+    {t:'4 · They climb back', q:'Exit: '+L.exit, goal:L.goal, cta:'Back in the main flow', z:true, n:[[p+'X','Back up','','','']]}]});
+});
+const SIT_SLUG = {'sit-rent':'rent','sit-refused':'refused','sit-faith':'faith','sit-self':'self_employed','sit-joint':'joint','sit-build':'building','sit-ready':'ready','sit-credit':'credit','sit-family':'family','sit-parents':'parents','sit-newuk':'new_to_uk','sit-investor':'investor'};
+const SITB = [], SIT_J = {};
+(function(){
+  const ix = {}; const walk = d => { if(!d || d.use) return; if(d.id) ix[d.id] = d; (d.c||[]).forEach(walk); }; DEFS.forEach(walk);
+  const tgt = c => (c||[]).map(x=>x.use ? (ix[x.use]?ix[x.use].t:x.use) : (x.t||'')).filter(Boolean).join(', ');
+  Object.keys(SIT_SLUG).forEach((sid, k)=>{
+    const S = ix[sid]; if(!S) return; const v = SIT_SLUG[sid], p = 'SIT'+(k+1)+'-';
+    const Q = (S.c||[]).find(x=>x.k==='q') || null, Yb = Q && Q.c[0], Nb = Q && Q.c[1];
+    const swaps = Object.entries(S.d||{}).map(([a,b])=>a+': '+(Array.isArray(b)?b.join(' · '):b)).join(' | ');
+    const tp = JSON.stringify({email:'test+'+v+'@bayuti.com', first_name:'Test', city:'Manchester', city_slug:'manchester', situation:v, quick_score:60});
+    const A = LB(p+'S','data','Spot them · situation = '+v, {what:'Customer.io attribute situation = "'+v+'", set from the Bayuti Score answers or the one click “What best describes you?” in Day 1.', track:['situation_set', 'Score page, Day 1 email click, app', 'Omar', 'The attribute shows on the test person'], testPerson:tp, sit:sid});
+    const C = LB(p+'C','email','What changes: '+S.t, {what:swaps, when:'Every email and push in the city journey', sit:sid});
+    const D = LB(p+'Q','process', Q?Q.t:'Do they carry on as normal?', {what:'True or False branch on the situation path.', sit:sid});
+    const Y1 = LB(p+'Y','email','Yes: '+((Yb&&Yb.s)||'carry on'), {what:'Then: '+(tgt(Yb&&Yb.c)||'carry on in the city journey'), sit:sid});
+    const N1 = LB(p+'N','email','No: '+((Nb&&Nb.s)||'nudge'), {what:'Then: '+(tgt(Nb&&Nb.c)||'a nudge, then back into the city journey'), nudge:1, sit:sid});
+    const J = LB(p+'J','process','Back into the city journey', {what:'They carry on through the City flows journey with these swaps, up to keys and the app.', sit:sid});
+    [A,C,D,Y1,N1,J].forEach(b=>SITB.push(b));
+    CIO_EXPLAIN[p+'S'] = {why:'One attribute decides which words every email uses, so we build one journey and it fits all twelve situations.',
+      steps:['Omar: the score page and the Day 1 “What best describes you?” click set situation = "'+v+'" on the person in Customer.io.',
+        'Fofee: Segments, Create segment, Data driven: “SIT · '+S.t+'”, rule situation equals '+v+'.',
+        'Fofee: in each email, wrap the swapped block in {% if customer.situation == "'+v+'" %} … {% endif %} so one email covers every situation.',
+        'Fofee: the decision ('+(Q?Q.t:'')+') is a True or False branch inside Flow 1, on the segment above.',
+        'To copy for a city: nothing to do. Situation and city are separate attributes, so every city gets every situation.'],
+      test:['Copy the test person below, add them in Customer.io People, then send quick_score_completed from their profile.','Preview Day 0, Day 1 and Day 5 as this person: the '+v+' swaps show.','Change situation to rent on the same person: the default words come back.'],
+      done:'The '+v+' test person sees the swapped words in every email, and the yes and no branches route as on this map.', watch:['Only one situation per person: if more than one fits, use the priority order (turned down, buying together, self employed, credit, then the rest).']};
+    SIT_J[sid] = [{lane:'sit', name:S.t, sub:(S.s||'')+' · situation = '+v, stages:[
+      {t:'1 · We spot them', q:'Is situation = '+v+' set?', goal:'Situation known', cta:'What best describes you?', n:[[p+'S','Set',p+'C','Not set','HB-E1']]},
+      {t:'2 · The words change', q:'Do the swaps show?', goal:'Right words, every email', cta:'Liquid swap', n:[[p+'C','Shown',p+'Q','','']]},
+      {t:'3 · The decision', q:Q?Q.t:'Carry on?', goal:'Route them', cta:'True or False branch', n:[[p+'Q','Yes',p+'Y','No',p+'N']]},
+      {t:'4 · Their path', q:'Did they move on?', goal:'Next goal', cta:'Next step', n:[[p+'Y','Did it',p+'J','',''],[p+'N','Did it',p+'J','Still no','f6']]},
+      {t:'5 · Back in the journey', q:'Carries on to keys', goal:'Keys and the app', cta:'City flows', z:true, n:[[p+'J','On to keys','','','']]}]}];
+  });
+})();
+SECTIONS.splice(3, 0, ['loops','Loops, end to end','The eight back and forth cases, each its own Customer.io Automation: trigger, messages, wait, exit. Ticks: built, tested, live.']);
+SECTIONS.splice(4, 0, ['sits','Situations, end to end','Twelve situations, one attribute each, swaps inside every email. Ticks: built, tested, live.']);
+HB.sections.loops = LOOPB; HB.sections.sits = SITB;
+
 </script>
 <script>
 
@@ -4401,6 +4493,7 @@ const TODAY = () => new Date().toISOString().slice(0,10);
 /* 30 Nov: everything that was overdue (the 27/11 deadline) moves to 3/12. Dates typed in by hand after 30 Nov 17:25 are kept. */
 const DEADLINE = '2026-12-03', DEADLINE_SET = '2026-11-24T17:34:00Z', DEADLINE_MOVED = '2026-11-30T17:25:00Z';
 const dueOf = b => { const e = ST.due[b.id];
+  if(b.loop||b.sit) return (e && e.date && e.at) ? e.date : b.due;
   if(e && e.date && e.at && e.at > URGENT_SET) return e.date;
   if(typeof mcrEmailIds==='function' && mcrEmailIds().has(b.id)) return URGENT_DUE;
   if(e && e.date && e.at && e.at > DEADLINE_MOVED) return e.date;
@@ -4592,7 +4685,7 @@ function dailyReport(){
 }
 
 /* ---------- drawer ---------- */
-function nodeOf(id){ if(typeof JOURNEY==='undefined') return null; const Js = (ST.view==='mcr' && typeof MCR_J!=='undefined') ? [MCR_J, JOURNEY] : [JOURNEY, typeof MCR_J!=='undefined'?MCR_J:[]]; for(const J of Js) for(const L of J) for(const S of L.stages) for(const n of S.n) if(n[0]===id) return {n, S, L}; return null; }
+function nodeOf(id){ if(typeof JOURNEY==='undefined') return null; const Js = ((ST.view==='mcr' && typeof MCR_J!=='undefined') ? [MCR_J, JOURNEY] : [JOURNEY, typeof MCR_J!=='undefined'?MCR_J:[]]).concat(typeof LOOP_J!=='undefined'?[LOOP_J, [].concat(...Object.values(SIT_J))]:[]); for(const J of Js) for(const L of J) for(const S of L.stages) for(const n of S.n) if(n[0]===id) return {n, S, L}; return null; }
 function findBlock(id){ for(const F of FLOWS){ const b = blocksOf(F,true).find(x=>x.id===id); if(b) return b; } return null; }
 function titleOf(b){ const E = b.msg && EMAILS[b.msg]; return E ? sampleOf(E.subject) : b.t; }
 function drawer(id){
@@ -4610,7 +4703,7 @@ function drawer(id){
     ${(()=>{ const n = nextStep(b); return n ? `<button type="button" class="btn" data-ping="${b.id}" ${ST.canWrite?'':'disabled'}>🔔 Remind ${esc(n.who)}</button><button type="button" class="btn teams-r" data-teamsr="${b.id}" title="Opens Teams with a message to ${esc(n.who)}">${TEAMS_ICON} Remind in Teams</button>` : ''; })()}</div>
    ${pend.length?`<p class="bb-pend">${pend.length} reminder${pend.length>1?'s':''} queued for the next 08:45 run.</p>`:''}
    ${jn&&!b.q?`<h5>${esc(jn.S.q)}</h5><div class="bb-yns">${yn(jn.n[1],jn.n[2],'y')}${yn(jn.n[3],jn.n[4],'n')}</div>`:''}
-   ${b.q?qPanel(b):''}${b.lp?lpPanel(b):''}${b.guide?guidePanel(b):''}${b.id==='CALC-1'&&b.build?buildPanel(b).replace('The page is built · ready for Omar','The calculator · try it here')+reviewBar(b.id,0,'The calculator'):''}${b.nudgeMsg?nudgePanel(b):''}${b.today&&!b.q?`<div class="q-today"><div><b>${b.today[0]}</b><span>${esc(b.today[2])}</span></div></div>`:''}${adsPanel(b) || adPreview(b)}${trackBox(b)}
+   ${b.q?qPanel(b):''}${b.lp?lpPanel(b):''}${b.guide?guidePanel(b):''}${b.id==='CALC-1'&&b.build?buildPanel(b).replace('The page is built · ready for Omar','The calculator · try it here')+reviewBar(b.id,0,'The calculator'):''}${b.nudgeMsg?nudgePanel(b):''}${b.today&&!b.q?`<div class="q-today"><div><b>${b.today[0]}</b><span>${esc(b.today[2])}</span></div></div>`:''}${adsPanel(b) || adPreview(b)}${trackBox(b)}${b.testPerson?`<h5>Test person for Customer.io</h5><pre class="tp-pre">${esc(b.testPerson)}</pre><button type="button" class="btn" data-cpy="tp|${b.id}">Copy test person</button>`:''}
    <h5>Comments ${notesFor(b.id).length?`(${notesFor(b.id).length})`:''}</h5>
    <ul class="bb-notes">${notesFor(b.id).map(noteItem).join('') || '<li class="nd">No comments yet. Ask a question, log a change, or leave an approval note with the date.</li>'}</ul>
    <form class="bb-nf" data-note="${b.id}"><label for="nt-${b.id}" class="sr">Add a comment</label><textarea id="nt-${b.id}" rows="2" placeholder="Comment, change log or approval note" ${ST.canWrite?'':'disabled'}></textarea><button class="btn" type="submit" ${ST.canWrite?'':'disabled'}>Add comment</button></form>
@@ -4727,7 +4820,7 @@ function render(){
   ST._lastOpen = ST.open;
   Object.keys(drafts).forEach(id=>{ const x = document.getElementById(id); if(x && x.tagName==='TEXTAREA') x.value = drafts[id][0]; });
   if(keep){ const k = document.getElementById(keep); if(k){ k.focus({preventScroll:true}); if(k.setSelectionRange && k.type==='search'){ const L=k.value.length; k.setSelectionRange(L,L); } } }
-  if(ST.view==='journey'||ST.view==='mcr'||ST.view==='cityflow') requestAnimationFrame(drawLinks);
+  if(['journey','mcr','cityflow','loopflow','sitflow'].includes(ST.view)) requestAnimationFrame(drawLinks);
   requestAnimationFrame(fillCode);
   requestAnimationFrame(()=>{ linkify(document.getElementById('bb-side')); document.querySelectorAll('#bb-main .bb-explain, #bb-main .ot-head p, #bb-main .bb-sh p').forEach(linkify); });
 }
@@ -5760,6 +5853,7 @@ function viewCityFlow(F){
   return `<section class="bb-sec ct"><div class="bb-sh"><h3>City flows</h3><p>The full Manchester journey, from the first ad to keys and the app, copied for every city. Same steps, same yes and no, same emails; the city name, pages and numbers change. Click any box to open the Manchester original.</p></div>
    <div class="ct-tabs" role="tablist" aria-label="City">${tabs}</div>
    <div class="ct-head"><h3>${esc(c[1])}</h3><span>crowdtolive.bayuti.com/${esc(c[0])} · IDs start with ${esc(c[2])}</span></div>${nums}
+   <div class="lf-btns"><button type="button" class="btn" data-cpy="city|${esc(c[0])}">Copy ${esc(c[1])}: Customer.io steps and every box</button></div>
    ${c[0]!=='manchester'?`<p class="cf-note">Copy of Manchester with ${esc(c[1])}'s numbers. Ticks and progress belong to Manchester, so they're hidden here; track ${esc(c[1])}'s copy in the City copy tab. Example rents inside steps (the 10% to 29% to 49% example) are still Manchester's until sales confirms a ${esc(c[1])} example.</p>`:''}</section>
    <div class="${c[0]!=='manchester'?'cf-copy':''}">${map}</div>`;
 }
@@ -5770,7 +5864,7 @@ function sitNode(n, depth){
   if(n.k==='q'){ const [y, no] = n.c; return `<div class="sf-q"><div class="sf-qt">◆ ${esc(n.t)}</div><div class="sf-br"><div class="sf-y"><b>Yes</b>${y&&y.s?`<p>${esc(y.s)}</p>`:''}${y?(y.c||[]).map(k=>sitNode(k, depth+1)).join(''):''}</div><div class="sf-n"><b>No</b>${no&&no.s?`<p>${esc(no.s)}</p>`:''}${no?(no.c||[]).map(k=>sitNode(k, depth+1)).join(''):''}</div></div></div>`; }
   return `<div class="sf-c k-${esc(n.k||'')}"><b>${esc(n.t||'')}</b>${n.s?`<small>${esc(n.s)}</small>`:''}${kids}</div>`;
 }
-function viewSitFlow(F){
+function viewSitFlowOld(F){
   const id = ST.sfSel || CF_SITS[0], S = IX(id), grp = IX('sits');
   const tabs = CF_SITS.filter(x=>IX(x)).map(x=>`<button type="button" class="ct-tab${x===id?' on':''}" data-sfsel="${x}" aria-pressed="${x===id}">${esc(IX(x).t)}</button>`).join('');
   if(!S) return '';
@@ -5798,19 +5892,34 @@ const LOOP_CIO = [
  ['f6','Segment: no email click, page view or app session for 30 days','not already in another loop','1. Flow 6 re engagement emails over 3 weeks · 2. Any click returns them to the step they left (attribute last_goal)','any email click, page view or app session','Back where they left'],
  ['f8b','Event: quick_score_completed','band Nearly ready, and opted in to investing (regulated branch, risk banner first)','1. Opt in confirmation · 2. Monthly progress email + push · 3. Rescore when the home deposit target is reached','home deposit target reached','Ready, then Goal 4']];
 function viewLoopFlow(F){
-  const grp = IX('loops'); const L = (grp && grp.c) || [];
-  const i = Math.min(ST.lfSel||0, L.length-1), B = L[i], tgt = B && B.c && B.c[0] && B.c[0].use ? IX(B.c[0].use) : null, cio = LOOP_CIO.find(x=>B && B.c && B.c[0] && x[0]===B.c[0].use);
-  const tabs = L.map((b,k)=>`<button type="button" class="ct-tab${k===i?' on':''}" data-lfsel="${k}" aria-pressed="${k===i}">${esc(b.t)}<small>${esc(b.s||'')}</small></button>`).join('');
-  const dd = tgt ? Object.entries(tgt.d||{}).map(([k,v])=>`<div class="sf-c"><b>${esc(k)}</b><small>${esc(Array.isArray(v)?v.join(' · '):v)}</small></div>`).join('') : '';
-  const cioBox = cio ? `<div class="lf-cio"><h4>In Customer.io: Automation “LOOP ${i+1} · ${esc(B.t.replace(/^\d+ · /,''))}”</h4><dl><dt>Trigger</dt><dd>${esc(cio[1])}</dd><dt>Filter</dt><dd>${esc(cio[2])}</dd><dt>Steps</dt><dd>${esc(cio[3])}</dd><dt>Exit when</dt><dd>${esc(cio[4])}</dd><dt>Goal (conversion)</dt><dd>${esc(cio[5])}</dd></dl><small>Frequency: one loop at a time per person; a person who enters a loop leaves the main flow until they exit.</small></div>` : '';
-  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Loops</h3><p>The eight back and forth cases: where people drop down and how we bring them back up. Each one is its own Automation in Customer.io, with a trigger, steps, an exit and a goal.</p></div>
+  const L = LOOP_SPEC, i = ST.lfSel==null ? 0 : ST.lfSel, all = i==='all';
+  const tabs = `<button type="button" class="ct-tab${all?' on':''}" data-lfsel="all">All 8<small>every loop on one map</small></button>` + L.map((x,k)=>`<button type="button" class="ct-tab${k===i?' on':''}" data-lfsel="${k}" aria-pressed="${k===i}">${x.n} · ${esc(x.name)}<small>${esc(x.route)}</small></button>`).join('');
+  const X = all ? null : L[i], bl = LOOPB.filter(b=>all || b.loop===X.n), tested = bl.filter(b=>isDone(b,'Tested')).length, built = bl.filter(b=>isDone(b,'Built in Customer.io')).length;
+  const box = X ? `<div class="lf-cio"><h4>In Customer.io: Automation “LOOP ${X.n} · ${esc(X.name)}”</h4><dl><dt>Trigger</dt><dd>${esc(X.trig)}</dd><dt>Filter</dt><dd>${esc(X.filter)}</dd><dt>Steps</dt><dd>LP${X.n}-M1 “${esc(X.m1[1])}” · wait ${esc(X.wait)} · True or False: ${esc(X.exit)} · LP${X.n}-M2 “${esc(X.m2[1])}”</dd><dt>Exit when</dt><dd>${esc(X.exit)}</dd><dt>Goal</dt><dd>${esc(X.goal)}</dd></dl>
+     <div class="lf-btns"><button type="button" class="btn" data-cpy="loop|${i}">Copy the Customer.io spec</button><button type="button" class="btn ghost" data-cpy="tp|LP${X.n}-T">Copy test person</button><button type="button" class="btn ghost" data-open="LP${X.n}-T">Open the trigger: build and test steps</button></div></div>` : `<div class="lf-btns"><button type="button" class="btn" data-cpy="loop|all">Copy the Customer.io spec for all 8</button></div>`;
+  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Loops</h3><p>The eight back and forth cases as full journeys, like the Manchester map. Each loop is one Customer.io Automation. Click any box for the build steps, the test steps, a test person to copy, and the ticks: built in Customer.io, tested, live.</p></div>
    <div class="ct-tabs sf-tabs" role="tablist" aria-label="Loop">${tabs}</div>
-   <div class="ct-head"><h3>${esc(B?B.t:'')}</h3><span>${esc(B?B.s:'')}</span></div>
-   ${cioBox}
-   <div class="sf-flow"><div class="sf-col"><span class="sf-num">1</span><h4>They drop</h4><div class="sf-c"><b>${esc(B?B.s:'')}</b><small>${esc(cio?cio[1]:'')}</small></div></div>
-    <div class="sf-col"><span class="sf-num">2</span><h4>What we send</h4>${tgt?`<div class="sf-c"><b>${esc(tgt.t)}</b><small>${esc(tgt.s||'')}</small></div>`:''}${dd}</div>
-    <div class="sf-col wide"><span class="sf-num">3</span><h4>Yes or no, and where they go</h4>${tgt?(tgt.c||[]).map(k=>sitNode(k,0)).join('')||'<div class="sf-c"><small>One step, then back into the flow.</small></div>':''}</div>
-    <div class="sf-col"><span class="sf-num">4</span><h4>They climb back</h4><div class="sf-c"><b>${esc(cio?cio[5]:'')}</b><small>Exit: ${esc(cio?cio[4]:'')}</small></div></div></div></section>`;
+   <div class="ct-nums"><span><b>${bl.length}</b>boxes</span><span><b>${built}/${bl.length}</b>built in Customer.io</span><span><b>${tested}/${bl.length}</b>tested</span><span class="ct-angle"><b>Tested by</b>Ridhima: open a box, copy the test person, follow the test steps, tick Tested</span></div>
+   ${box}</section>${viewJourney(F, all ? LOOP_J : [LOOP_J[i]], {loop:0})}`;
+}
+function viewSitFlow(F){
+  const ids = Object.keys(SIT_J), id = ST.sfSel && SIT_J[ST.sfSel] ? ST.sfSel : ids[0], k = ids.indexOf(id), S = IX(id) || {t:''}, v = SIT_SLUG[id], p = 'SIT'+(Object.keys(SIT_SLUG).indexOf(id)+1)+'-';
+  const tabs = ids.map(x=>`<button type="button" class="ct-tab${x===id?' on':''}" data-sfsel="${x}" aria-pressed="${x===id}">${esc((IX(x)||{t:x}).t)}<small>situation = ${esc(SIT_SLUG[x])}</small></button>`).join('');
+  const bl = SITB.filter(b=>b.sit===id), tested = bl.filter(b=>isDone(b,'Tested')).length, built = bl.filter(b=>isDone(b,'Built in Customer.io')).length;
+  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Situations</h3><p>Each situation as a full journey, like the Manchester map: how we spot them, what changes, the decision, their path, and back into the city journey. One Customer.io attribute (situation) drives it, so it copies to every city with no extra work.</p></div>
+   <div class="ct-tabs sf-tabs" role="tablist" aria-label="Situation">${tabs}</div>
+   <div class="ct-nums"><span><b>${bl.length}</b>boxes</span><span><b>${built}/${bl.length}</b>built in Customer.io</span><span><b>${tested}/${bl.length}</b>tested</span><span class="ct-angle"><b>In Customer.io</b>attribute situation = "${esc(v)}" · segment “SIT · ${esc(S.t)}” · Liquid {% if customer.situation == "${esc(v)}" %}</span></div>
+   <div class="lf-btns"><button type="button" class="btn" data-cpy="sit|${id}">Copy the Customer.io spec</button><button type="button" class="btn ghost" data-cpy="tp|${p}S">Copy test person</button><button type="button" class="btn ghost" data-open="${p}S">Open: build and test steps</button></div></section>
+   ${viewJourney(F, SIT_J[id], {sit:0})}`;
+}
+function cpyText(kind, arg){
+  const ex = id => { const C = CIO_EXPLAIN[id]; return C ? 'Build:\n'+C.steps.map((x,i)=>(i+1)+'. '+x).join('\n')+'\nTest:\n'+C.test.map((x,i)=>(i+1)+'. '+x).join('\n')+'\nDone when: '+C.done : ''; };
+  if(kind==='tp'){ const b = findBlock(arg); return b && b.testPerson ? b.testPerson : ''; }
+  if(kind==='loop'){ const list = arg==='all' ? LOOP_SPEC : [LOOP_SPEC[+arg]]; return list.map(X=>`LOOP ${X.n} · ${X.name} (${X.route})\nTrigger: ${X.trig}\nFilter: ${X.filter}\nLP${X.n}-M1 email + push, same day. Subject: ${X.m1[1]} · Push: ${X.m1[2]}\nWait: ${X.wait}\nTrue or False: ${X.exit}? True: exit. False: LP${X.n}-M2\nLP${X.n}-M2: ${X.m2[1]}${X.m2[2]!=='(SMS)'?' · Push: '+X.m2[2]:''}\nExit when: ${X.exit}\nGoal: ${X.goal}\nTest person: ${findBlock('LP'+X.n+'-T').testPerson}\n${ex('LP'+X.n+'-T')}`).join('\n\n----------\n\n'); }
+  if(kind==='sit'){ const S = IX(arg)||{t:arg}, n = Object.keys(SIT_SLUG).indexOf(arg)+1; const bl = SITB.filter(b=>b.sit===arg); return `SITUATION · ${S.t} (situation = ${SIT_SLUG[arg]})\n`+bl.map(b=>`${b.id} · ${b.t}\n   ${b.what||''}`).join('\n')+`\n\n${ex('SIT'+n+'-S')}`; }
+  if(kind==='city'){ const c = CT_CITIES.find(x=>x[0]===arg), d = cityData(arg); const nodes = []; MCR_J.forEach(L=>L.stages.forEach(S=>S.n.forEach(n=>{ const b = findBlock(n[0]); if(b) nodes.push(`${citySub(n[0],c,d)} · ${citySub(b.t,c,d)} · ${citySub(S.t,c,d)} · if yes: ${citySub(n[1]||'',c,d)} → ${citySub(n[2]||'end',c,d)} · if no: ${citySub(n[3]||'',c,d)} → ${citySub(n[4]||'',c,d)}`); })));
+    return `${c[1]} · copy of the Manchester journey\nPages: crowdtolive.bayuti.com/${c[0]} (+ /ready, /almost-there, /plan, /calculator, /guide, /webinar)\nNumbers: rent ${'£'+Math.round(d[3]).toLocaleString('en-GB')} · ten years ${'£'+Math.round(d[3]*120).toLocaleString('en-GB')} · first home ${'£'+Math.round(d[2]).toLocaleString('en-GB')} · 5% home deposit ${'£'+Math.round(d[2]*0.05).toLocaleString('en-GB')}\n\nIn Customer.io (10 minutes):\n1. Segments: duplicate “MCR · All leads”, rename “${c[2]} · All leads”, change the rule to city_slug equals ${c[0]}.\n2. Duplicate each “MCR · <source>” segment the same way.\n3. Automations: nothing to duplicate. Flow 1, the loops and the situations read {{customer.city}} and the city numbers from the Cities collection, so ${c[1]} leads get ${c[1]} words automatically.\n4. Add one row for ${c[0]} to the Cities collection with the numbers above.\n5. Test: copy a test person with city_slug = ${c[0]}, send quick_score_completed, preview Day 0 and Day 5: the ${c[1]} numbers show.\n\nEvery box, ${c[1]} version:\n${nodes.join('\n')}`; }
+  return '';
 }
 function viewCities(F){
   const slug = ST.citySel || 'bradford', c = CT_CITIES.find(x=>x[0]===slug) || CT_CITIES[1];
@@ -6235,7 +6344,8 @@ function onClick(e){
   if(t.dataset.clside!=null){ ST.clSide = t.dataset.clside || null; render(); if(ST.clSide) setTimeout(()=>{ const x = document.querySelector('.cs .cs-x'); if(x) x.focus(); }, 30); return; }
   if(t.dataset.citysel){ ST.citySel = t.dataset.citysel; render(); return; }
   if(t.dataset.cfsel){ ST.cfSel = t.dataset.cfsel; render(); return; }
-  if(t.dataset.lfsel){ ST.lfSel = +t.dataset.lfsel; render(); return; }
+  if(t.dataset.lfsel){ ST.lfSel = t.dataset.lfsel==='all' ? 'all' : +t.dataset.lfsel; render(); return; }
+  if(t.dataset.cpy){ const [k, a] = t.dataset.cpy.split('|'); copyText(cpyText(k, a), 'Copied. Paste it into Customer.io, a doc or Teams.', true); return; }
   if(t.dataset.sfsel){ ST.sfSel = t.dataset.sfsel; render(); return; }
   if(t.dataset.gocity){ location.hash = 'cities'; return; }
   if(t.id==='dv-chase'){ copyText(devChase(), 'Chase message copied. Paste it into Teams or WhatsApp.', true); return; }
