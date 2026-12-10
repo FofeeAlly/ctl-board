@@ -404,7 +404,7 @@ tiles:[T('CrowdtoLive®','Not a scheme. A way in.','Know where you stand. Find a
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VER=Date.now().toString(36).slice(0,6);
-const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='news_20261210b';
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261210';
 let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
 const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
 const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};
@@ -440,8 +440,8 @@ function render(){
 }
 const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
-function pull(){if(editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;ST.posts=(j.data&&j.data[COL])||{};loaded=true;render()}).catch(()=>{})}
-function save(id,data){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>{toast('Not saved: '+e.message+'. Check your connection and try again.');pull()})}
+function pull(){if(editing||Object.keys(drafts).length||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const all=(j.data&&j.data[COL])||{},pre=DAY+'_';ST.posts={};Object.keys(all).forEach(k=>{if(k.indexOf(pre)===0)ST.posts[k.slice(pre.length)]=all[k]});loaded=true;render()}).catch(()=>{})}
+function save(id,data){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id:DAY+'_'+id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>{toast('Not saved: '+e.message+'. Check your connection and try again.');pull()})}
 function ask(){const w=document.createElement('div');w.className='who';const people=['Fofee','Anouar','SJ','Darcy','Alex','Pankaj','Louise'];w.innerHTML=`<div class="whoc" role="dialog" aria-modal="true" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><p>So everyone can see who approved or changed a post. Asked once on this device.</p><div class="whog">${people.map(p=>`<button type="button" data-n="${p}">${p}</button>`).join('')}</div><form><label for="whoo">Someone else</label><input id="whoo" maxlength="30" placeholder="Your first name"><button>Go</button></form></div>`;document.body.appendChild(w);const pick=n=>{n=(n||'').trim();if(!n)return;try{localStorage.setItem('ctl-me',n)}catch(e){}w.remove();render();if(pending){const[a,b]=pending;pending=null;upd(a,b)}};w.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)});w.querySelector('form').addEventListener('submit',e=>{e.preventDefault();pick(w.querySelector('input').value)})}
 const upd=(id,o)=>{if(!me()){pending=[id,o];ask();return}ST.posts[id]=Object.assign({},gs(id),o,{at:stamp(),by:me()});render();save(id,ST.posts[id])};
 document.addEventListener('click',e=>{
