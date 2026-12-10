@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayuti social news board</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A daily social media content board for a property fintech brand: twenty news led posts across LinkedIn, Facebook, Instagram, TikTok and a homebuyer story strand, scheduled across a 24 hour cycle. Each card has the post copy with copy and edit buttons, a shared approval status and team notes, a visual spec or ready made post tiles, and news sources. Like a newsroom planning wall or a social media content calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a punchy start up newsroom, built to ship today, not to admire
+   IDEA: the planning wall of a newsroom, one 24 hour strip and a column per channel
+   PICTURE: the cycle timeline with every post pinned to its slot, then cards with real post tiles
+   COLOUR and TYPE: Bayuti navy #000F96 field, green #00A569 accent, neon blue glow; Manrope 800/600/400
+   LAYOUT: timeline band, news hooks, channel filter, card grid that stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F0F1FA,#070B33);--card:light-dark(#fff,#0E1450);--ink:light-dark(#1A1A2E,#EEF0FF);--mute:light-dark(#555a75,#AEB3D8);--line:light-dark(#dcdff0,#232B78);--navy:#000F96;--green:#00A569;--neon:#3D6BFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;background-image:radial-gradient(900px 300px at 85% -10%,rgba(61,107,255,.55),transparent 70%)}
+.top h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.sub{color:#C9D2FF;max-width:62ch;margin:10px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.pill b{color:#5CF0B0}
+.tl{margin-top:26px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 16px 10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;height:38px}
+.row span{font-size:13px;font-weight:600;color:#C9D2FF}
+.lane{position:relative;height:2px;background:rgba(255,255,255,.18)}
+.dot{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:0;color:#000F96;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 14px rgba(92,240,176,.6)}
+.dot.done{opacity:.35;box-shadow:none}
+.hours{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;margin-top:4px}
+.hrs{position:relative;height:18px;font-size:12px;color:#9DA8E8}.hrs i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+@media(max-width:600px){.row,.hours{grid-template-columns:64px minmax(0,1fr)}.hrs i:nth-child(even){display:none}.dot{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:9px}}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Today's news board: 20 posts, one cycle</h1>
+  <p class="sub">Household debt is climbing, rates are at a three year high, and the only answer on offer is more borrowing. Bayuti tells that story on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other one: the product you did not know you wanted, and now it exists.</p>
+  <div class="meta">
+    <span class="pill">Cycle <b>Thu 10 Dec 12:00</b> to <b>Fri 11 Dec 11:59</b></span>
+    <span class="pill">4 posts per channel</span>
+    <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
+    <a class="pill" href="img/all_visuals.zip" download style="color:#fff;text-decoration:none">Download all visuals</a>
+    <span class="pill" id="prog">0 of 20 posted</span>
+  </div>
+  <div class="tl" aria-label="Posting timeline">
+    <div id="lanes"></div>
+    <div class="hours"><span></span><div class="hrs" id="hrs"></div></div>
+  </div>
+</div></header>
+
+<style>
+.hooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.hook{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hook b{display:block;font-size:26px;font-weight:800;color:var(--navy)}
+:root[data-theme=dark] .hook b{color:#7FA0FF}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hook b{color:#7FA0FF}}
+.hook p{margin:4px 0 6px;font-size:15px}.hook a{font-size:13px;color:var(--mute)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The story: Britain runs on debt, and the gap keeps widening</h2>
+  <p class="note">Checked on 10 December 2026. Recheck any figure before you post it after Friday.</p>
+  <div class="hooks" id="hooks"></div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.bar button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.bar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:20px}
+.card.done{opacity:.55}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--mute)}
+.tag{padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.time{font-size:22px;font-weight:800;color:var(--ink);white-space:nowrap}
+.card h3{font-size:20px;font-weight:800}
+.copy{white-space:pre-wrap;font-size:15px;background:light-dark(#F6F7FD,#0A0F3F);border-radius:12px;padding:12px 14px;max-height:320px;overflow:auto;margin:0}
+.spec{font-size:14px;color:var(--mute);margin:0}.spec b{color:var(--ink)}
+.flag{font-size:13px;font-weight:600;padding:6px 10px;border-radius:10px;background:light-dark(#E7F8F0,#0B3A2A);color:light-dark(#0B6B47,#7FE9BE)}
+.flag.p{background:light-dark(#FFF1DC,#3D2A07);color:light-dark(#8A4B00,#FFCB7A)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:800}
+.acts label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.acts input{width:22px;height:22px;accent-color:var(--green)}
+.src{font-size:12px;color:var(--mute)}.src a{color:inherit}
+.stl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.stl select,.stl textarea,.ed{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.ed{min-height:260px;width:100%;white-space:pre-wrap}
+.acts button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ro{background:#FFF1DC;color:#8A4B00;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.tiles{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The posts</h2>
+  <p class="note">Visual tiles are drawn at post size; Download any image under its card, or all of them at the top. Cards marked "Sign off first" describe how Bayuti or CrowdtoLive® works, so they go to Anouar, then SJ, before posting.</p>
+  <div class="bar" id="bar" role="group" aria-label="Filter by channel"></div>
+  <p class="ro" id="ro" hidden>Saving is paused. Refresh the page and try again.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tile{flex:none;scroll-snap-align:start;width:216px;aspect-ratio:4/5;border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;font-family:Manrope,sans-serif;color:#fff;background:#000F96;background-image:radial-gradient(260px 200px at 100% 0%,rgba(61,107,255,.75),transparent 70%)}
+.tile.s{aspect-ratio:9/16}
+.tile.g{background:#00A569;background-image:radial-gradient(260px 200px at 100% 0%,rgba(92,240,176,.7),transparent 70%)}
+.tile.l{background:#F0F1FA;color:#000F96;background-image:none;border:1px solid #dcdff0}
+.tile .k{font-size:10px;font-weight:600;opacity:.85}
+.tile .bg{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.tile .bg.m{font-size:24px;line-height:1.08}
+.tile .ln{font-size:12px;line-height:1.35;font-weight:600}
+.tile .ft{font-size:9px;font-weight:600;display:flex;justify-content:space-between;gap:6px;border-top:1px solid currentColor;padding-top:7px;opacity:.9}
+.tile .bk{position:absolute;right:16px;top:18px;width:14px;height:8px;background:#5CF0B0;border-radius:2px}
+.tile.g .bk{background:#000F96}.tile.l .bk{background:#00A569}
+.tile.ph{background:#000F96 var(--ph) center/cover no-repeat;justify-content:flex-end;gap:8px}
+.tile.ph::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,15,150,0) 30%,rgba(0,15,150,.92) 78%)}
+.tile.ph>*{position:relative;z-index:1}.tile.ph>.k{position:absolute}
+.tile.ph .k{position:absolute;top:14px;left:14px;background:#5CF0B0;color:#000F96;padding:4px 9px;border-radius:99px;transform:rotate(-4deg);opacity:1;font-weight:800;box-shadow:0 0 12px rgba(92,240,176,.7)}
+.tile.ph .bg{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.tile.ph .bg u{text-decoration:none;background:linear-gradient(transparent 62%,#00A569 62%)}
+.tile.ph .bk{display:none}
+footer{color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#000F96;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
+.who{position:fixed;inset:0;z-index:30;background:rgba(0,15,150,.55);display:grid;place-items:center;padding:16px}
+.whoc{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%}.whoc h2{font-size:26px}.whoc p{color:#555a75}
+.whog{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.whoc button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#000F96;color:#fff;font:inherit;font-weight:700}
+.whoc form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.whoc label{width:100%;font-weight:600;font-size:14px}.whoc input{flex:1;min-height:44px;font:inherit;font-size:16px;border:1px solid #dcdff0;border-radius:10px;padding:0 12px}
+</style>
+<footer class="band"><div class="wrap">
+  <p>Copy follows the Bayuti rule of no dash symbols. Posts with any investing angle must carry the full prescribed risk warning and link to bayuti.com/risk-warning. Facebook group posts go out from a named team member who says they work at Bayuti, and only in groups whose rules allow it.</p>
+</div></footer>
+
+<script>
+{
+const C={li:['LinkedIn','#0A66C2','Us against the system, smart commentary'],fb:['Facebook','#1877F2','We are here for you, here is how'],ig:['Instagram','#C13584','The news, made swipeable'],tt:['TikTok','#111111','Hooks in the first second'],ctl:['CrowdtoLive®','#00A569','One story, four chapters']};
+const S={mc:['The Money Charity, July 2026','https://themoneycharity.org.uk/wp-content/uploads/2026/07/July-2026-Money-Statistics.pdf'],mc2:['OBR forecast via The Money Charity','https://themoneycharity.org.uk/wp-content/uploads/2026/06/June-2026-Money-Statistics.pdf'],te:['Trading Economics, Sept 2026','https://tradingeconomics.com/united-kingdom/consumer-credit/news/587610'],moneyfacts:['Moneyfacts via Mortgage Solutions, 3 Dec','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/03/mortgage-choice-rebounds-as-average-rates-hit-three-year-high-moneyfacts/'],ukf:['UK Finance via Moneyfacts','https://moneyfactscompare.co.uk/news/mortgages/ominous-outlook-for-mortgage-market/'],boe:['CME Group: BoE to 4%, Nov 2026','https://www.cmegroup.com/education/events/econoday/642804'],nw:['Nationwide base rate page','https://www.nationwide.co.uk/mortgages/bank-of-england-base-rate-changes-and-your-mortgage'],san:['Santander base rate page','https://www.santander.co.uk/uk/mortgages/bank-of-england-base-rate'],yfh:['Which?: Your First Home','https://www.which.co.uk/news/article/boost-for-first-time-buyers-in-the-budget-but-landlords-hit-again-aI7sp9Y1Qllo'],kf:['Knight Frank, Nov 2026','https://www.knightfrank.co.uk/research/article/2026/11/ftb-support-welcome-but-underwhelming'],rm:['Rightmove: Your First Home','https://www.rightmove.co.uk/news/?p=113835'],mai:['Mortgage AI briefing, 2 Dec','https://buttondown.com/mortgageai/archive/the-mortgage-ai-briefing-2-december-2026/'],m1:['Mortgage One, 3 Dec','https://www.mortgageonefinance.co.uk/will-mortgage-rates-go-down?googsrc=ai-uk']};
+const H=[['£67,802','Average total debt per UK household, May 2026. People in the UK owed £1,969.3 billion.','mc'],['£93,537','Where the OBR forecast takes average household debt by 2031. The gap keeps widening.','mc2'],['4%','Bank of England raised its rate in November, 8 votes to 1. Lenders are passing it on now.','boe'],['28 Dec','Santander tracker rates up 0.25% from 3 Dec; higher payments from 28 Dec. Nationwide standard rate 6.49% to 6.74% from 1 Dec.','san'],['5.97%','Average 2 year fix. 5 year: 5.98%. A three year high.','moneyfacts'],['23%','Of gross income first time buyers needed for mortgage payments by Sept 2026. Tightest since Nov 2007.','ukf'],['£2.5bn','Record net consumer credit borrowing in one month, August 2026.','te'],['2.5%','Your First Home: new builds in England, 20% government equity loan, caps. Loans from April 2027. Knight Frank expects about 1% of new build volumes a year.','yfh']];
+const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
+const P=[
+{id:'li1',ch:'li',d:'Thu',t:'12:15',h:'The plan is more debt',fmt:'Text post with one image',p:0,src:['mc','mc2','boe','moneyfacts'],
+c:`The average UK household owes £67,802.
+
+Now read the forecast. The OBR expects average household debt to reach £93,537 by 2031.
+
+That is not a warning. That is the plan.
+
+Add today's news: the base rate is back at 4%, tracker payments are rising, and the average 2 year fix is 5.97%. Every month the gap between the people who own and the people who owe gets wider.
+
+Most people feel there is nothing they can do about it. They are right that they cannot fix the system on their own.
+
+They can stop feeding it.
+
+Bayuti is Shariah compliant. No interest. Built on community, not on debt. A home you own, without owing anything.
+
+Honest question for our network: is debt now the only route to a home in Britain?
+
+#HouseholdDebt #UKHousing #IslamicFinance #Proptech #Fintech`,
+tiles:[T('UK household debt','£67,802','The average now. The forecast for 2031: £93,537.','A home you own, without owing anything.')]},
+{id:'li2',ch:'li',d:'Thu',t:'17:30',h:'Last time it was this tight was November 2007',fmt:'Text post with one image',p:0,src:['ukf','mc'],
+c:`23%.
+
+That is the share of gross income first time buyers needed for mortgage payments by September 2026, according to UK Finance. The tightest since November 2007.
+
+You remember what happened after November 2007.
+
+In nineteen years the answer has not changed. Borrow more. Stretch longer. Fix and hope. Meanwhile the average household already owes £67,802.
+
+The buyer is not the problem. A system that only knows how to lend is.
+
+At Bayuti we start with a different question: how do you get someone into a home without making them owe their way there?
+
+For first time buyers in our network: is it the deposit stopping you, or the monthly payment? Tell us in the comments. We read every one.
+
+#FirstTimeBuyers #HousingCrisis #Affordability #Proptech`,
+tiles:[T('UK Finance, Sept 2026','23%','Of gross income on mortgage payments for first time buyers. Tightest since 2007.','A home you own, without owing anything.','l')]},
+{id:'li3',ch:'li',d:'Fri',t:'08:00',h:'The answer to a debt problem? More debt.',fmt:'Document post (PDF carousel, reuse the Instagram traps slides)',p:0,src:['yfh','rm','kf'],
+c:`The headline: buy a new build with a 2.5% deposit.
+The second line: with a 20% government equity loan, plus a mortgage for the rest.
+
+So the answer to a generation priced out by debt is... two debts.
+
+Your First Home is a welcome step for some. Registration is due by the end of December, applications from February 2027, first loans from April 2027. It is capped by household income and local prices, and it is for new builds in England only. Knight Frank expects it to account for around 1% of new build volumes a year.
+
+Making the entry ticket to more debt cheaper is not the same as widening the door to ownership. Owning together is.
+
+What would actually move the needle for you: a smaller deposit, a smaller monthly, or a path that does not start with a loan?
+
+#FirstTimeBuyers #UKBudget #HousingPolicy #IslamicFinance`},
+{id:'li4',ch:'li',d:'Fri',t:'11:00',h:'Record borrowing, and a market that is shrugging',fmt:'Poll',p:0,src:['te','moneyfacts','mai'],
+c:`August 2026: UK consumers borrowed a record £2.5 billion on credit in a single month.
+December 2026: average 2 year fix 5.97%, average 5 year fix 5.98% (Moneyfacts). A three year high.
+
+When the 2 year and the 5 year cost the same, lenders are telling you something: nobody knows where this goes next.
+
+And yet the whole system asks you to bet your home on it.
+
+POLL: If you were buying this month, you would...
+Fix for 2 years
+Fix for 5 years
+Wait it out
+Skip interest altogether
+
+#HouseholdDebt #Mortgages #InterestRates #UKProperty`},
+{id:'fb1',ch:'fb',d:'Thu',t:'13:00',h:'Mortgage went up? Your 10 minute checklist',fmt:'Text post with checklist image',p:0,src:['san','nw'],
+c:`If your lender's letter landed this week, breathe. Here is what to do today.
+
+1. Find the date. Santander trackers, for example, changed rate from 3 December with new payments from 28 December. Your letter tells you yours.
+2. Check what you are on: tracker, fixed or standard variable. If your fix ends soon, put the end date in your phone today.
+3. Work out the new monthly number and move it in your budget before January, not after.
+4. If the new payment does not fit, speak to your lender or a qualified mortgage adviser. The earlier you ask, the more options you usually have.
+5. Not bought yet? Find out where you really stand. Your Bayuti Score uses your real deposit, real income and real local prices to show how ready you are to buy, and what needs to change.
+
+We are here for you. Ask your question below and our team will answer in the comments.
+
+Get the app: bayuti.com/download`,
+tiles:[T('Your 10 minute checklist','Rate went up?','1 Find the date  2 Check your deal  3 Move the number  4 Ask early  5 Know your Score','bayuti.com/download','l','m')]},
+{id:'fb2',ch:'fb',d:'Thu',t:'19:30',h:'The 2.5% deposit scheme, explained like a friend would',fmt:'Text post with explainer image',p:0,src:['yfh','rm'],
+c:`Seen the 2.5% deposit headlines? Here is the plain English version.
+
+What it is: Your First Home, a government scheme for first time buyers in England.
+What you put down: a 2.5% deposit.
+What the government lends: a 20% equity loan.
+What the bank lends: a mortgage for the rest.
+What you can buy: new builds only.
+Who qualifies: there are caps on household income and local property prices.
+When: registration due by the end of December 2026, applications from February 2027, first loans from April 2027.
+
+Our honest take: it will help some people, and it is still two lots of borrowing. If you would rather own together than owe, that is what we do at Bayuti.
+
+Questions? Ask below. No question is too basic.`,
+tiles:[T('Plain English','2.5% down','20% government loan. A mortgage for the rest. New builds only. Loans from April 2027.','Questions? Ask us below.','g','m')]},
+{id:'fb3',ch:'fb',d:'Thu',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['moneyfacts','yfh'],
+c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, I am genuinely curious.
+
+With fixed rates at a three year high and the new 2.5% deposit scheme all over the news, what is actually stopping you buying right now?
+
+A) Getting the deposit together
+B) The monthly payment
+C) Existing debts eating into everything
+D) Not wanting to take on interest
+
+I will share what this group says back here next week.`},
+{id:'fb4',ch:'fb',d:'Fri',t:'09:00',h:'Running to stand still? You are not imagining it.',fmt:'Text post with image',p:0,src:['mc','mc2','ukf'],
+c:`If it feels like you work harder every year and get nowhere, you are not imagining it.
+
+The average UK household now owes £67,802. The OBR forecast takes that to £93,537 by 2031. First time buyers need just over 23% of gross income for mortgage payments, the tightest since 2007.
+
+You cannot fix that on your own. But you can know exactly where you stand, and have a plan.
+
+Your Bayuti Score shows how ready you are to buy in your city, from your real deposit, real income and real local prices. If you are not ready yet, it gives you a plan you follow month by month.
+
+We are here for you. Get the app: bayuti.com/download
+
+Which city are you looking in? Tell us below.`,
+tiles:[T('Running to stand still?','£93,537','Average household debt forecast for 2031. Know where you stand. Get your Bayuti Score.','bayuti.com/download','','')]},
+{id:'ig1',ch:'ig',d:'Thu',t:'12:30',h:'The gap, in 60 seconds',fmt:'Carousel, 6 slides, 4:5',p:0,src:['mc','mc2','boe','moneyfacts','ukf'],
+c:`Why does it feel impossible? Here is the gap, in 60 seconds. Swipe.
+
+£67,802 owed by the average household. 4% base rate. 5.97% average 2 year fix. 23% of income on mortgage payments for first time buyers. And a forecast of £93,537 by 2031.
+
+There is another way to own a home. Shariah compliant, no interest. A home you own, without owing anything.
+
+Get your Bayuti Score: link in bio.
+
+#HouseholdDebt #UKHousing #FirstTimeBuyer #HalalFinance #MoneyTips`,
+tiles:[T('The gap, 60 seconds','£67,802','What the average UK household owes. (The Money Charity, May 2026)','1 of 6'),T('Base rate','4%','The Bank of England raised it in November. Lenders are passing it on.','2 of 6','l'),T('Average 2 year fix','5.97%','The 5 year? 5.98%. A three year high. (Moneyfacts)','3 of 6'),T('First time buyers','23%','Of gross income on mortgage payments. Tightest since 2007. (UK Finance)','4 of 6','l'),T('The forecast','£93,537','Average household debt by 2031. (OBR, via The Money Charity)','5 of 6'),T('There is another way','A home you own, without owing anything.','Shariah compliant. No interest. Get your Bayuti Score in the app.','6 of 6','g','m')]},
+{id:'ig2',ch:'ig',d:'Thu',t:'18:30',h:'Season’s greetings from your tracker',fmt:'Single image meme, 4:5',p:0,src:['san'],
+c:`Not the card anyone wanted. Tag someone who just got the letter.
+
+(Some tracker payments rise from 28 December. Check your own letter for your date.)
+
+Own together. Owe no one.
+
+#MortgageMemes #UKHousing #FirstTimeBuyer #Renting`,
+tiles:[T('Season’s greetings','Your payment goes up 28 Dec.','With love, your tracker mortgage','Own together. Owe no one.','','m')]},
+{id:'ig3',ch:'ig',d:'Thu',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['mc'],
+c:`Story 1, poll sticker: "Did your rent or mortgage go up this year?" Yes / Also yes
+Story 2, quiz sticker: "How much does the average UK household owe?" £17k / £42k / £67k (correct)
+Story 3, reveal: "£67,802. And the forecast is £93,537 by 2031."
+Story 4, link sticker: "How ready are you to buy? Get your Bayuti Score" to bayuti.com/download`,
+tiles:[T('Quick poll','Did your rent or mortgage go up this year?','Yes  /  Also yes','1 of 4','s','m'),T('Quiz','How much does the average UK household owe?','£17k  /  £42k  /  £67k','2 of 4','s l','m'),T('The answer','£67,802','And the forecast is £93,537 by 2031.','3 of 4','s'),T('Your move','How ready are you to buy?','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
+{id:'ig4',ch:'ig',d:'Fri',t:'08:30',h:'5 traps in the 2.5% deposit headline',fmt:'Carousel, 7 slides, 4:5',p:0,src:['yfh','rm','kf'],
+c:`Read this before you get excited about the 2.5% deposit headline. Swipe.
+
+1. It is new builds only.
+2. The 20% is a loan, not a gift.
+3. There are caps on income and local prices.
+4. The first loans are not until April 2027.
+5. It is small: about 1% of new build volumes a year, says Knight Frank.
+
+Prefer to own together than owe? That is Bayuti. Link in bio.
+
+Send this to a friend who sent you the headline.
+
+#FirstTimeBuyer #YourFirstHome #UKBudget #HousingTips #HalalFinance`,
+tiles:[T('Read before you get excited','5 traps in the 2.5% deposit headline','Swipe','1 of 7','','m'),T('Trap 1','New builds only.','Older homes are not in the scheme.','2 of 7','l','m'),T('Trap 2','The 20% is a loan.','A government equity loan, not a gift.','3 of 7','','m'),T('Trap 3','There are caps.','Household income and local price limits apply.','4 of 7','l','m'),T('Trap 4','The dates.','Register by end Dec. Apply Feb 2027. First loans April 2027.','5 of 7','','m'),T('Trap 5','It is small.','About 1% of new build volumes a year. (Knight Frank)','6 of 7','l','m'),T('Another way','Own together. Owe no one.','Bayuti. Link in bio.','7 of 7','g','m')]},
+{id:'tt1',ch:'tt',d:'Thu',t:'13:30',h:'POV: 28 December',fmt:'Skit, 15 seconds, trending festive audio',p:0,src:['san','boe'],
+c:`ON SCREEN (0s): "POV: you thought Christmas was over"
+SHOT: festive jumper, mince pie, opens an envelope. Music cuts dead.
+ON SCREEN (4s): "Your payment is going up."
+VOICEOVER (6s): "Some tracker borrowers get higher payments from 28 December, after the Bank of England put rates up to 4% in November."
+VOICEOVER (11s): "This is why Bayuti does not do interest. Own together. Owe no one."
+CAPTION: The gift that keeps on taking #mortgage #ukhousing #christmas #firsttimebuyer`},
+{id:'tt2',ch:'tt',d:'Thu',t:'16:30',h:'Green screen: one basis point',fmt:'Green screen over the Moneyfacts headline, 30 seconds',p:0,src:['moneyfacts'],
+c:`HOOK (0s): "The banks are literally shrugging at you. Look."
+POINT (3s): "Average 2 year fix: 5.97%. Average 5 year fix: 5.98%. One hundredth of a percent apart."
+WHY (10s): "When short and long deals cost the same, lenders are telling you they have no idea where rates go next."
+SO WHAT (18s): "And you are meant to bet your home on it?"
+CTA (24s): "Follow for the version of home buying that does not run on interest."
+CAPTION: Rates at a three year high and nobody knows what happens next #mortgagerates #ukproperty #moneytok`},
+{id:'tt3',ch:'tt',d:'Thu',t:'19:30',h:'3 things the 2.5% deposit headline did not tell you',fmt:'Talking head, finger count, 30 seconds',p:0,src:['yfh','kf'],
+c:`HOOK (0s): "2.5% deposit? Hold on. Three things the headline skipped."
+ONE (3s): "New builds only. That flat you love from 1970? Not in it."
+TWO (9s): "The government puts in 20%, and that is a loan, not a present."
+THREE (15s): "First loans are not until April 2027, and Knight Frank expects it to cover about 1% of new builds a year."
+CTA (23s): "Want a way in that is not more debt? Follow us."
+CAPTION: Read the small print before you celebrate #firsttimebuyer #ukbudget #housingcrisis`},
+{id:'tt4',ch:'tt',d:'Fri',t:'07:30',h:'£93,537: the number nobody is talking about',fmt:'Green screen over the debt figure, 25 seconds',p:0,src:['mc','mc2'],
+c:`HOOK (0s): "This is how much the average household could owe by 2031."
+ON SCREEN (2s): "£93,537"
+POINT (4s): "Right now it is £67,802. That is the forecast, not a worst case."
+WHY (11s): "Rent, credit, mortgages. The whole system grows by you owing more every year."
+TURN (17s): "So we built the opposite. Own together. Owe no one."
+CTA (21s): "Follow if you are done feeding the gap."
+CAPTION: Read that number again #householddebt #ukhousing #moneytok #halalfinance`},
+{id:'ctl1',ch:'ctl',d:'Thu',t:'14:00',h:'Chapter 1: You did not know you wanted this',fmt:'Carousel or reel on CrowdtoLive® accounts',p:0,src:[],
+c:`Chapter 1: You did not know you wanted this.
+
+You were told buying a home means one thing. A bank. A mortgage. Twenty five years of owing.
+
+Nobody told you there was another way. Because there was not.
+
+Now there is.
+
+Chapter 2 tonight.
+
+#CrowdtoLive #FirstHome #Renting`,
+tiles:[T('CrowdtoLive® story','You did not know you wanted this.','Because it did not exist. Now it does.','Chapter 2 tonight','','m')]},
+{id:'ctl2',ch:'ctl',d:'Thu',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
+c:`Chapter 2: Own it together.
+
+CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
+
+You live in it. You pay rent on the share you do not own yet. You buy more of it over time, aiming for full ownership.
+
+No interest. Shariah compliant. A home you own, without owing anything.
+
+Chapter 3 tomorrow morning.
+
+#CrowdtoLive #HalalHome #IslamicFinance`,
+tiles:[T('CrowdtoLive® story','Chapter 2: Own it together','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','g','m')]},
+{id:'ctl3',ch:'ctl',d:'Fri',t:'08:15',h:'Chapter 3: The whole journey, in one app',fmt:'Screen recording of the app with captions',p:1,src:[],
+c:`Chapter 3: The whole journey, in one app.
+
+Step 1. Your Bayuti Score. How ready you are to buy in your city, from your real deposit, real income and real local prices. Not ready? You get a plan, month by month.
+Step 2. Homes you can actually afford. Every home you see, filtered to you before you fall in love with it.
+Step 3. Co own it with CrowdtoLive®.
+
+No bank queue. No guesswork. Just the next step, on your phone.
+
+Chapter 4 at lunch.
+
+#CrowdtoLive #HomeBuying #Proptech`,
+tiles:[T('CrowdtoLive® story','Chapter 3: One app','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','l','m')]},
+{id:'ctl4',ch:'ctl',d:'Fri',t:'11:30',h:'Chapter 4: Now it exists',fmt:'Single image plus link',p:1,src:[],
+c:`Chapter 4: Now it exists.
+
+The product you did not know you wanted is here. CrowdtoLive® by Bayuti.
+
+Your story does not start with a mortgage. It starts with one number: your Bayuti Score.
+
+Looking in Manchester, Bradford, Birmingham or London? Start here: bayuti.com/download
+
+#CrowdtoLive #Manchester #Bradford #Birmingham #London`,
+tiles:[T('CrowdtoLive®','Now it exists.','The product you did not know you wanted. Start with your Bayuti Score.','bayuti.com/download','','m')]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='news_20261210';
+let ST={posts:{}},ro=false,editing=null,loaded=false;
+const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
+const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};
+const STS=[['draft','Draft'],['anouar','Approved by Anouar'],['sj','Approved by SJ'],['posted','Posted']];
+const gs=id=>ST.posts[id]||{};
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Fri')mins+=1440;return mins/1440*100};
+const tile=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
+document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
+document.getElementById('hrs').innerHTML=['12:00','15:00','18:00','21:00','00:00','03:00','06:00','09:00','11:59'].map((h,i)=>`<i style="left:${i*12.5}%">${h}</i>`).join('');
+const dotc={draft:'#fff',anouar:'#FFCB7A',sj:'#5CF0B0',posted:'#7a83c9'};
+let f='all';
+const txt=p=>gs(p.id).c??p.c;
+function render(){
+ const n=P.filter(p=>gs(p.id).st==='posted').length,a=P.filter(p=>['sj','posted'].includes(gs(p.id).st)).length;
+ document.getElementById('lanes').innerHTML=Object.keys(C).map(k=>`<div class="row"><span>${C[k][0]}</span><div class="lane">${P.filter(p=>p.ch===k).map((p,i)=>`<button class="dot ${gs(p.id).st==='posted'?'done':''}" style="left:${pos(p.d,p.t)}%;background:${dotc[gs(p.id).st||'draft']}" data-go="${p.id}" title="${p.d} ${p.t}: ${esc(p.h)}" aria-label="${C[k][0]} ${p.d} ${p.t}">${i+1}</button>`).join('')}</div></div>`).join('');
+ document.getElementById('bar').innerHTML=[['all','All 20'],...Object.keys(C).map(k=>[k,C[k][0]])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+ document.getElementById('grid').innerHTML=P.filter(p=>f==='all'||p.ch===f).map(p=>{const g=gs(p.id),st=g.st||'draft';return `<article class="card ${st==='posted'?'done':''}" id="${p.id}">
+  <div class="ch"><span class="tag" style="background:${C[p.ch][1]}">${C[p.ch][0]}</span><span>${esc(C[p.ch][2])}</span></div>
+  <div class="ch"><span class="time">${p.d} ${p.t}</span><span>${esc(p.fmt)}</span></div>
+  <h3>${esc(p.h)}</h3>
+  ${p.tiles?`<div class="tiles">${p.tiles.map((x,i)=>tile(x,p.id,i)).join('')}</div><div class="src">Images: ${p.tiles.map((x,i)=>`<a href="img/${p.id}_${i+1}.png" download>${i+1}</a>`).join(' · ')}</div>`:''}
+  ${editing===p.id?`<textarea class="copy ed" id="ed-${p.id}">${esc(txt(p))}</textarea>`:`<pre class="copy">${esc(txt(p))}</pre>`}
+  ${g.at?`<span class="src">Last change by ${esc(g.by||'someone')}, ${esc(g.at)}${g.c!=null?' (copy edited)':''}</span>`:''}
+  <span class="flag ${p.p?'p':''}">${p.p?'Sign off first: explains how CrowdtoLive® works. Check every app feature named is live':'News commentary: quick check of figures, then post'}</span>
+  <label class="stl">Status <select data-st="${p.id}" ${ro?'disabled':''}>${STS.map(([v,l])=>`<option value="${v}" ${v===st?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="stl nt">Notes for the team<textarea data-note="${p.id}" rows="2" placeholder="e.g. change line 3, OK to post" ${ro?'disabled':''}>${esc(g.n||'')}</textarea></label>
+  ${p.src.length?`<div class="src">Sources: ${p.src.map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${esc(S[s][0])}</a>`).join(' · ')}</div>`:''}
+  <div class="acts">${editing===p.id?`<button data-save="${p.id}">Save copy</button><button class="sec" data-cancel="1">Cancel</button>${g.c!=null?`<button class="sec" data-reset="${p.id}">Back to original</button>`:''}`:`<button data-copy="${p.id}">Copy text</button>${ro?'':`<button class="sec" data-edit="${p.id}">Edit copy</button>`}`}</div>
+ </article>`}).join('');
+ document.getElementById('prog').textContent=`${a} of 20 signed off · ${n} posted`;
+ document.getElementById('ro').hidden=!ro;
+ document.getElementById('whoami').textContent=me()?`You are ${me()} · change`:'Tell us who you are';
+}
+const stamp=()=>{const d=new Date();return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+function pull(){if(editing||document.activeElement?.dataset?.note)return Promise.resolve();return fetch(STORE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;ST.posts=(j.data&&j.data[COL])||{};loaded=true;render()}).catch(()=>{})}
+function save(id,data){return fetch(STORE,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'set',col:COL,id,data,me:me(),key:key()})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.message||j.error||'save failed');toast('Saved for everyone')}).catch(e=>toast('Not saved: '+e.message+'. Try again.'))}
+function ask(){const w=document.createElement('div');w.className='who';const people=['Fofee','Anouar','SJ','Darcy','Alex','Pankaj','Louise'];w.innerHTML=`<div class="whoc" role="dialog" aria-modal="true" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><p>So everyone can see who approved or changed a post. Asked once on this device.</p><div class="whog">${people.map(p=>`<button type="button" data-n="${p}">${p}</button>`).join('')}</div><form><label for="whoo">Someone else</label><input id="whoo" maxlength="30" placeholder="Your first name"><button>Go</button></form></div>`;document.body.appendChild(w);const pick=n=>{n=(n||'').trim();if(!n)return;try{localStorage.setItem('ctl-me',n)}catch(e){}w.remove();render()};w.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)pick(b.dataset.n)});w.querySelector('form').addEventListener('submit',e=>{e.preventDefault();pick(w.querySelector('input').value)})}
+const upd=(id,o)=>{if(!me()){ask();return}ST.posts[id]=Object.assign({},gs(id),o,{at:stamp(),by:me()});render();save(id,ST.posts[id])};
+document.addEventListener('click',e=>{
+ if(e.target.id==='whoami'){ask();return}
+ const b=e.target.closest('[data-f],[data-copy],[data-go],[data-edit],[data-save],[data-cancel],[data-reset]');if(!b)return;
+ if(b.dataset.f){f=b.dataset.f;render()}
+ else if(b.dataset.go){const id=b.dataset.go;if(f!=='all'&&!id.startsWith(f)){f='all';render()}document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+ else if(b.dataset.edit){editing=b.dataset.edit;render();document.getElementById('ed-'+editing)?.focus()}
+ else if(b.dataset.cancel){editing=null;render()}
+ else if(b.dataset.save){const id=b.dataset.save,v=document.getElementById('ed-'+id).value;editing=null;upd(id,{c:v})}
+ else if(b.dataset.reset){const id=b.dataset.reset;editing=null;const g=Object.assign({},gs(id));delete g.c;upd(id,Object.assign(g,{c:undefined}))}
+ else{const p=P.find(x=>x.id===b.dataset.copy);navigator.clipboard.writeText(txt(p)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1500)}).catch(()=>{b.textContent='Select the text to copy'})}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.st)upd(t.dataset.st,{st:t.value});else if(t.dataset.note)upd(t.dataset.note,{n:t.value})});
+render();pull().then(()=>{if(!me())ask()});setInterval(()=>{if(!document.hidden)pull()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+}
+</script>
+</body>
+</html>
