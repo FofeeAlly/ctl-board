@@ -14,7 +14,7 @@ Each morning, ready by 08:45 London, for the cycle 12:00 today to 11:59 tomorrow
 5. Run `python3 news/tools/export_visuals.py` from the repo root, look at a few PNGs, then commit and push to main.
 
 Rules for every post
-- Bayuti narrative: debt, people and their money, the gap getting wider, people feeling they can't do anything about it. Answer: Own together. Owe no one. A home you own, without owing anything.
+- Bayuti narrative: debt, people and their money, the gap getting wider, people feeling they can't do anything about it. Answer: Own together. Owe no one. A home you own, without owing anyone. The standard line is exactly "A home you own, without owing anyone." (never "anything").
 - CrowdtoLive® narrative: an easy, full process to co own a home through the app; "the product you didn't know you wanted, and now it exists". Always write CrowdtoLive® with the ®.
 - Channels: LinkedIn = us against the system, smart commentary, a real question; Facebook = we are here for you, here is how; Instagram = the news made swipeable, how to, traps; TikTok = hooks and scripts; CrowdtoLive® = a 4 chapter story across the cycle.
 - No dash symbols anywhere in copy ("first time buyer", "2 year fix"). No alcohol imagery. Brand colours navy #000F96, green #00A569.
