@@ -123,6 +123,13 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
 .tile .ft{font-size:9px;font-weight:600;display:flex;justify-content:space-between;gap:6px;border-top:1px solid currentColor;padding-top:7px;opacity:.9}
 .tile .bk{position:absolute;right:16px;top:18px;width:14px;height:8px;background:#5CF0B0;border-radius:2px}
 .tile.g .bk{background:#000F96}.tile.l .bk{background:#00A569}
+.tile.ph{background:#000F96 var(--ph) center/cover no-repeat;justify-content:flex-end;gap:8px}
+.tile.ph::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(0,15,150,0) 30%,rgba(0,15,150,.92) 78%)}
+.tile.ph>*{position:relative;z-index:1}.tile.ph>.k{position:absolute}
+.tile.ph .k{position:absolute;top:14px;left:14px;background:#5CF0B0;color:#000F96;padding:4px 9px;border-radius:99px;transform:rotate(-4deg);opacity:1;font-weight:800;box-shadow:0 0 12px rgba(92,240,176,.7)}
+.tile.ph .bg{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.tile.ph .bg u{text-decoration:none;background:linear-gradient(transparent 62%,#00A569 62%)}
+.tile.ph .bk{display:none}
 footer{color:var(--mute);font-size:13px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:#000F96;color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
 .who{position:fixed;inset:0;z-index:30;background:rgba(0,15,150,.55);display:grid;place-items:center;padding:16px}
@@ -139,7 +146,7 @@ footer{color:var(--mute);font-size:13px}
 const C={li:['LinkedIn','#0A66C2','Us against the system, smart commentary'],fb:['Facebook','#1877F2','We are here for you, here is how'],ig:['Instagram','#C13584','The news, made swipeable'],tt:['TikTok','#111111','Hooks in the first second'],ctl:['CrowdtoLive®','#00A569','One story, four chapters']};
 const S={mc:['The Money Charity, July 2026','https://themoneycharity.org.uk/wp-content/uploads/2026/07/July-2026-Money-Statistics.pdf'],mc2:['OBR forecast via The Money Charity','https://themoneycharity.org.uk/wp-content/uploads/2026/06/June-2026-Money-Statistics.pdf'],te:['Trading Economics, Sept 2026','https://tradingeconomics.com/united-kingdom/consumer-credit/news/587610'],moneyfacts:['Moneyfacts via Mortgage Solutions, 3 Dec','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/03/mortgage-choice-rebounds-as-average-rates-hit-three-year-high-moneyfacts/'],ukf:['UK Finance via Moneyfacts','https://moneyfactscompare.co.uk/news/mortgages/ominous-outlook-for-mortgage-market/'],boe:['CME Group: BoE to 4%, Nov 2026','https://www.cmegroup.com/education/events/econoday/642804'],nw:['Nationwide base rate page','https://www.nationwide.co.uk/mortgages/bank-of-england-base-rate-changes-and-your-mortgage'],san:['Santander base rate page','https://www.santander.co.uk/uk/mortgages/bank-of-england-base-rate'],yfh:['Which?: Your First Home','https://www.which.co.uk/news/article/boost-for-first-time-buyers-in-the-budget-but-landlords-hit-again-aI7sp9Y1Qllo'],kf:['Knight Frank, Nov 2026','https://www.knightfrank.co.uk/research/article/2026/11/ftb-support-welcome-but-underwhelming'],rm:['Rightmove: Your First Home','https://www.rightmove.co.uk/news/?p=113835'],mai:['Mortgage AI briefing, 2 Dec','https://buttondown.com/mortgageai/archive/the-mortgage-ai-briefing-2-december-2026/'],m1:['Mortgage One, 3 Dec','https://www.mortgageonefinance.co.uk/will-mortgage-rates-go-down?googsrc=ai-uk']};
 const H=[['£67,802','Average total debt per UK household, May 2026. People in the UK owed £1,969.3 billion.','mc'],['£93,537','Where the OBR forecast takes average household debt by 2031. The gap keeps widening.','mc2'],['4%','Bank of England raised its rate in November, 8 votes to 1. Lenders are passing it on now.','boe'],['28 Dec','Santander tracker rates up 0.25% from 3 Dec; higher payments from 28 Dec. Nationwide standard rate 6.49% to 6.74% from 1 Dec.','san'],['5.97%','Average 2 year fix. 5 year: 5.98%. A three year high.','moneyfacts'],['23%','Of gross income first time buyers needed for mortgage payments by Sept 2026. Tightest since Nov 2007.','ukf'],['£2.5bn','Record net consumer credit borrowing in one month, August 2026.','te'],['2.5%','Your First Home: new builds in England, 20% government equity loan, caps. Loans from April 2027. Knight Frank expects about 1% of new build volumes a year.','yfh']];
-const T=(k,b,l,f,c='',m='')=>({k,b,l,f,c,m});
+const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
 const P=[
 {id:'li1',ch:'li',d:'Thu',t:'12:15',h:'The plan is more debt',fmt:'Text post with one image',p:0,src:['mc','mc2','boe','moneyfacts'],
 c:`The average UK household owes £67,802.
@@ -386,7 +393,7 @@ const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''
 const STS=[['draft','Draft'],['anouar','Approved by Anouar'],['sj','Approved by SJ'],['posted','Posted']];
 const gs=id=>ST.posts[id]||{};
 const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Fri')mins+=1440;return mins/1440*100};
-const tile=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b)}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
+const tile=(x,id,i)=>`<div class="tile ${x.c}" data-png="${id}_${i+1}"${x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div>`;
 document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
 document.getElementById('hrs').innerHTML=['12:00','15:00','18:00','21:00','00:00','03:00','06:00','09:00','11:59'].map((h,i)=>`<i style="left:${i*12.5}%">${h}</i>`).join('');
 const dotc={draft:'#fff',anouar:'#FFCB7A',sj:'#5CF0B0',posted:'#7a83c9'};
