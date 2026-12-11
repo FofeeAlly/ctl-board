@@ -949,6 +949,8 @@ button svg[viewBox="0 0 24 24"],.tm-h svg{width:15px!important;height:15px!impor
 .ct-act{display:flex;gap:8px;align-items:center}.ct-act select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1.5px solid #DADDF0;background:#fff}
 @media(max-width:700px){.ct-row{grid-template-columns:24px 1fr}.ct-act{grid-column:2}}
 .ct-shared{color:#585C7A;font-size:13px;background:#F1F2FB;border-radius:12px;padding:12px 14px}
+
+.bb-duerow{display:none!important}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script><style>#ctl-who{position:fixed;inset:0;z-index:9999;background:rgba(10,12,40,.55);display:grid;place-items:center;padding:16px}
 .ctl-who-card{background:#fff;color:#1A1A2E;border-radius:18px;padding:24px;max-width:440px;width:100%;font:16px/1.5 system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -1041,7 +1043,7 @@ window.__bootUA=navigator.userAgent;})();</script>
 <header>
   <div class="top">
     <h1>CrowdtoLive® Funnel Tree</h1>
-    <p class="lede">Build board: what we build. City flows, Situations and Loops: every journey, as it runs in Customer.io. Devs: everything the developers connect, by Fri 18 Dec.</p>
+    <p class="lede">Build board: what we build. City flows, Situations and Loops: every journey, as it runs in Customer.io. Devs: everything the developers connect.</p>
   </div>
   <div class="views" id="views" role="toolbar" aria-label="Choose a view"></div>
   <div class="legend" id="legend" aria-label="Key">
@@ -4499,7 +4501,7 @@ const TODAY = () => new Date().toISOString().slice(0,10);
 /* 24 Nov 2026: everything is now due by Friday 27 Nov. Dates set before then are pulled in to 27 Nov; a date someone changes after that stands. */
 /* 30 Nov: everything that was overdue (the 27/11 deadline) moves to 3/12. Dates typed in by hand after 30 Nov 17:25 are kept. */
 const DEADLINE = '2026-12-03', DEADLINE_SET = '2026-11-24T17:34:00Z', DEADLINE_MOVED = '2026-11-30T17:25:00Z';
-const dueOf = b => { const e = ST.due[b.id];
+const dueOf = b => ''; /* 11 Dec: deadlines removed from the board */ const dueOf_off = b => { const e = ST.due[b.id];
   if(b.loop||b.sit) return (e && e.date && e.at) ? e.date : b.due;
   if(e && e.date && e.at && e.at > URGENT_SET) return e.date;
   if(typeof mcrEmailIds==='function' && mcrEmailIds().has(b.id)) return URGENT_DUE;
@@ -4800,7 +4802,7 @@ function render(){
   const sc = {m: mainEl?mainEl.scrollTop:0, s: sideEl?sideEl.scrollTop:0, j: jw?jw.scrollLeft:0, open: ST._lastOpen};
   const status = ST.live ? (ST.stale ? 'Shared ticks can\'t be reached yet; showing what we have.' : (ST.canWrite ? 'Everything you tick, type or approve is shared with everyone on this link, with your name.' : 'You can look; ask Fofee for edit access to tick or approve.')) : 'Ticks are kept on this device only (sign in to share them).';
   const allOwners = [...new Set(FLOWS.flatMap(f=>blocksOf(f,true).map(b=>b.owner)))];
-  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['track','Tracking board'],['live','Control panel'],['city','City copy']]);
+  const views = (F.id==='hb'?[['journey','Journey map'],['mcr','Manchester'],['dev','For developers'],['copy','Copy library']]:[]).concat([['build','List'],['analytics','Analytics'],['alerts','Alerts'],['open','Open tasks'],['tests','Testing'],['report','Daily report'],['approve','Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'')],['mix','Channel mix'],['live','Control panel'],['city','City copy']]);
   const apLab = 'Approvals'+((meName()==='SJ'||meName()==='Anouar'||meName()==='Fofee')&&hasKey()?' · '+apCount(meName()==='SJ'?'sj':meName()==='Fofee'?'fo':'an'):'');
   const mainV = [['mine','My tasks'],['approve',apLab],['tests','Testing']].concat(F.id==='hb'?[['copy','Copy library'],['mcr','Manchester map'],['city','City copy'],['live','Control panel']]:[]);
   const moreV = views.filter(([v])=>!mainV.some(m=>m[0]===v)).map(([v,l])=>[v, v==='open'?'All open tasks':l]);
@@ -5859,9 +5861,9 @@ const DEV_RULES = [
  'Test every page with ?utm_source=test on the end of the address, so test visits never mix with real ones.',
  'Use a test email like test+devNN@bayuti.com (NN = the task number). Never test with a real customer’s email.',
  'Move the status as you go: In progress, then Ready to check. Done and tested is set only after the test below passes on the live site.',
- 'Blocked for more than 2 hours? Set Blocked and say why in the chase thread. Late is worse than asking.'
+ 'Blocked for more than 2 hours? Set Blocked and say why in the chase thread. Asking early is always better.'
 ];
-const BASE = 'https://fofeeally.github.io/ctl-board/lp/';
+const BASE = 'https://sussle.github.io/ctl-board/lp/';
 const PAGE_STEPS = (file, slug, city, ev) => ({steps:[
   'Open the file on the board ('+BASE+file+') and copy all of the HTML.',
   'WordPress, Pages, Add new. Choose the blank template (no theme header or footer).',
@@ -5949,24 +5951,24 @@ const DEV_AC_STD = ['Checked on the live site (or live in Customer.io), on a pho
 const devAC = id => ((DEV_STEPS[id]||{}).test||[]).concat(DEV_AC_STD);
 window.__devExport = () => DEV_TASKS.map(t=>({id:t[0], group:(DEV_GROUPS.find(g=>g[0]===t[1])||[,''])[1], task:t[2], done:t[3], due:t[5], ac:devAC(t[0])}));
 const DEV_WHEN = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5); };
-function devDue(iso, s){ if(s==='done') return ['ok','Done']; const h = (new Date(iso).getTime()-Date.now())/36e5; if(h<0) return ['late','Late']; if(h<24) return ['soon','Due today']; if(h<72) return ['near','Due soon']; return ['far','']; }
+function devDue(iso, s){ if(s==='done') return ['ok','Done']; return ['far','']; const h = (new Date(iso).getTime()-Date.now())/36e5; if(h<0) return ['late','Late']; if(h<24) return ['soon','Due today']; if(h<72) return ['near','Due soon']; return ['far','']; }
 function devChase(){
   const open = DEV_TASKS.filter(t=> (cityState('dev',t[0]).s||'todo')!=='done').sort((a,b)=>a[5].localeCompare(b[5]));
-  const lines = open.map(t=>{ const s = cityState('dev',t[0]).s||'todo', d = devDue(t[5], s)[1]; return `${d==='Late'?'🔴':d==='Due today'?'🟠':'⚪'} ${t[0]} ${t[2]} due ${DEV_WHEN(t[5])} · ${DEV_ST.find(x=>x[0]===s)[1]}`; });
-  return `Dev check in, ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}\n\n${lines.join('\n')}\n\nPlease reply with the status of each one. Full list: https://fofeeally.github.io/ctl-board/#devs`;
+  const lines = open.map(t=>{ const s = cityState('dev',t[0]).s||'todo', d = devDue(t[5], s)[1]; return `⚪ ${t[0]} ${t[2]} · ${DEV_ST.find(x=>x[0]===s)[1]}`; });
+  return `Dev check in, ${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}\n\n${lines.join('\n')}\n\nPlease reply with the status of each one. Full list: https://sussle.github.io/ctl-board/#devs`;
 }
 function viewDevs(tabs){
   const all = DEV_TASKS, st = t => cityState('dev',t[0]).s||'todo';
   const late = all.filter(t=>devDue(t[5],st(t))[0]==='late').length, today = all.filter(t=>devDue(t[5],st(t))[0]==='soon').length, dn = all.filter(t=>st(t)==='done').length;
   const groups = DEV_GROUPS.map(([g,label,lead])=>{
     const its = all.filter(t=>t[1]===g), n = its.filter(t=>st(t)==='done').length;
-    const rows = its.map(t=>{ const s = st(t), cs = cityState('dev',t[0]), [k,dl] = devDue(t[5], s), link = t[6] ? (t[6].startsWith('http') ? t[6] : 'https://fofeeally.github.io/ctl-board/' + t[6]) : '';
-      return `<li class="ct-row dv-${k} st-${s==='done'?'live':s==='blocked'?'sj':s==='doing'||s==='check'?'writing':'todo'}"><span class="ct-n">${esc(t[0].slice(4))}</span><div class="ct-main"><b>${esc(t[2])}</b> <code>${esc(t[0])}</code><small>${esc(t[3])}</small>${DEV_STEPS[t[0]]?`<details class="dv-steps"${ST.dvOpen?' open':''}><summary>Step by step, acceptance criteria, watch out for</summary><h5>Step by step</h5><ol>${DEV_STEPS[t[0]].steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h5>Acceptance criteria</h5><ol class="dv-ac">${devAC(t[0]).map(x=>`<li>☐ ${esc(x)}</li>`).join('')}</ol>${DEV_STEPS[t[0]].watch.length?`<h5>Watch out for</h5><ul>${DEV_STEPS[t[0]].watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="dv-done">✓ Done means: ${esc(t[3])}</p></details>`:''}<small class="dv-meta"><span class="dv-due dv-${k}">${dl?dl+' · ':''}${esc(DEV_WHEN(t[5]))}</span>${cs.by?` · ${esc(DEV_ST.find(x=>x[0]===s)[1])} ${ago(cs.at)}`:''}</small></div>
+    const rows = its.map(t=>{ const s = st(t), cs = cityState('dev',t[0]), [k,dl] = devDue(t[5], s), link = t[6] ? (t[6].startsWith('http') ? t[6] : 'https://sussle.github.io/ctl-board/' + t[6]) : '';
+      return `<li class="ct-row dv-${k} st-${s==='done'?'live':s==='blocked'?'sj':s==='doing'||s==='check'?'writing':'todo'}"><span class="ct-n">${esc(t[0].slice(4))}</span><div class="ct-main"><b>${esc(t[2])}</b> <code>${esc(t[0])}</code><small>${esc(t[3])}</small>${DEV_STEPS[t[0]]?`<details class="dv-steps"${ST.dvOpen?' open':''}><summary>Step by step, acceptance criteria, watch out for</summary><h5>Step by step</h5><ol>${DEV_STEPS[t[0]].steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h5>Acceptance criteria</h5><ol class="dv-ac">${devAC(t[0]).map(x=>`<li>☐ ${esc(x)}</li>`).join('')}</ol>${DEV_STEPS[t[0]].watch.length?`<h5>Watch out for</h5><ul>${DEV_STEPS[t[0]].watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="dv-done">✓ Done means: ${esc(t[3])}</p></details>`:''}<small class="dv-meta"><span class="dv-due dv-${k}">${dl}</span>${cs.by?` · ${esc(DEV_ST.find(x=>x[0]===s)[1])} ${ago(cs.at)}`:''}</small></div>
         <div class="ct-act">${link?`<a class="btn sm ghost" href="${esc(link)}" target="_blank" rel="noopener">Open the page ↗</a>`:''}<select data-citys="dev|${t[0]}" aria-label="Status of ${esc(t[2])}">${DEV_ST.map(([v,l])=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`).join('')}</select></div></li>`; }).join('');
     return `<section class="ct-grp"><div class="ct-gh"><h4>${label} <span>${n}/${its.length} done</span></h4><div class="ct-bar"><i style="width:${Math.round(100*n/its.length)}%"></i></div></div><p class="ct-lead">${lead}</p><ol class="ct-list">${rows}</ol></section>`; }).join('');
-  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Devs · everything done by Fri 18 Dec</h3><p>Two tracks at once: the pages (Bradford next) and the data the loops and situations need. Only connecting, no new builds. Checked every morning and evening; each one has a deadline and a "done means".</p></div>
-   <div class="ct-head"><h3>Dev tasks</h3><span>Each task has a deadline and a “done means”.</span></div>
-   <div class="ct-nums"><span><b class="dv-late">${late}</b>late</span><span><b>${today}</b>due today</span><span><b>${dn}/${all.length}</b>done and tested</span><span class="ct-angle"><b>Daily check</b><button type="button" class="btn sm" id="dv-chase">Copy today's chase message</button></span></div>
+  return `<section class="bb-sec ct"><div class="bb-sh"><h3>Devs</h3><p>Two tracks at once: the pages (Bradford next) and the data the loops and situations need. Only connecting, no new builds. Checked every morning and evening; each one has a "done means" and acceptance criteria.</p></div>
+   <div class="ct-head"><h3>Dev tasks</h3><span>Each task has a “done means” and acceptance criteria.</span></div>
+   <div class="ct-nums"><span><b>${dn}/${all.length}</b>done and tested</span><span class="ct-angle"><b>Daily check</b><button type="button" class="btn sm" id="dv-chase">Copy today's chase message</button></span></div>
    <div class="dv-rules"><h4>Rules for every task</h4><ol>${DEV_RULES.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button type="button" class="btn sm" id="dv-all">${ST.dvOpen?'Close all steps':'Open all steps'}</button></div>
    ${groups}<p class="ct-shared">Done means tested on the live site, not just deployed. If something is blocked, set it to Blocked and say why in the chase thread.</p></section>`;
 }
@@ -6647,7 +6649,7 @@ function inst(def){ return {def, uid: uid++, open:false, kids:null}; }
 function openInst(i){ if(!i.kids) i.kids = (i.def.c||[]).map(x => inst(resolve(x))); i.open = true; }
 const hasKids = def => (def.c||[]).length > 0;
 
-const VIEWS = [['build','Build board','B:'],['cities','City flows','B:'],['situations','Situations','B:'],['loops','Loops','B:'],['devs','Devs · by 18 Dec','B:'],['citycopy','City copy','B:'],['control','Control panel','B:'],['tracking','Tracking board','B:']];
+const VIEWS = [['build','Build board','B:'],['cities','City flows','B:'],['situations','Situations','B:'],['loops','Loops','B:'],['devs','Devs','B:'],['citycopy','City copy','B:'],['control','Control panel','B:']];
 const JUMP = [['Goals',[['g0','Goal 0 · Arrive'],['g1','Goal 1 · Known lead'],['g2','Goal 2 · Engaged'],['g3','Goal 3 · Full score'],['g4','Goal 4 · Sales conversation'],['g5','Goal 5 · Home approved'],['g6','Goal 6 · Application'],['g7','Goal 7 · Keys'],['g8','Goal 8 · Owning'],['g9','Goal 9 · Advocate']]],
  ['Flows',[['f1','Flow 1 Nurture'],['f2','Flow 2 Webinar'],['f3','Flow 3 Home sent'],['f3c','Flow 3 Call'],['f4','Flow 4 Retargeting'],['f5','Flow 5 Score'],['f6','Flow 6 Quiet'],['f7','Flow 7 Staircasing'],['f8','Flow 8 Investing'],['f9','Flow 9 Dividends'],['f10','Flow 10 Reviews'],['f11','Flow 11 Finder'],['f12','Flow 12 Kit'],['fh','Flow 13 Can\'t find a home'],['wp','Web push only'],['app','Application']]],
  ['Pages',[['pg-home','bayuti.com'],['pg-lp','Story landing page'],['pg-guides','GEO guides'],['pg-city','City pages'],['pg-faq','FAQs'],['pg-kit','Readiness Kit'],['pg-finder','Finder'],['pg-web','Webinar page']]],
