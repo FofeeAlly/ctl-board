@@ -407,6 +407,7 @@ tiles:[T('CrowdtoLive®','Not a scheme. A way in.','Know where you stand. Find a
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VER=Date.now().toString(36).slice(0,6);
 const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261210';
+window.__BOARD={P,DAY};
 let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
 const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
 const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};

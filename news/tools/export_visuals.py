@@ -19,6 +19,10 @@ async def main():
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':900},device_scale_factor=5)
         await pg.goto('file:///tmp/render_news.html'); await pg.wait_for_timeout(2500)
         await pg.evaluate("document.querySelectorAll('.who').forEach(e=>e.remove())")
+        b_=await pg.evaluate("(()=>{const B=window.__BOARD;return B?{DAY:B.DAY,P:B.P.map(p=>({id:p.id,ch:p.ch,d:p.d,t:p.t,h:p.h,c:p.c,p:p.p||0,n:(p.tiles||[]).length}))}:null})()")
+        if b_ and b_['DAY']:
+            import json; os.makedirs(os.path.join(ROOT,'days'),exist_ok=True)
+            json.dump(b_,open(os.path.join(ROOT,'days',b_['DAY']+'.json'),'w'),ensure_ascii=False)
         for t in await pg.query_selector_all('[data-png]'):
             n=await t.get_attribute('data-png'); await t.scroll_into_view_if_needed()
             await t.screenshot(path=os.path.join(ROOT,'img',n+'.png'))

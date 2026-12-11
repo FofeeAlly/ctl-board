@@ -1,6 +1,6 @@
 # Daily refresh of the Bayuti social news board
 
-Live link: https://fofeeally.github.io/ctl-board/news/  (hosted from this folder by GitHub Pages)
+Live link: https://sussle.github.io/ctl-board/news/  (hosted from this folder by GitHub Pages)
 
 Each morning, ready by 08:45 London, for the cycle 12:00 today to 11:59 tomorrow:
 
@@ -8,6 +8,7 @@ Each morning, ready by 08:45 London, for the cycle 12:00 today to 11:59 tomorrow
 2. Research today's UK news: mortgage rates, Bank of England, house prices, first time buyers, renting, household debt, deposits, government housing policy. Use primary or reputable sources only and keep each figure's source link.
 3. Edit news/index.html (data only, keep the code):
    - `DAY='YYYYMMDD'` (next to `const COL='newsboard'`) to today's date. Never change COL: the Google Sheet storage only accepts plain lowercase letters (2 to 12) as the collection name, so the date goes in DAY.
+   - Also set `PREV_DAY='YYYYMMDD'` and `PREV_PATH='archive/YYYY-MM-DD/'` to yesterday (next to DAY). These feed the "Yesterday: not posted" and "Yesterday: posted" views, which read news/days/<PREV_DAY>.json and yesterday's statuses. Keep the line `window.__BOARD={P,DAY};` right after the STORE line. export_visuals.py writes news/days/<DAY>.json for today; check yesterday's file exists before you push.
    - Header pill dates, the cycle times in `pos()` (Thu/Fri become today/tomorrow), and the hooks heading if the story changes.
    - `S` (sources), `H` (6 to 8 hooks), `P` (20 posts: li1 to li4, fb1 to fb4, ig1 to ig4, tt1 to tt4, ctl1 to ctl4) with the same time slots.
 4. Photos: generate with the Figma MCP (file "Bayuti news board photos", key 5VQLLCnLiZ4t8BxGFDunao): realistic, diverse UK people, families, homes, moving in or out, gardens, with empty space at the top or bottom for text, no text or logos in the image. Download each to news/img/photos/<name>.jpg and use it as the 7th argument of `T(...)`. Wrap one word of the big line in <u></u> for the green highlight. Use a photo on at least one tile per post that has tiles; keep plain brand tiles for data slides.
