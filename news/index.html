@@ -46,9 +46,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <header class="band top"><div class="wrap">
   <h1>Today's news board: 20 posts, one cycle</h1>
-  <p class="sub">The flagship first home scheme reaches 3% of renters, rates sit at a three year high with another Bank decision on 17 December, and a quarter of people will borrow to get through Christmas. Bayuti tells that story on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other one: the product you did not know you wanted, and now it exists.</p>
+  <p class="sub">House prices post their weakest reading since 2023, yet rents keep climbing as landlords quit, and economists split 30 to 26 on next week’s Bank decision. Renters pay for the wait. Bayuti tells that story on LinkedIn, Facebook, Instagram and TikTok. CrowdtoLive® tells the other one: the product you did not know you wanted, and now it exists.</p>
   <div class="meta">
-    <span class="pill">Cycle <b>Thu 10 Dec 12:00</b> to <b>Fri 11 Dec 11:59</b></span>
+    <span class="pill">Cycle <b>Fri 11 Dec 12:00</b> to <b>Sat 12 Dec 11:59</b></span>
     <span class="pill">4 posts per channel</span>
     <button class="pill" id="whoami" style="cursor:pointer;color:#fff"></button>
     <a class="pill" href="img/all_visuals.zip" download="Bayuti_visuals.zip" style="color:#fff;text-decoration:none">Download all visuals</a>
@@ -71,8 +71,8 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800}
 .note{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:80ch}
 </style>
 <section class="band"><div class="wrap">
-  <h2>The story: a scheme for the 3%, and debt for the rest</h2>
-  <p class="note">Checked on 10 December 2026. Recheck any figure before you post it after Friday.</p>
+  <h2>The story: buyers walk away, rents march on</h2>
+  <p class="note">Checked on 11 December 2026. Recheck any figure before you post it after Saturday.</p>
   <div class="hooks" id="hooks"></div>
 </div></section>
 
@@ -149,224 +149,219 @@ footer{color:var(--mute);font-size:13px}
 <script>
 {
 const C={li:['LinkedIn','#0A66C2','Us against the system, smart commentary'],fb:['Facebook','#1877F2','We are here for you, here is how'],ig:['Instagram','#C13584','The news, made swipeable'],tt:['TikTok','#111111','Hooks in the first second'],ctl:['CrowdtoLive®','#00A569','One story, four chapters']};
-const S={rf:['Resolution Foundation, 8 Dec','https://www.resolutionfoundation.org/press-releases/majority-of-those-set-to-benefit-from-your-first-home-scheme-already-in-a-position-to-buy/'],rfq:['Resolution Foundation Housing Outlook Q4, 8 Dec','https://www.resolutionfoundation.org/publications/the-resolution-foundation-housing-outlook-q4-2026/'],mf:['Moneyfacts via The Intermediary, 3 Dec','https://theintermediary.co.uk/2026/12/average-new-mortgage-rate-reaches-three-year-high-of-5-91-moneyfacts-finds/'],wv:['BoE 17 Dec preview, Wisevoter, 9 Dec','https://wisevoter.com/world/uk/2026/12/09/bank-of-england-bank-rate-decision-december-2026'],ajb:['AJ Bell via Credit Connect, 9 Dec','https://www.credit-connect.co.uk/news/millennials-risk-the-biggest-holiday-debt-hangovers/'],ybs:['Yorkshire Building Society via Credit Connect, 10 Dec','https://www.credit-connect.co.uk/news/six-in-ten-say-the-perfect-christmas-has-become-financially-unrealistic/'],san:['Santander via The Intermediary, 3 Dec','https://theintermediary.co.uk/2026/12/average-first-time-buyer-deposit-falls-31-over-a-decade-santander/'],boe:['Bank of England Money and Credit, Oct 2026','https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026'],llo:['Lloyds house price index via Property118, 7 Dec','https://www.property118.com/house-prices-rise-after-four-falls/']};
-const H=[['3%','Of England’s 4 million renting working families who cannot buy, the Your First Home scheme could help about 120,000. And that is the optimistic case.','rf'],['17 Dec','Next Bank of England decision. Bank Rate is 4% and markets put an 85.8% chance on another quarter point rise (LSEG data).','wv'],['5.91%','Average new mortgage rate, the highest since November 2023. Revert rate 7.30%.','mf'],['24%','Of people will go into debt for Christmas. For millennials: 34%. Only 46% can cover it from income.','ajb'],['£42,256','Average first time buyer deposit in 2026, down 31% from £60,961 in 2016. Smaller deposits mean bigger loans.','san'],['21.48%','Effective rate on interest charging credit cards in October. Consumer credit is growing 9.8% a year.','boe'],['£297,055','Average house price in November, up 0.2% on the month, still 0.7% lower than a year ago.','llo'],['£10,500','Upfront cost at the median Your First Home price cap of £340,000.','rfq']];
+const S={rics:['RICS November survey via Mortgage Solutions, 10 Dec','https://www.mortgagesolutions.co.uk/mortgage-news/2026/12/10/buyer-retreat-causes-widespread-house-price-falls-rics/'],ricl:['RICS lettings via Letting Agent Today, 10 Dec','https://www.lettingagenttoday.co.uk/breaking-news/2026/12/rics-warns-of-more-rent-rises-as-landlords-continue-to-quit/'],zpl:['Zoopla via Estate Agent Today, 11 Dec','https://www.estateagenttoday.co.uk/breaking-news/2026/12/rents-to-outpace-house-price-growth-for-years-to-come/'],rtr:['Reuters poll via Global Banking and Finance, 10 Dec','https://www.globalbankingandfinance.com/boe-hold-rates-4-00-december-17-narrow-majority-economists/'],mf:['Moneyfacts via The Intermediary, 3 Dec','https://theintermediary.co.uk/2026/12/average-new-mortgage-rate-reaches-three-year-high-of-5-91-moneyfacts-finds/'],rf:['Resolution Foundation, 8 Dec','https://www.resolutionfoundation.org/press-releases/majority-of-those-set-to-benefit-from-your-first-home-scheme-already-in-a-position-to-buy/'],ajb:['AJ Bell via Credit Connect, 9 Dec','https://www.credit-connect.co.uk/news/millennials-risk-the-biggest-holiday-debt-hangovers/'],boe:['Bank of England Money and Credit, Oct 2026','https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026']};
+const H=[['Minus 41','RICS house price balance for November, the weakest reading since the end of 2023. New buyer enquiries fell to minus 38.','rics'],['+39','Surveyors expecting rents to rise over the next three months (net balance), while landlord instructions sit at minus 31.','ricl'],['£1,354','Average rent on a new let. That is £39 a month, or £468 a year, more than last year. Zoopla expects over £1,400 in 2027.','zpl'],['30 of 56','Economists in the Reuters poll who expect the Bank to hold at 4% on 17 December. 26 expect a rise. Markets price close to 90% for a move.','rtr'],['3.6%','UK inflation in October, the number behind the rate rise talk.','rtr'],['5.97%','Average 2 year fix. 5 year: 5.98%. Revert rate: 7.30%.','mf'],['3%','Of renting working families who cannot buy that the Your First Home scheme could help.','rf'],['24%','Of people will go into debt for Christmas. 34% of millennials.','ajb']];
 const T=(k,b,l,f,c='',m='',img='')=>({k,b,l,f,c:img?c+' ph':c,m,img});
 const P=[
-{id:'li1',ch:'li',d:'Thu',t:'12:15',h:'Britain’s big first home fix reaches 3% of renters',fmt:'Text post with one image',p:0,src:['rf','rfq'],
-c:`3%.
-That is how many of England’s 4 million renting working families the new Your First Home scheme could help onto the ladder, according to the Resolution Foundation. About 120,000. In the optimistic case.
+{id:'li1',ch:'li',d:'Fri',t:'12:15',h:'Buyers are walking away. Rents are not.',fmt:'Text post with one image',p:0,src:['rics','ricl'],
+c:`Two numbers from this week’s RICS survey tell you everything about who this housing market works for.
 
-The other 97%? Back to the rent, the credit card and the waiting list.
+Minus 41. The house price balance, the weakest since the end of 2023. Buyers are stepping back, new enquiries are at minus 38.
 
-The Foundation also finds most of the people set to benefit could already afford to buy. The scheme is £4.7 billion over five years for around 14,000 sales a year. Help to Buy did 39,000 a year.
+Plus 39. The share of surveyors expecting rents to rise in the next three months, on balance. Landlord instructions: minus 31.
 
-We keep being sold one answer: a cheaper ticket into more debt. A 2.5% deposit, a 20% government loan, and a mortgage for the rest.
+So prices wobble, and rents climb anyway. The people who already own can wait it out. The people who rent pay for the wait.
 
-The gap between people who own and people who owe is not closing. It is being financed.
+That is how the gap widens. Not with a crash. With a calendar.
 
-At Bayuti we think the answer is not a smaller deposit on a bigger loan. It is owning together and owing no one.
+At Bayuti we think the answer is not waiting for the market to blink. It is owning together and owing no one.
 
-Honest question for our network: if you were designing a scheme for the 97%, what would it do differently?
+Honest question: if prices are softening and rents are rising, who exactly is this "buyer’s market" for?
 
-#HousingCrisis #FirstTimeBuyers #UKHousing #Proptech #IslamicFinance`,
-tiles:[T('Resolution Foundation, 8 Dec','3%','Of England’s renting working families who cannot buy that the new scheme could help. At best.','A home you own, without owing anyone.')]},
-{id:'li2',ch:'li',d:'Thu',t:'17:30',h:'Deposits fell by a third. Guess what grew.',fmt:'Text post with one image',p:0,src:['san','mf'],
-c:`Good news, apparently: the average first time buyer deposit is down 31% in ten years.
+#UKHousing #Renting #FirstTimeBuyers #Proptech #IslamicFinance`,
+tiles:[T('RICS, November','Prices wobble. Rents climb.','House price balance minus 41. Rent expectations plus 39.','A home you own, without owing anyone.','','m')]},
+{id:'li2',ch:'li',d:'Fri',t:'17:30',h:'£468 a year. For the same flat.',fmt:'Text post with one image',p:0,src:['zpl','rf'],
+c:`The average rent on a new let is now £1,354 a month (Zoopla). That is £39 a month more than a year ago. £468 a year, for nothing new.
 
-£60,961 in 2016. £42,256 in 2026. (Santander)
+Zoopla expects average rents to pass £1,400 a month in 2027.
 
-Read it again. Homes did not get cheaper. Deposits got smaller because loans got bigger. The number of 95% mortgages more than doubled, from 250 to over 500.
+Now put that next to the flagship answer for renters: a scheme the Resolution Foundation says could help about 3% of renting working families who cannot buy.
 
-So the industry has made it easier to start owing, at the exact moment the average new mortgage rate hit 5.91%, its highest since November 2023 (Moneyfacts). Miss the end of your deal and the average revert rate is 7.30%.
+So 97% get the rent rise, and the lecture about saving a deposit out of what is left.
 
-Lower barrier. Longer debt. Same system.
+We keep treating renting as a waiting room. For millions it is a treadmill, and the speed keeps going up.
 
-We built Bayuti around a different idea: a home you own, without owing anyone.
+At Bayuti we built a different door: own together, owe no one.
 
-Question for the brokers and lenders in our network: is a smaller deposit really progress if the borrower carries more debt for longer?
+Question for the housing people in our network: what would actually move a renter on £1,354 a month into ownership in the next three years?
 
-#FirstTimeBuyers #Mortgages #HouseholdDebt #Fintech`,
-tiles:[T('Santander, Dec 2026','31%','Smaller first time buyer deposits than in 2016. Not cheaper homes. Bigger loans.','A home you own, without owing anyone.','l')]},
-{id:'li3',ch:'li',d:'Fri',t:'08:00',h:'This Christmas is brought to you by credit',fmt:'Text post',p:0,src:['ajb','ybs','boe'],
-c:`24% of people will go into debt for Christmas this year. Among millennials, the generation told to save for a deposit, it is 34% (AJ Bell).
+#Renting #HousingCrisis #FirstTimeBuyers #UKHousing`,
+tiles:[T('Zoopla, Dec 2026','£468','More a year on the average new let. Same four walls.','A home you own, without owing anyone.','l')]},
+{id:'li3',ch:'li',d:'Sat',t:'08:00',h:'The experts cannot agree. Your mortgage has to.',fmt:'Text post',p:0,src:['rtr','mf'],
+c:`On 17 December the Bank of England decides on rates. 56 economists were asked by Reuters what happens next.
 
-Only 46% say they can cover Christmas from their income.
+30 say hold at 4%. 26 say another rise. Markets price close to a 90% chance of a move. Inflation was 3.6% in October.
 
-Meanwhile 22% expect to put festive spending on a credit card (Yorkshire Building Society), and the effective rate on interest charging credit cards was 21.48% in October (Bank of England).
+Translation: the professionals are split almost down the middle, and millions of households have to plan their January around a coin toss.
 
-So January looks like this: the deposit fund goes backwards, the card balance goes forwards, and the dream of owning moves another year out.
+Meanwhile the average 2 year fix is 5.97% and the revert rate is 7.30% (Moneyfacts).
 
-This is how the gap widens. Not in one dramatic moment. One sensible looking payment at a time.
+When your home runs on interest, your life runs on someone else’s meeting.
 
-We do not think people need another lecture about spending. They need a route to a home that does not start with owing.
+We think there should be a way to own a home that does not need you to watch the Bank like the weather.
 
-What would you tell a 30 year old renter trying to get through December without wrecking their deposit plan?
-
-#HouseholdDebt #CostOfLiving #Millennials #FirstTimeBuyers`},
-{id:'li4',ch:'li',d:'Fri',t:'11:00',h:'Six days until the Bank decides. Place your bets?',fmt:'Poll',p:0,src:['wv','mf'],
-c:`On 17 December the Bank of England decides on rates again. Bank Rate is 4% after November’s rise, and markets put an 85.8% chance on another quarter point (LSEG data via Wisevoter).
-
-Average 2 year fix: 5.97%. Average 5 year fix: 5.98% (Moneyfacts).
-
-Millions of people are about to have their housing costs decided by nine people in a meeting room. That is the deal when your home runs on interest.
-
-POLL: What happens on 17 December?
-Rates rise to 4.25%
-Rates hold at 4%
-Rates fall
-I am done betting my home on it
+So, LinkedIn: hold or hike? And does it change a single decision you make this month?
 
 #BankOfEngland #InterestRates #Mortgages #UKEconomy`},
-{id:'fb1',ch:'fb',d:'Thu',t:'13:00',h:'The Bank decides on 17 December. Your 5 minute check',fmt:'Text post with checklist image',p:1,src:['wv','mf'],
-c:`The Bank of England announces its next rate decision on 17 December, and markets expect another rise. If you have a mortgage, or want one, here is what to do this week.
+{id:'li4',ch:'li',d:'Sat',t:'11:00',h:'Poll: what is pushing ownership further away?',fmt:'Poll',p:0,src:['zpl','mf','ajb'],
+c:`Quick one for the weekend.
 
-1. Know your deal. Fixed, tracker or standard variable? Trackers usually move with Bank Rate.
-2. Find your end date. The average revert rate is now 7.30% (Moneyfacts). Do not drift onto it by accident.
-3. Run the number. Work out what a quarter point rise would add to your monthly payment, and move it in your budget now.
-4. Ask early. If it does not fit, speak to your lender or a qualified mortgage adviser before the payment changes, not after.
-5. Not bought yet? Get your Bayuti Score in the app to see how ready you are to buy, from your real deposit, income and local prices.
+Rents on new lets: £1,354 a month, £468 a year more (Zoopla).
+Average 2 year fix: 5.97% (Moneyfacts).
+Going into debt for Christmas: 24% of people (AJ Bell).
 
-We are here for you. Drop your question below and our team will answer in the comments.
+POLL: What is pushing home ownership furthest away right now?
+Rent eating the deposit
+Mortgage rates
+Debt piling up
+All of it, honestly
+
+We built Bayuti for the people who picked the last one. A home you own, without owing anyone.
+
+#HouseholdDebt #Renting #Mortgages #FirstTimeBuyers`},
+{id:'fb1',ch:'fb',d:'Fri',t:'13:00',h:'Renting and saving? 5 moves for this weekend',fmt:'Text post with checklist image',p:1,src:['zpl','ricl'],
+c:`Rents are still rising. The average new let is £1,354 a month (Zoopla), and surveyors expect more rises over the next three months (RICS). If you rent and want to buy, here is a weekend plan.
+
+1. Check your renewal date. Know when your rent can change and what notice you get.
+2. Price your next move. Look at what similar homes nearby rent for, so a rise does not catch you out.
+3. Protect the deposit pot. Move it on payday, before December spending gets to it.
+4. Clear the expensive debt first. Every pound of interest is a pound off your deposit.
+5. Know your number. Get your Bayuti Score in the app to see how ready you are to buy, from your real deposit, income and local prices.
+
+We are here for you. Ask anything in the comments and our team will reply.
 
 Get the app: bayuti.com/download`,
-tiles:[T('Before 17 December','Rates might rise again.','1 Know your deal  2 Find your end date  3 Run the number  4 Ask early  5 Know your Score','bayuti.com/download','l','m')]},
-{id:'fb2',ch:'fb',d:'Thu',t:'19:30',h:'Your First Home: who it actually helps',fmt:'Text post with explainer image',p:0,src:['rf','rfq'],
-c:`Thinking about the new 2.5% deposit scheme? Here is what this week’s Resolution Foundation research found, in plain English.
+tiles:[T('This weekend','Rent rising? Do this.','1 Renewal date  2 Price your next move  3 Protect the pot  4 Clear expensive debt  5 Know your Score','bayuti.com/download','l','m')]},
+{id:'fb2',ch:'fb',d:'Fri',t:'19:30',h:'Hold or rise on 17 December? Here is what it means for you',fmt:'Text post with explainer image',p:0,src:['rtr','mf'],
+c:`Lots of you asked what next week’s Bank of England decision means. Plain English version.
 
-On an average first time buyer home of £285,000, the deposit drops from £14,000 to £7,000 and monthly repayments fall by about a quarter.
+The Bank Rate is 4%. In a Reuters poll this week, 30 of 56 economists expect a hold on 17 December and 26 expect a rise to 4.25%. Markets lean towards a move.
 
-But:
-It is new builds only.
-The 20% from the government is a loan.
-At the median price cap of £340,000 you still need £10,500 upfront, including Stamp Duty.
-It could help around 120,000 of the 4 million renting working families who cannot buy now. That is 3%.
-Most people set to benefit could already afford to buy.
+If you are on a tracker: your payment usually moves with the Bank Rate.
+If you are on a fix: nothing changes until your deal ends. Then the average revert rate is 7.30% (Moneyfacts), so know your end date.
+If you are looking for a new fix: the average 2 year is 5.97%, the 5 year 5.98%.
+If you rent: landlords with mortgages feel it too.
 
-Our honest take: if it fits you, look into it properly. If it does not, you are not failing. The scheme just was not built for you.
+Whatever happens, you are not on your own with it. Drop your question below and our team will answer.`,
+tiles:[T('Plain English','17 Dec: hold or rise?','30 economists say hold. 26 say rise. Know your deal and your end date.','Questions? Ask us below.','g','m')]},
+{id:'fb3',ch:'fb',d:'Fri',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['zpl'],
+c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, a genuine question.
 
-Questions? Ask below. No question is too basic, and our team reads every one.`,
-tiles:[T('Plain English','Who it helps','2.5% deposit. A 20% loan. New builds only. £10,500 upfront at the median cap.','Questions? Ask us below.','g','m')]},
-{id:'fb3',ch:'fb',d:'Thu',t:'21:00',h:'Group conversation starter',fmt:'Post in home buying groups, from a named team member',p:0,src:['ajb'],
-c:`Hi all, I am [your name] and I work at Bayuti, so take that into account. No links, no pitch, just a real question.
+Zoopla says the average rent on a new let is now £1,354 a month, £468 a year more than last year.
 
-New research from AJ Bell says 24% of people will go into debt for Christmas this year, and 34% of millennials.
+For anyone renting and trying to buy: has a rent rise changed your plan this year?
 
-For those of us trying to buy a first home, how are you handling December?
-
-A) Cutting back hard to protect the deposit
-B) Using the card and sorting it in January
-C) Pausing the house plan until spring
+A) Yes, the deposit target moved back
+B) Yes, I moved somewhere cheaper
+C) Not yet, but I am bracing for it
 D) Something else, tell us
 
-I will share what this group says back here next week.`},
-{id:'fb4',ch:'fb',d:'Fri',t:'09:00',h:'House prices barely moved. Your payments did.',fmt:'Text post with image',p:1,src:['llo','boe','mf'],
-c:`If you are waiting for prices to fall before you buy, here is the catch.
+I will pull together what this group says and share it back here.`},
+{id:'fb4',ch:'fb',d:'Sat',t:'09:00',h:'Prices softening? Read this before you wait',fmt:'Text post with image',p:1,src:['rics','mf'],
+c:`You might have seen this week’s headlines about house prices falling. The RICS survey had its weakest price reading since the end of 2023.
 
-The average house price was £297,055 in November, up 0.2% on the month and 0.7% lower than a year ago (Lloyds index). Barely moving.
+Sounds like a good time to wait, right? Here is the catch.
 
-What did move: the effective rate on new mortgages rose to 4.70% in October (Bank of England), and the average new mortgage rate hit 5.91% this month (Moneyfacts).
+Fixed rates are close to 6%: 5.97% for 2 years, 5.98% for 5 (Moneyfacts). Rents are expected to keep rising. So a softer price does not automatically mean a cheaper home, and every month of waiting is another month of rent.
 
-So a cheaper price is not the same as a cheaper home.
-
-You cannot control rates. You can know exactly where you stand. Your Bayuti Score uses your real deposit, real income and real local prices to show how ready you are to buy in your city, and gives you a month by month plan if you are not there yet.
+You cannot control the market. You can know exactly where you stand. Your Bayuti Score uses your real deposit, real income and real local prices to show how ready you are to buy in your city, with a month by month plan if you are not there yet.
 
 We are here for you. Get the app: bayuti.com/download
 
 Which city are you looking in? Tell us below.`,
-tiles:[T('Prices vs payments','£297,055','Average house price in November. Up 0.2%. The rate on new mortgages kept rising.','bayuti.com/download')]},
-{id:'ig1',ch:'ig',d:'Thu',t:'12:30',h:'This week in 6 numbers',fmt:'Carousel, 6 slides, 4:5',p:0,src:['mf','wv','rf','ajb','boe'],
-c:`Why does owning a home feel further away every week? Six numbers. Swipe.
+tiles:[T('Before you wait','Cheaper price. Not a cheaper home.','Price balance at its weakest since 2023. Fixes close to 6%. Rents still rising.','bayuti.com/download')]},
+{id:'ig1',ch:'ig',d:'Fri',t:'12:30',h:'This week in 6 numbers',fmt:'Carousel, 6 slides, 4:5',p:0,src:['rics','ricl','zpl','rtr','mf'],
+c:`Prices down, rents up, rates on a coin toss. Six numbers. Swipe.
 
-5.91% average new mortgage rate. 17 December, the next rate decision. 3% of renters the new scheme could help. 24% going into debt for Christmas. 21.48% on credit cards.
+Minus 41 on house prices. Plus 39 on rents. £1,354 average new let. 30 of 56 economists say hold. 5.97% on a 2 year fix.
 
 There is another way to own a home. Shariah compliant, no interest. Own together. Owe no one.
 
 Get your Bayuti Score: link in bio.
 
-#UKHousing #HouseholdDebt #FirstTimeBuyer #HalalFinance #MoneyTips`,
-tiles:[T('This week in numbers','5.91%','Average new mortgage rate. Highest since November 2023. (Moneyfacts)','1 of 6'),T('Mark the date','17 Dec','The Bank of England decides again. Markets expect a rise from 4%.','2 of 6','l'),T('The new scheme','3%','Of renting working families who cannot buy that it could help. (Resolution Foundation)','3 of 6'),T('Christmas','24%','Will go into debt for it. 34% of millennials. (AJ Bell)','4 of 6','l'),T('Credit cards','21.48%','The effective rate in October. (Bank of England)','5 of 6'),T('There is another way','Own together. Owe no one.','Shariah compliant. No interest. Get your Bayuti Score in the app.','6 of 6','g','m')]},
-{id:'ig2',ch:'ig',d:'Thu',t:'18:30',h:'Dear Santa, about that deposit',fmt:'Single image meme, 4:5',p:0,src:['ajb'],
-c:`Not the gift list anyone planned. Tag the friend who is "definitely sorting it in January".
+#UKHousing #Renting #FirstTimeBuyer #HalalFinance #MoneyTips`,
+tiles:[T('This week in numbers','Minus 41','RICS house price balance. Weakest since late 2023.','1 of 6'),T('Meanwhile, rents','+39','Surveyors expecting rents to rise. (RICS, net balance)','2 of 6','l'),T('The average new let','£1,354','A month. £468 a year more than last year. (Zoopla)','3 of 6'),T('17 December','30 v 26','Economists: hold v rise. A coin toss for your mortgage. (Reuters)','4 of 6','l'),T('A 2 year fix','5.97%','Average. 5 year: 5.98%. (Moneyfacts)','5 of 6'),T('There is another way','Own together. Owe no one.','Shariah compliant. No interest. Get your Bayuti Score in the app.','6 of 6','g','m')]},
+{id:'ig2',ch:'ig',d:'Fri',t:'18:30',h:'House prices: down. My rent: lol',fmt:'Single image meme, 4:5',p:0,src:['rics','zpl'],
+c:`Everyone talking about prices falling while your landlord sends the renewal letter. Tag the friend who just got theirs.
 
-(24% of people say they will go into debt for Christmas. Source: AJ Bell.)
+(RICS: price balance at its weakest since 2023. Zoopla: average new let £1,354, up £468 a year.)
 
 Own together. Owe no one.
 
-#ChristmasOnABudget #FirstTimeBuyer #UKHousing #MoneyMemes`,
-tiles:[T('Dear Santa','All I want is a deposit that survives January.','24% will go into debt for Christmas. (AJ Bell)','Own together. Owe no one.','','m')]},
-{id:'ig3',ch:'ig',d:'Thu',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['boe','ajb'],
-c:`Story 1, poll sticker: "Is any of Christmas going on a card this year?" Yes / Also yes
-Story 2, quiz sticker: "What is the average rate on interest charging credit cards?" 9% / 15% / 21% (correct)
-Story 3, reveal: "21.48% in October. And 24% of people will go into debt for Christmas."
+#RentersOfInstagram #FirstTimeBuyer #UKHousing #MoneyMemes`,
+tiles:[T('Me reading the headlines','Prices are falling! My rent:','Up £468 a year on the average new let. (Zoopla)','Own together. Owe no one.','','m')]},
+{id:'ig3',ch:'ig',d:'Fri',t:'21:30',h:'Stories: poll, quiz, reveal, link',fmt:'4 stories, 9:16, with stickers',p:0,src:['zpl'],
+c:`Story 1, poll sticker: "Did your rent go up this year?" Yes / Also yes
+Story 2, quiz sticker: "How much more a year is the average new let than last year?" £120 / £300 / £468 (correct)
+Story 3, reveal: "£468. The average new let is now £1,354 a month. (Zoopla)"
 Story 4, link sticker: "How ready are you to buy? Get your Bayuti Score" to bayuti.com/download`,
-tiles:[T('Quick poll','Is any of Christmas going on a card this year?','Yes  /  Also yes','1 of 4','s','m'),T('Quiz','What does a credit card cost you?','9%  /  15%  /  21%','2 of 4','s l','m'),T('The answer','21.48%','The effective rate in October. 24% will go into debt for Christmas.','3 of 4','s'),T('Your move','How ready are you to buy?','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
-{id:'ig4',ch:'ig',d:'Fri',t:'08:30',h:'Your First Home: 5 numbers before you register',fmt:'Carousel, 7 slides, 4:5',p:0,src:['rf','rfq'],
-c:`Thinking about the 2.5% deposit scheme? Read these five numbers first. Swipe.
+tiles:[T('Quick poll','Did your rent go up this year?','Yes  /  Also yes','1 of 4','s','m'),T('Quiz','How much more is rent than last year?','£120  /  £300  /  £468','2 of 4','s l','m'),T('The answer','£468','A year more on the average new let. Now £1,354 a month.','3 of 4','s'),T('Your move','How ready are you to buy?','Get your Bayuti Score. Link below.','4 of 4','s g','m')]},
+{id:'ig4',ch:'ig',d:'Sat',t:'08:30',h:'Prices falling? 4 traps before you wait',fmt:'Carousel, 6 slides, 4:5',p:0,src:['rics','ricl','mf','zpl'],
+c:`"Prices are falling, I will wait." Read these first. Swipe.
 
-1. £7,000: the deposit on an average £285,000 first home.
-2. 20%: the government part, and it is a loan.
-3. £10,500: upfront at the median price cap, with Stamp Duty.
-4. 14,000: sales a year it is expected to support.
-5. 3%: the share of renting working families who cannot buy that it could help.
+1. Rates: a 2 year fix averages 5.97%.
+2. Rent: the average new let is £1,354 and rising.
+3. Landlords are leaving: instructions at minus 31, so choice shrinks.
+4. Waiting costs: every month is another month of rent.
 
 Prefer to own together than owe? That is Bayuti. Link in bio.
 
-Send this to the friend who sent you the headline.
+Send this to the friend who said "I will wait for the crash".
 
-#YourFirstHome #FirstTimeBuyer #HousingTips #HalalFinance`,
-tiles:[T('Read before you register','5 numbers behind the 2.5% deposit','Swipe','1 of 7','','m'),T('Number 1','£7,000','The deposit on an average £285,000 first home.','2 of 7','l'),T('Number 2','20%','The government part. It is a loan, not a gift.','3 of 7'),T('Number 3','£10,500','Upfront at the median £340,000 price cap, with Stamp Duty.','4 of 7','l'),T('Number 4','14,000','Sales a year. Help to Buy did 39,000.','5 of 7'),T('Number 5','3%','Of renting working families who cannot buy that it could help.','6 of 7','l'),T('Another way','Own together. Owe no one.','Bayuti. Link in bio. Figures: Resolution Foundation, 8 Dec.','7 of 7','g','m')]},
-{id:'tt1',ch:'tt',d:'Thu',t:'13:30',h:'POV: you are not in the 3%',fmt:'Skit, 15 seconds, trending audio',p:0,src:['rf'],
-c:`ON SCREEN (0s): "POV: the government launched a scheme to get renters on the ladder"
-SHOT: excited face, opens laptop, reads. Face drops.
-ON SCREEN (4s): "It could help 3% of us."
-VOICEOVER (6s): "About 120,000 of 4 million renting working families, says the Resolution Foundation. And that is the optimistic case."
-VOICEOVER (11s): "So we built a way in that is not more debt. Own together. Owe no one."
-CAPTION: The other 97% would like a word #firsttimebuyer #renting #ukhousing #housingcrisis`},
-{id:'tt2',ch:'tt',d:'Thu',t:'16:30',h:'Green screen: 21.48%',fmt:'Green screen over the Bank of England page, 25 seconds',p:0,src:['boe','ajb'],
-c:`HOOK (0s): "Before you tap that card for Christmas, look at this number."
-ON SCREEN (2s): "21.48%"
-POINT (4s): "That is the effective rate on interest charging credit cards in October, from the Bank of England."
-WHY (10s): "And 24% of people say they will go into debt for Christmas. A third of millennials."
-TURN (16s): "Every pound of interest is a pound out of your deposit."
-CTA (20s): "Follow for the version of home buying that does not run on interest."
-CAPTION: The most expensive present is the one you pay for in March #moneytok #christmas #debt #firsttimebuyer`},
-{id:'tt3',ch:'tt',d:'Thu',t:'19:30',h:'17 December, explained in 30 seconds',fmt:'Talking head, calendar prop, 30 seconds',p:0,src:['wv','mf'],
-c:`HOOK (0s): "Circle 17 December. Here is why your rent or mortgage cares."
-ONE (3s): "The Bank of England decides on rates. It is 4% now, and markets put an 85.8% chance on a rise."
-TWO (10s): "Trackers usually move with it. Fixes are already at about 6%: 5.97% for 2 years, 5.98% for 5."
-THREE (18s): "And landlords with mortgages feel it too. Guess who that gets passed to."
-CTA (24s): "Want a home that is not tied to that meeting? Follow us."
-CAPTION: Nine people in a room decide your Christmas budget #bankofengland #mortgage #renting #ukhousing`},
-{id:'tt4',ch:'tt',d:'Fri',t:'07:30',h:'The deposit fell 31%. That is not good news.',fmt:'Green screen over the Santander figure, 25 seconds',p:0,src:['san'],
-c:`HOOK (0s): "First time buyer deposits are down 31%. Do not celebrate yet."
-ON SCREEN (2s): "£60,961 in 2016. £42,256 now."
-POINT (5s): "Homes did not get cheaper. Banks just lend you more. 95% mortgages more than doubled."
-WHY (12s): "Smaller deposit, bigger loan, more interest, longer debt."
-TURN (17s): "We built the opposite. Own together. Owe no one."
-CTA (21s): "Follow if you are done feeding the gap."
-CAPTION: Read the small print on the good news #firsttimebuyer #mortgage #moneytok #halalfinance`},
-{id:'ctl1',ch:'ctl',d:'Thu',t:'14:00',h:'Chapter 1: The 97%',fmt:'Carousel or reel on CrowdtoLive® accounts',p:0,src:['rf'],
-c:`Chapter 1: The 97%.
+#FirstTimeBuyer #HousingTips #Renting #HalalFinance`,
+tiles:[T('Before you wait','4 traps in "prices are falling"','Swipe','1 of 6','','m'),T('Trap 1','5.97%','The average 2 year fix. A softer price on a pricier loan. (Moneyfacts)','2 of 6','l'),T('Trap 2','£1,354','The average new let, and rising. (Zoopla)','3 of 6'),T('Trap 3','Minus 31','Landlord instructions. Fewer homes to rent. (RICS)','4 of 6','l'),T('Trap 4','Every month counts','Waiting is not free. It is paid in rent.','5 of 6','','m'),T('Another way','Own together. Owe no one.','Bayuti. Link in bio.','6 of 6','g','m')]},
+{id:'tt1',ch:'tt',d:'Fri',t:'13:30',h:'POV: prices are falling and so is your hope',fmt:'Skit, 15 seconds, trending audio',p:0,src:['rics','zpl'],
+c:`ON SCREEN (0s): "POV: the news says house prices are falling"
+SHOT: celebrates, opens banking app. Opens rent renewal email. Freezes.
+ON SCREEN (5s): "Rent: plus £468 a year"
+VOICEOVER (7s): "RICS says price expectations are the weakest since 2023. Zoopla says the average new let is £1,354 a month and climbing."
+VOICEOVER (12s): "So we built a way in that is not more debt. Own together. Owe no one."
+CAPTION: Falling prices, rising rent, same deposit #renting #firsttimebuyer #ukhousing #housingcrisis`},
+{id:'tt2',ch:'tt',d:'Fri',t:'16:30',h:'Green screen: 30 versus 26',fmt:'Green screen over the Reuters poll, 25 seconds',p:0,src:['rtr'],
+c:`HOOK (0s): "56 economists. One question. They could not agree."
+ON SCREEN (2s): "30 say hold. 26 say rise."
+POINT (5s): "That is the Reuters poll on the Bank of England, deciding on 17 December. Markets lean towards a rise."
+WHY (11s): "Inflation was 3.6% in October, and millions of mortgages hang on this coin toss."
+TURN (17s): "Imagine owning a home where none of that decides your January."
+CTA (21s): "Follow for home buying that does not run on interest."
+CAPTION: Heads or tails, your mortgage pays #moneytok #bankofengland #mortgage #ukhousing`},
+{id:'tt3',ch:'tt',d:'Fri',t:'19:30',h:'Landlords are leaving. Guess who pays.',fmt:'Talking head, 30 seconds',p:0,src:['ricl'],
+c:`HOOK (0s): "Landlords are quitting and your rent is about to notice."
+ONE (3s): "RICS says landlord instructions are at minus 31. Fewer homes to rent."
+TWO (10s): "Tenant demand is steady. Same number of renters, fewer homes."
+THREE (16s): "So surveyors expect rents to rise, a net balance of plus 39."
+CTA (23s): "Want out of the rent queue without walking into debt? Follow us."
+CAPTION: Supply down, demand steady, you know the rest #renting #rentersuk #ukhousing #moneytok`},
+{id:'tt4',ch:'tt',d:'Sat',t:'07:30',h:'The £468 nobody gave you',fmt:'Green screen over the Zoopla figure, 20 seconds',p:0,src:['zpl'],
+c:`HOOK (0s): "Your landlord got a £468 pay rise this year. You paid it."
+ON SCREEN (2s): "£1,354 a month. Up £39."
+POINT (5s): "That is the average new let in the UK, says Zoopla. And they expect over £1,400 next year."
+TURN (12s): "Every rent rise is a deposit that walks out the door."
+CTA (16s): "We built a way to own together. Owe no one. Follow."
+CAPTION: Rent is a subscription you never cancel #renting #firsttimebuyer #moneytok #halalfinance`},
+{id:'ctl1',ch:'ctl',d:'Fri',t:'14:00',h:'Chapter 1: The waiting room',fmt:'Carousel or reel on CrowdtoLive® accounts',p:0,src:['rics','zpl'],
+c:`Chapter 1: The waiting room.
 
-This week the headline scheme for renters turned out to reach about 3% of the families who cannot buy (Resolution Foundation).
+This week the headlines said prices are softening. Buyers stepped back (RICS). Rents kept going: £1,354 on the average new let (Zoopla).
 
-If you are in the other 97%, you have heard every answer. Save harder. Borrow more. Wait.
+If you rent, you know the feeling. Wait for prices. Wait for rates. Wait for the deposit. And the rent keeps climbing while you wait.
 
-Nobody offered you a different kind of answer. Because there was not one.
+Nobody offered you a way out of the waiting room. Because there was not one.
 
 Now there is.
 
 Chapter 2 tonight.
 
 #CrowdtoLive #FirstHome #Renting`,
-tiles:[T('CrowdtoLive® story','Chapter 1: The 97%','The scheme reaches 3%. This story is for everyone else.','Chapter 2 tonight','','m')]},
-{id:'ctl2',ch:'ctl',d:'Thu',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
+tiles:[T('CrowdtoLive® story','Chapter 1: The waiting room','Prices wobble. Rents climb. You wait. This story is for you.','Chapter 2 tonight','','m')]},
+{id:'ctl2',ch:'ctl',d:'Fri',t:'20:00',h:'Chapter 2: Own it together',fmt:'Reel with simple animated diagram',p:1,src:[],
 c:`Chapter 2: Own it together.
 
 CrowdtoLive® by Bayuti. The home is bought jointly: part by you, part by investors.
 
 You live in it. You pay rent on the share you do not own yet. You buy more of it over time, aiming for full ownership.
+
+So the rent you pay is not a treadmill. It sits next to a home you are buying.
 
 No interest. Shariah compliant. A home you own, without owing anyone.
 
@@ -374,10 +369,10 @@ Chapter 3 tomorrow morning.
 
 #CrowdtoLive #HalalHome #IslamicFinance`,
 tiles:[T('CrowdtoLive® story','Chapter 2: Own it together','Buy jointly. Live in it. Own more over time. No interest.','Chapter 3 tomorrow','g','m')]},
-{id:'ctl3',ch:'ctl',d:'Fri',t:'08:15',h:'Chapter 3: No meeting on 17 December decides this',fmt:'Screen recording of the app with captions',p:1,src:['wv'],
-c:`Chapter 3: No meeting decides this.
+{id:'ctl3',ch:'ctl',d:'Sat',t:'08:15',h:'Chapter 3: No coin toss decides this',fmt:'Screen recording of the app with captions',p:1,src:['rtr'],
+c:`Chapter 3: No coin toss decides this.
 
-On 17 December the Bank of England decides what millions of mortgages cost. CrowdtoLive® is not built on interest, so that meeting is not the centre of your story.
+On 17 December the Bank of England decides on rates, and the economists are split 30 to 26 (Reuters). CrowdtoLive® is not built on interest, so that meeting is not the centre of your story.
 
 Your story runs in one app:
 Step 1. Your Bayuti Score. How ready you are to buy in your city, from your real deposit, real income and real local prices.
@@ -390,27 +385,27 @@ Chapter 4 at lunch.
 
 #CrowdtoLive #HomeBuying #Proptech`,
 tiles:[T('CrowdtoLive® story','Chapter 3: One app','1 Your Bayuti Score  2 Homes you can afford  3 Co own it','Chapter 4 at lunch','l','m')]},
-{id:'ctl4',ch:'ctl',d:'Fri',t:'11:30',h:'Chapter 4: Not a scheme. A way in.',fmt:'Single image plus link',p:1,src:[],
-c:`Chapter 4: Not a scheme. A way in.
+{id:'ctl4',ch:'ctl',d:'Sat',t:'11:30',h:'Chapter 4: Leave the waiting room',fmt:'Single image plus link',p:1,src:[],
+c:`Chapter 4: Leave the waiting room.
 
-Schemes come with caps, dates and small print. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
+You do not have to wait for prices, rates or a perfect year. CrowdtoLive® by Bayuti is a full process in one app: know where you stand, find a home that fits, and co own it.
 
 Your story does not start with a mortgage. It starts with one number: your Bayuti Score.
 
 Looking in Manchester, Bradford, Birmingham or London? Start here: bayuti.com/download
 
 #CrowdtoLive #Manchester #Bradford #Birmingham #London`,
-tiles:[T('CrowdtoLive®','Not a scheme. A way in.','Know where you stand. Find a home that fits. Co own it. Start with your Bayuti Score.','bayuti.com/download','','m')]}
+tiles:[T('CrowdtoLive®','Leave the waiting room.','Know where you stand. Find a home that fits. Co own it. Start with your Bayuti Score.','bayuti.com/download','','m')]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VER=Date.now().toString(36).slice(0,6);
-const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261210';
+const STORE='https://script.google.com/macros/s/AKfycbwp6Wj4OUJUKb7ujMp9NoaxSN4EpbG3rJcUoOoFMO3HmbmlRGQqlToFV0IIbyo3E9m7pg/exec',COL='newsboard',DAY='20261211';
 let ST={posts:{}},ro=false,editing=null,loaded=false,pending=null;const drafts={};
 const me=()=>{try{return localStorage.getItem('ctl-me')||''}catch(e){return ''}};
 const key=()=>{try{return localStorage.getItem('ctl-key')||''}catch(e){return ''}};
 const STS=[['draft','Draft'],['anouar','Approved by Anouar'],['sj','Approved by SJ'],['posted','Posted']];
 const gs=id=>ST.posts[id]||{};
-const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Fri')mins+=1440;return mins/1440*100};
+const pos=(d,t)=>{const[h,m]=t.split(':').map(Number);let mins=h*60+m-720;if(d==='Sat')mins+=1440;return mins/1440*100};
 const tile=(x,id,i)=>`<a class="tlink" href="img/${id}_${i+1}.png?v=${VER}" download="${id}_${i+1}.png" title="Download this image"><div class="tile ${x.c}" data-png="${id}_${i+1}"${x.img?` style="--ph:url(img/photos/${x.img})"`:''}><span class="bk"></span><div class="k">${esc(x.k)}</div><div class="bg ${x.m}">${esc(x.b).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/,"<u>$1</u>")}</div><div><div class="ln">${esc(x.l)}</div><div class="ft" style="margin-top:10px"><span>${esc(x.f)}</span></div></div></div></a>`;
 document.getElementById('hooks').innerHTML=H.map(h=>`<div class="hook"><b>${h[0]}</b><p>${esc(h[1])}</p><a href="${S[h[2]][1]}">${esc(S[h[2]][0])}</a></div>`).join('');
 document.getElementById('hrs').innerHTML=['12:00','15:00','18:00','21:00','00:00','03:00','06:00','09:00','11:59'].map((h,i)=>`<i style="left:${i*12.5}%">${h}</i>`).join('');
